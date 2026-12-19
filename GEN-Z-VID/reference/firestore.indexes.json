@@ -1,0 +1,49 @@
+{
+  "indexes": [
+    {
+      "collectionGroup": "feed",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "kind",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "created",
+          "order": "DESCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "catalog",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "kind",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "listed_at",
+          "order": "DESCENDING"
+        }
+      ]
+    }
+  ],
+  "fieldOverrides": [
+    {
+      "collectionGroup": "content",
+      "fieldPath": "description",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "content",
+      "fieldPath": "imported_chapters",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "content",
+      "fieldPath": "youtube_tags",
+      "indexes": []
+    }
+  ]
+}

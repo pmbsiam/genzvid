@@ -1,0 +1,10 @@
+{
+  "requirements": 927,
+  "sections": 28,
+  "statuses": {
+    "Implemented": 369,
+    "Not Started": 525,
+    "In Progress": 33
+  },
+  "acceptance": "Implemented does not mean fully accepted. Real-account delivery, mobile/browser visual QA and Windows environment tests remain unverified."
+}

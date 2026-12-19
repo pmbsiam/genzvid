@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GEN Z VID — Secure sign-in</title><style>body{font:18px system-ui;color:white;background:linear-gradient(135deg,#38176f,#214f9c);padding:10vh 10vw}h1{font-size:42px}button{font:inherit;padding:14px 24px;border:0;border-radius:12px;background:#ffda7d}</style></head><body><h1>GEN Z VID</h1><p id="status">Continue to sign in to your desktop app.</p><button id="go">Continue with Google</button><script type="module">
+import {client} from './supabase-adapter.js?v=native-v3';
+const q=new URLSearchParams(location.search),port=Number(q.get('port')),state=q.get('state');
+const valid=Number.isInteger(port)&&port>=1024&&port<=65535&&/^[a-f0-9]{64}$/.test(state||'');
+const button=document.getElementById('go');
+if(!valid){button.disabled=true;document.getElementById('status').textContent='Open sign-in from the GEN Z VID desktop app.'}
+button.onclick=async()=>{if(!valid)return;button.disabled=true;try{sessionStorage.setItem('genzvid-desktop-return-v3',JSON.stringify({port,state,created:Date.now()}));const {error}=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+'/auth/callback'}});if(error)throw error}catch(e){document.getElementById('status').textContent=e.message;button.disabled=false}};
+</script></body></html>

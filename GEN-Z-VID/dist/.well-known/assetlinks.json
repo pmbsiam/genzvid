@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.pmbsiam.genzvid",
+      "sha256_cert_fingerprints": [
+        "13:56:36:39:C5:9E:78:CB:AA:E1:D3:8B:35:9F:8C:7E:BF:28:B1:DA:51:32:F4:27:E1:FB:FC:D7:3E:50:69:39"
+      ]
+    }
+  }
+]

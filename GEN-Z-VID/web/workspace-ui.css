@@ -1,0 +1,1547 @@
+/* v44 workspace: flow layout and one player surface replace conflicting legacy dimensions. */
+:root {
+    --workspace-surface: #141529;
+    --workspace-border: #9087c433;
+    --workspace-accent: #aa85ff;
+    --workspace-radius: 18px
+}
+
+body:not(.light) {
+    --bg: #0c0e1c;
+    --panel: #17192c;
+    --line: #38364c;
+    --text: #f5f4fc;
+    --muted: #b2adc8;
+    background: #0c0e1c !important;
+    animation: none
+}
+
+body.light {
+    --workspace-surface: #fff;
+    --workspace-border: #d9d3e7;
+    --workspace-accent: #6340b0;
+    --bg: #f5f4fa;
+    --panel: #fff;
+    --text: #242033;
+    --muted: #625a75;
+    --line: #ddd7e9
+}
+
+body>header {
+    background: color-mix(in srgb, var(--bg) 96%, transparent) !important;
+    backdrop-filter: blur(14px)
+}
+
+main {
+    min-width: 0
+}
+
+main :is(section, article, nav, form, fieldset) {
+    min-width: 0;
+    max-width: 100%
+}
+
+main :is(h1, h2, h3, p) {
+    overflow-wrap: anywhere
+}
+
+main>header.settings-heading,
+.event-hero,
+.settings-heading {
+    position: static !important;
+    height: auto !important;
+    min-height: 0 !important;
+    display: block !important;
+    padding: 24px 0 !important;
+    background: none !important;
+    border: 0;
+    z-index: auto
+}
+
+:is(.studio-page, .verification-page, #modal, .settings-card) :is(button, .button) {
+    min-height: 44px;
+    max-width: 100%;
+    line-height: 1.4;
+    white-space: normal;
+    overflow-wrap: anywhere
+}
+
+:is(.studio-page, .verification-page) :is(.row, .you-controls) {
+    gap: 12px;
+    flex-wrap: wrap
+}
+
+.studio-page .reference-studio-hero,
+.studio-page[data-studio-view=analytics] .reference-studio-hero {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 20px;
+    min-height: 140px !important;
+    height: auto;
+    overflow: hidden;
+    padding: 24px !important;
+    margin: 0 0 18px;
+    background: radial-gradient(ellipse at 90% 0, #7952d333, transparent 65%), var(--workspace-surface) !important;
+    border: 1px solid var(--workspace-border);
+    border-radius: var(--workspace-radius)
+}
+
+.studio-page .reference-studio-hero>div {
+    max-width: 100% !important;
+    padding: 0 !important;
+    min-width: 0
+}
+
+.studio-page .reference-studio-hero #studio-new {
+    position: static !important;
+    inset: auto !important;
+    justify-self: end;
+    align-self: center;
+    min-height: 44px;
+    font-size: 14px;
+    padding: 12px 20px;
+    z-index: 2;
+    white-space: nowrap
+}
+
+.studio-page .reference-studio-art {
+    right: 100px;
+    opacity: .18 !important;
+    width: 250px;
+    z-index: 0
+}
+
+.studio-page .reference-studio-hero h1 {
+    font-size: clamp(26px, 3.2vw, 36px);
+    line-height: 1.2;
+    margin: 0 0 8px
+}
+
+.studio-page .studio-layout {
+    min-width: 0
+}
+
+.studio-page :is(#studio-body, #adv-studio-panel) {
+    min-width: 0;
+    max-width: 100%
+}
+
+.studio-page :is(.studio-panel, .reference-studio-latest) {
+    background: var(--workspace-surface) !important;
+    border: 1px solid var(--workspace-border);
+    box-shadow: none;
+    backdrop-filter: none
+}
+
+:is(.studio-single-toolbar .adv-studio-nav, .channel-tabs, .channel-controls, .watch-actions) {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    max-width: 100%;
+    gap: 10px;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: thin;
+    scroll-padding-inline: 8px
+}
+
+:is(.channel-tabs, .channel-controls, .watch-actions)>:is(button, a, select, .watch-rating),
+.studio-single-toolbar .adv-studio-nav>button {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    min-width: max-content;
+    white-space: nowrap !important;
+    line-height: 1.4;
+    min-height: 44px
+}
+
+:is(.channel-controls, .watch-actions) button span {
+    white-space: nowrap !important
+}
+
+.watch-rating {
+    display: flex;
+    align-items: stretch
+}
+
+:is(.adv-table, .studio-table) {
+    max-width: 100%;
+    overflow: auto
+}
+
+table {
+    table-layout: auto
+}
+
+td,
+th {
+    overflow-wrap: anywhere
+}
+
+td button {
+    margin: 4px;
+    min-height: 44px
+}
+
+.channel-page .channel-banner {
+    aspect-ratio: 3.2;
+    min-height: 0 !important;
+    height: auto !important;
+    border-radius: 20px;
+    margin: 0 0 22px;
+    overflow: hidden;
+    border: 1px solid var(--workspace-border)
+}
+
+.channel-page .channel-banner-fallback {
+    aspect-ratio: auto;
+    min-height: 0 !important;
+    height: 100% !important;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 8px;
+    padding: clamp(18px, 4vw, 48px);
+    letter-spacing: 0;
+    color: #f6f1ff;
+    background: radial-gradient(ellipse at 85% 50%, #7350c799, transparent 60%), linear-gradient(120deg, #172441, #241941 60%, #153947);
+    position: relative;
+    border-radius: 0
+}
+
+.channel-banner-fallback span {
+    font-size: 11px;
+    letter-spacing: .18em;
+    color: #bfa9f4
+}
+
+.channel-banner-fallback strong {
+    font-size: clamp(20px, 3.6vw, 42px);
+    line-height: 1.2;
+    font-weight: 650;
+    max-width: 85%;
+    overflow-wrap: anywhere
+}
+
+.channel-banner-fallback small {
+    font-size: 13px;
+    color: #d0c5e9
+}
+
+.channel-page .channel-identity {
+    gap: 18px;
+    margin: 20px 0
+}
+
+.channel-identity h1 {
+    line-height: 1.25 !important
+}
+
+.channel-identity .muted {
+    display: block;
+    white-space: normal;
+    line-height: 1.8
+}
+
+.magic-search .zen-search-bar,
+.search-page .zen-search-bar {
+    display: flex !important;
+    position: relative;
+    align-items: center;
+    width: 100%;
+    gap: 8px;
+    padding: 6px;
+    border: 1px solid var(--workspace-border);
+    background: var(--panel);
+    height: auto;
+    max-width: 100%;
+    min-height: 56px;
+    overflow: visible
+}
+
+#zen-search-form {
+    display: flex !important;
+    flex: 1 1 0 !important;
+    width: auto !important;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0 !important
+}
+
+#zen-search-form #zen-search-input {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    width: 0 !important;
+    font-size: 16px;
+    min-height: 44px;
+    background: transparent;
+    border: 0;
+    padding: 10px
+}
+
+#zen-search-form>button,
+.zen-search-bar>#zen-search-back {
+    flex: 0 0 44px;
+    width: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 10px;
+    display: grid;
+    place-items: center
+}
+
+.search-page>.search-history {
+    display: block;
+    position: static;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    margin: 12px 0 18px;
+    padding: 12px 16px;
+    border: 1px solid var(--workspace-border);
+    background: var(--panel);
+    border-radius: 14px
+}
+
+.search-history summary {
+    min-height: 44px;
+    line-height: 44px;
+    cursor: pointer
+}
+
+.search-history label {
+    display: flex !important;
+    flex-direction: row;
+    flex-wrap: wrap;
+    font-size: 13px
+}
+
+.search-history input[type=checkbox] {
+    flex: 0 0 24px;
+    width: 24px !important;
+    height: 24px !important
+}
+
+.search-history>div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px
+}
+
+.search-history a {
+    margin: 0;
+    max-width: 100%;
+    white-space: normal
+}
+
+.search-history button {
+    font-size: 13px
+}
+
+/* Root height = drag handle + measured content height. The media cannot extend below it. */
+body:not(.polish-shorts-mode) main.watch-page>.watch-player.measured-player {
+    position: relative !important;
+    top: auto !important;
+    aspect-ratio: auto !important;
+    height: calc(var(--player-media-height) + var(--player-handle-height)) !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: hidden;
+    box-shadow: 0 12px 38px #0003;
+    background: #000;
+    border-radius: 16px !important
+}
+
+body:not(.polish-shorts-mode) main.watch-page>.watch-player.measured-player>:is(video, iframe) {
+    position: absolute !important;
+    inset: var(--player-handle-height) 0 auto !important;
+    width: 100% !important;
+    height: var(--player-media-height) !important;
+    max-height: none !important;
+    min-height: 0 !important;
+    aspect-ratio: auto !important;
+    object-fit: contain !important;
+    object-position: center;
+    display: block !important;
+    border: 0;
+    margin: 0 !important
+}
+
+main.watch-page>.watch-player.measured-player #adv-player-drag {
+    position: absolute !important;
+    inset: 0 0 auto !important;
+    width: 100%;
+    height: var(--player-handle-height) !important;
+    min-height: 0
+}
+
+main.watch-page>.watch-player.measured-player .media-more {
+    top: calc(var(--player-handle-height) + 8px)
+}
+
+body:not(.polish-shorts-mode) main.watch-page>.watch-player.measured-player:fullscreen {
+    height: 100dvh !important;
+    border-radius: 0 !important;
+    --player-media-height: 100dvh !important;
+    --player-handle-height: 0px !important
+}
+
+body:not(.polish-shorts-mode) main.watch-page>.watch-player.measured-player>:is(video, iframe):fullscreen {
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100dvh !important;
+    max-height: none !important
+}
+
+@media(min-width:1101px) {
+    body>aside {
+        background: #101222;
+        border-color: #2a2940
+    }
+
+    body.light>aside {
+        background: #fff
+    }
+
+    main.watch-page {
+        max-width: 1550px
+    }
+
+    body:not(.light) main:is(.magic-home, .magic-search) {
+        background: none
+    }
+
+    .grid {
+        gap: 26px 22px
+    }
+
+    body>header #search {
+        flex: 1 1 260px;
+        max-width: 540px;
+        min-width: 160px
+    }
+
+    body>header #search input {
+        min-width: 0
+    }
+}
+
+@media(max-width:600px) {
+
+    .studio-page .reference-studio-hero,
+    .studio-page[data-studio-view=analytics] .reference-studio-hero {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 14px;
+        padding: 20px !important
+    }
+
+    .studio-page .reference-studio-hero #studio-new {
+        justify-self: start
+    }
+
+    .studio-page .reference-studio-art {
+        right: -40px;
+        width: 230px
+    }
+
+    .channel-page .channel-banner {
+        aspect-ratio: 2.5;
+        border-radius: 14px
+    }
+
+    .channel-page .channel-banner-fallback {
+        padding: 18px
+    }
+
+    .channel-banner-fallback strong {
+        font-size: 22px
+    }
+
+    .channel-page .channel-identity {
+        gap: 12px
+    }
+
+    .channel-page .channel-avatar {
+        flex: 0 0 72px;
+        width: 72px;
+        height: 72px
+    }
+
+    .channel-page .channel-identity h1 {
+        font-size: 24px
+    }
+
+    .app-footer {
+        margin-left: 0;
+        gap: 12px
+    }
+
+    main :is(input, select, textarea) {
+        font-size: 16px
+    }
+
+    .settings-card {
+        padding: 20px
+    }
+
+    .settings-grid {
+        gap: 14px
+    }
+
+    .channel-controls {
+        padding-block: 10px
+    }
+
+    .watch-channel {
+        flex-wrap: wrap
+    }
+
+    .watch-channel-name {
+        min-width: 0;
+        overflow-wrap: anywhere
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    * {
+        scroll-behavior: auto !important
+    }
+}
+
+html[data-accent=ocean] {
+    --workspace-accent: #47c8ed;
+    --gold: #55c9f0
+}
+
+html[data-accent=rose] {
+    --workspace-accent: #ef9ac7;
+    --gold: #efa0ca
+}
+
+html[data-accent=violet] {
+    --workspace-accent: #aa85ff
+}
+
+:is(.settings-card, .settings-dialog) a {
+    color: var(--workspace-accent)
+}
+
+:is(.channel-tabs, .adv-studio-nav) button.selected {
+    border-color: var(--workspace-accent) !important
+}
+
+:is(button, input, select, textarea, a):focus-visible {
+    outline-color: var(--workspace-accent) !important
+}
+
+.reference-video {
+    overflow: visible !important
+}
+
+.reference-video .thumb {
+    overflow: hidden
+}
+
+.reference-video-menu {
+    flex: 0 0 44px !important
+}
+
+.reference-video-menu summary {
+    min-width: 44px;
+    min-height: 44px;
+    display: grid;
+    place-items: center;
+    line-height: 1 !important
+}
+
+.reference-video-menu[open] {
+    z-index: 45
+}
+
+.reference-video-menu[open]>div {
+    top: 44px;
+    min-width: 200px;
+    max-width: calc(100vw - 32px);
+    background: var(--panel);
+    color: var(--text)
+}
+
+.refresh-post-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px
+}
+
+.refresh-post-footer :is(a, button) {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 12px;
+    line-height: 1.4
+}
+
+.refresh-post-footer svg {
+    width: 20px;
+    height: 20px;
+    flex: 0 0 20px
+}
+
+#plus-inbox-tools {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 10px;
+    max-width: 100%;
+    padding-bottom: 10px
+}
+
+#plus-inbox-tools>button {
+    min-height: 44px;
+    flex: 0 0 auto;
+    white-space: nowrap
+}
+
+body .channel-page .channel-banner {
+    border-radius: 20px !important
+}
+
+body .channel-page .channel-banner-fallback {
+    border-radius: 0 !important
+}
+
+body.light .reference-studio-hero,
+body.light .studio-panel {
+    color: var(--text)
+}
+
+.whole-player-mini .watch-player {
+    aspect-ratio: auto !important;
+    height: auto !important;
+    max-height: none !important
+}
+
+.whole-player-mini .watch-player>:is(video, iframe) {
+    position: static !important;
+    height: auto !important;
+    width: 100% !important;
+    aspect-ratio: 16/9 !important;
+    max-height: none !important;
+    object-fit: contain !important
+}
+
+.watch-page>.watch-player:has(>img),
+.watch-page>.watch-player:has(>audio) {
+    position: relative !important;
+    top: auto !important;
+    aspect-ratio: auto !important;
+    height: auto !important;
+    max-height: none !important
+}
+
+.watch-page>.watch-player>img {
+    display: block;
+    max-height: 70dvh;
+    width: auto;
+    max-width: 100%;
+    margin: auto;
+    object-fit: contain
+}
+
+.real-status-dialog .status-viewer-list {
+    flex: 1 0 100%;
+    max-height: 26dvh;
+    overflow: auto;
+    padding: 10px 14px;
+    background: #17182a;
+    border-radius: 12px
+}
+
+.status-viewer-list summary {
+    min-height: 44px;
+    line-height: 44px
+}
+
+.status-viewer-list p {
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere
+}
+
+@media(max-width:1100px) {
+    body[data-reference-screen]>header {
+        gap: 2px !important;
+        padding-inline: 8px !important;
+        flex-wrap: nowrap !important
+    }
+
+    body[data-reference-screen]>header .brand {
+        flex: 1 1 0 !important;
+        min-width: 0 !important;
+        font-size: clamp(17px, 5vw, 24px) !important;
+        overflow: hidden
+    }
+
+    body[data-reference-screen]>header :is(#notify, #zen-inbox-button, #mobile-search-toggle, #account) {
+        flex: 0 0 44px !important;
+        min-width: 44px !important;
+        width: 44px !important;
+        height: 44px !important;
+        min-height: 44px !important;
+        margin: 0 !important;
+        padding: 9px !important
+    }
+
+    body[data-reference-screen]>header :is(#notify, #zen-inbox-button, #mobile-search-toggle) {
+        display: grid !important;
+        place-items: center
+    }
+
+    body[data-reference-screen]>header :is(#menu, #create, #theme) {
+        display: none !important
+    }
+}
+
+.workspace-toolbar-help {
+    font-size: 12px;
+    color: var(--muted);
+    margin: -6px 0 16px;
+    text-align: right;
+    line-height: 1.5
+}
+
+.reference-library-tools>:is(button, a) {
+    min-height: 44px !important;
+    font-size: 13px !important;
+    line-height: 1.4;
+    padding: 10px 14px !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px
+}
+
+@media(min-width:1101px) {
+    body>aside {
+        width: 240px;
+        top: var(--adv-header-height, 78px)
+    }
+
+    body>main {
+        margin-left: 240px !important;
+        width: calc(100% - 240px);
+        max-width: calc(100% - 240px);
+        box-sizing: border-box
+    }
+}
+
+@media(max-width:1100px) {
+    .app-footer {
+        margin-left: 0 !important
+    }
+}
+
+/* Calling and upload services: keep all controls in flow and fit remote frames. */
+.settings-section-nav {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 10px 0 18px;
+    max-width: 100%
+}
+
+.settings-section-nav a {
+    min-height: 44px;
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 16px;
+    border: 1px solid var(--workspace-border);
+    border-radius: 14px
+}
+
+.settings-section-nav [aria-current=page] {
+    background: var(--panel);
+    color: var(--workspace-accent)
+}
+
+.rtc-room-dialog {
+    position: fixed;
+    inset: 12px;
+    margin: auto;
+    width: min(1100px, calc(100vw - 24px));
+    max-width: calc(100vw - 24px);
+    max-height: calc(100dvh - 24px);
+    overflow: auto;
+    background: var(--bg);
+    color: var(--text);
+    padding: 24px;
+    border: 1px solid var(--workspace-border);
+    border-radius: 22px
+}
+
+.rtc-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 18px 0
+}
+
+.rtc-tile {
+    min-width: 0;
+    background: var(--panel);
+    border-radius: 16px;
+    overflow: hidden
+}
+
+.rtc-tile>p {
+    padding: 10px;
+    margin: 0;
+    overflow-wrap: anywhere
+}
+
+.rtc-video {
+    aspect-ratio: 4/3;
+    min-height: 90px;
+    background: #090a12
+}
+
+.rtc-video video {
+    object-fit: contain !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-height: none !important;
+    border-radius: 0
+}
+
+.rtc-room-dialog button {
+    min-height: 44px;
+    white-space: normal;
+    line-height: 1.4;
+    max-width: 100%
+}
+
+.rtc-member {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--workspace-border)
+}
+
+.rtc-member>span {
+    flex: 1 1 180px;
+    overflow-wrap: anywhere
+}
+
+.rtc-room-dialog .settings-action-row {
+    gap: 10px;
+    padding: 12px 0;
+    position: sticky;
+    bottom: -24px;
+    background: var(--bg);
+    z-index: 2
+}
+
+.telegram-gallery button[hidden] {
+    display: none !important
+}
+
+@media(max-width:600px) {
+    .rtc-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+    }
+
+    .rtc-room-dialog {
+        padding: 16px;
+        inset: 8px;
+        width: calc(100vw - 16px);
+        max-width: calc(100vw - 16px)
+    }
+
+    .rtc-room-dialog .settings-action-row {
+        bottom: -16px
+    }
+
+    .rtc-video {
+        aspect-ratio: 3/4
+    }
+
+    .rtc-member>button {
+        flex: 1 1 auto
+    }
+}
+
+.rtc-incoming[open] {
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100dvh !important;
+    max-width: 100vw !important;
+    max-height: 100dvh !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    text-align: center;
+    border: 0;
+    border-radius: 0;
+    background: radial-gradient(ellipse at 50% 20%, #342457, #0c0e1c 75%)
+}
+
+.rtc-incoming h2 {
+    font-size: 32px
+}
+
+.rtc-incoming button {
+    min-width: 180px;
+    min-height: 54px;
+    border-radius: 28px
+}
+
+/* Single-line action rails: labels retain their natural width on every viewport. */
+body :is(.reference-library-tools, .you-controls, .settings-section-nav, .refresh-post-footer, .channel-sort, .studio-page .row, .rtc-room-dialog .settings-action-row) {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    justify-content: flex-start !important;
+    max-width: 100%;
+    min-width: 0;
+    gap: 10px;
+    scrollbar-width: thin;
+    overscroll-behavior-inline: contain;
+    padding-block: 10px
+}
+
+body :is(.reference-library-tools, .you-controls, .settings-section-nav, .refresh-post-footer, .channel-sort, .rtc-room-dialog .settings-action-row)>:is(button, a, select) {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    min-width: max-content;
+    white-space: nowrap !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+    writing-mode: horizontal-tb !important;
+    line-height: 1.4;
+    min-height: 44px
+}
+
+.zen-call-top>button {
+    position: relative;
+    z-index: 6;
+    min-height: 44px;
+    padding: 8px 14px;
+    white-space: nowrap
+}
+
+.zen-call-actions {
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    justify-content: safe center;
+    max-width: 100%;
+    padding-bottom: 30px;
+    flex-shrink: 0
+}
+
+.zen-call-actions>button {
+    flex: 0 0 60px
+}
+
+.zen-call-overlay.call-minimized {
+    inset: auto 12px calc(90px + env(safe-area-inset-bottom)) auto !important;
+    width: min(360px, calc(100vw - 24px));
+    height: 270px;
+    padding: 12px;
+    border: 1px solid #9e78e9;
+    border-radius: 18px;
+    box-shadow: 0 12px 48px #0008
+}
+
+.call-minimized .zen-call-identity,
+.call-minimized .reference-call-members,
+.call-minimized .reference-call-shade,
+.call-minimized .zen-call-local {
+    display: none !important
+}
+
+.call-minimized .zen-call-top {
+    font-size: 12px
+}
+
+.call-minimized .zen-call-top small {
+    display: none
+}
+
+.call-minimized .zen-call-actions {
+    margin-top: auto;
+    gap: 12px;
+    padding-top: 8px;
+    padding-bottom: 20px;
+    justify-content: flex-start
+}
+
+.call-minimized .zen-call-actions>button {
+    width: 44px;
+    height: 44px;
+    flex-basis: 44px
+}
+
+.call-minimized .zen-call-actions small {
+    top: 48px;
+    font-size: 11px
+}
+
+.call-minimized .zen-call-remote {
+    bottom: 85px;
+    top: 50px
+}
+
+.call-minimized #zen-call-timer {
+    position: static !important;
+    transform: none !important;
+    padding: 0 !important
+}
+
+.call-minimized #zen-call-screen,
+.call-minimized #zen-call-flip,
+.call-minimized #zen-call-add {
+    display: none
+}
+
+.rtc-room-dialog.rtc-minimized {
+    inset: auto 12px calc(90px + env(safe-area-inset-bottom)) auto;
+    width: min(360px, calc(100vw - 24px));
+    height: 310px;
+    max-height: 310px;
+    margin: 0;
+    padding: 12px;
+    z-index: 1001
+}
+
+.rtc-minimized .rtc-grid {
+    display: flex;
+    overflow-x: auto;
+    margin: 8px 0
+}
+
+.rtc-minimized .rtc-tile {
+    flex: 0 0 200px
+}
+
+.rtc-minimized .rtc-video {
+    aspect-ratio: 16/9;
+    min-height: 80px
+}
+
+.rtc-minimized>section,
+.rtc-minimized>h2 {
+    display: none
+}
+
+.rtc-minimized .settings-action-row {
+    position: static !important;
+    padding: 4px 0 !important
+}
+
+.rtc-people-picker {
+    position: fixed;
+    inset: 12px;
+    margin: auto;
+    width: min(520px, calc(100vw - 24px));
+    max-height: 80dvh;
+    overflow: auto;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 22px;
+    z-index: 1100
+}
+
+.rtc-people-picker label {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px
+}
+
+.rtc-people-picker input[type=checkbox] {
+    width: 22px;
+    min-width: 22px
+}
+
+.channel-live-list {
+    display: grid;
+    gap: 14px
+}
+
+.channel-live-card {
+    padding: 18px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--panel)
+}
+
+.channel-live-card a {
+    display: flex;
+    align-items: center;
+    gap: 12px
+}
+
+.channel-live-card img {
+    width: 64px;
+    height: 64px;
+    object-fit: cover;
+    border-radius: 50%
+}
+
+.live-badge {
+    color: #ff6f9e;
+    font-weight: 700
+}
+
+.stream-key-box input {
+    font-size: 16px;
+    width: 100%;
+    min-width: 0
+}
+
+.stream-key-box {
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    margin-block: 16px
+}
+
+.zen-call-overlay.audio:has(.zen-call-remote video) .zen-call-remote video {
+    display: block !important
+}
+
+.zen-call-overlay.audio:has(.zen-call-remote video) .zen-call-identity {
+    visibility: hidden
+}
+
+.zen-call-overlay.audio:has(.zen-call-remote video) .zen-call-actions {
+    margin-top: auto
+}
+
+/* Twelve coordinated app palettes; motion and layout stay unchanged. */
+html[data-accent] body {
+    background: radial-gradient(ellipse at 0 10%, var(--theme-glow), transparent 50%), var(--theme-bg) !important;
+    color: var(--theme-text) !important
+}
+
+html[data-accent] body>:is(header, aside),
+html[data-accent] body #zen-phone-nav {
+    background: var(--theme-header) !important;
+    border-color: var(--theme-line) !important;
+    color: var(--theme-text) !important
+}
+
+html[data-accent] body :is(.settings-card, .studio-panel, .panel, .verify-card, .magic-channel, .magic-content-wrap, .refresh-post, .plus-chat, .rtc-room-dialog, #dialog, .video-editor) {
+    background: var(--theme-panel) !important;
+    border-color: var(--theme-line) !important;
+    color: var(--theme-text) !important
+}
+
+html[data-accent] body :is(input, select, textarea) {
+    background: var(--theme-bg) !important;
+    color: var(--theme-text) !important;
+    border-color: var(--theme-line) !important
+}
+
+html[data-accent] body :is(.gold, .magic-welcome button, .magic-filters button.selected, .magic-categories button.selected, .magic-channel-actions .magic-sub, .reference-member-button, .reference-create-button) {
+    background: var(--theme-bright) !important;
+    color: var(--theme-button-text) !important;
+    border-color: transparent !important;
+    box-shadow: 0 5px 20px var(--theme-glow) !important
+}
+
+html[data-accent] body :is(.channel-tabs button.selected, .adv-studio-nav button.selected, #zen-phone-nav button.selected:not([data-phone-nav=create]), aside button.active) {
+    color: var(--theme-accent) !important;
+    border-color: var(--theme-accent) !important
+}
+
+html[data-accent] body aside button.active,
+html[data-accent] body :is(.channel-controls button, .you-controls button, .you-controls a, .settings-section-nav a, .watch-actions button) {
+    background: var(--theme-soft) !important;
+    color: var(--theme-text) !important;
+    border-color: var(--theme-line) !important
+}
+
+html[data-accent] body #zen-phone-nav button.selected:not([data-phone-nav=create]):after {
+    background: var(--theme-accent) !important;
+    box-shadow: 0 0 9px var(--theme-glow)
+}
+
+html[data-accent] body :is(.channel-banner-fallback, .reference-studio-hero) {
+    background: linear-gradient(125deg, var(--theme-soft), var(--theme-panel)) !important;
+    color: var(--theme-text) !important
+}
+
+html[data-accent] body :is(.magic-avatar, .channel-avatar) {
+    box-shadow: 0 0 0 2px var(--theme-line), 0 4px 18px var(--theme-glow)
+}
+
+.theme-swatches {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+    margin-top: 14px
+}
+
+.theme-swatches button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 48px;
+    white-space: normal !important;
+    font-size: 12px;
+    padding: 9px
+}
+
+.theme-swatches button:before {
+    content: '';
+    width: 17px;
+    height: 17px;
+    flex: 0 0 17px;
+    border-radius: 50%;
+    background: var(--swatch);
+    box-shadow: 0 0 14px var(--swatch)
+}
+
+.theme-swatches button[aria-pressed=true] {
+    outline: 2px solid var(--theme-accent);
+    outline-offset: 1px
+}
+
+.theme-swatches button[aria-pressed=true]:after {
+    content: '✓';
+    margin-left: auto
+}
+
+@media(max-width:420px) {
+    .theme-swatches {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+    }
+}
+
+.video-editor {
+    width: min(1320px, calc(100vw - 24px)) !important;
+    max-width: calc(100vw - 24px);
+    max-height: 94dvh;
+    padding: 22px;
+    overflow: auto;
+    background: var(--panel);
+    color: var(--text)
+}
+
+.video-editor>header {
+    position: static !important;
+    height: auto !important;
+    min-height: 0 !important;
+    display: flex !important;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 0 !important;
+    margin-bottom: 20px;
+    background: none !important;
+    box-shadow: none !important
+}
+
+.video-editor>header h2 {
+    font-size: 28px;
+    margin: 4px 0
+}
+
+.video-editor>header p {
+    margin: 4px 0
+}
+
+.editor-eyebrow {
+    font-size: 11px;
+    letter-spacing: .18em;
+    color: var(--gold)
+}
+
+.editor-toolbar {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 10px;
+    overflow-x: auto;
+    align-items: center;
+    padding: 10px 0;
+    max-width: 100%
+}
+
+.editor-toolbar>:is(button, a, select, input) {
+    flex: 0 0 auto;
+    width: auto;
+    min-width: max-content;
+    white-space: nowrap;
+    min-height: 44px
+}
+
+.editor-toolbar input[type=file] {
+    max-width: 300px;
+    min-width: 220px
+}
+
+.editor-workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(270px, 340px);
+    gap: 24px
+}
+
+.editor-preview {
+    min-width: 0;
+    position: sticky;
+    top: 0;
+    align-self: start
+}
+
+.editor-preview canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 58dvh;
+    object-fit: contain;
+    background: #000;
+    border: 1px solid var(--line);
+    border-radius: 16px
+}
+
+.editor-preview>input[type=range] {
+    width: 100%;
+    min-height: 44px
+}
+
+.editor-preview output {
+    display: block;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    padding: 8px
+}
+
+.editor-timeline {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 12px 2px 18px
+}
+
+.editor-timeline button {
+    flex: 0 0 190px;
+    min-height: 68px;
+    white-space: normal;
+    word-break: normal;
+    overflow-wrap: break-word;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--text);
+    border-radius: 12px;
+    text-align: left;
+    font-size: 13px;
+    line-height: 1.5
+}
+
+.editor-timeline button[aria-pressed=true] {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 1px var(--gold)
+}
+
+.editor-tools {
+    min-width: 0
+}
+
+.editor-tools details,
+.editor-audio {
+    border: 1px solid var(--line);
+    padding: 16px;
+    border-radius: 14px;
+    margin-bottom: 12px
+}
+
+.video-editor summary {
+    min-height: 44px;
+    cursor: pointer;
+    font-weight: 650;
+    display: flex;
+    align-items: center
+}
+
+.editor-tools label,
+.editor-audio label {
+    display: block;
+    margin: 10px 0;
+    font-size: 12px;
+    line-height: 1.5
+}
+
+.editor-tools input,
+.editor-tools select,
+.editor-tools textarea,
+.editor-audio input {
+    margin-top: 6px;
+    min-height: 44px;
+    font-size: 16px;
+    width: 100%;
+    box-sizing: border-box
+}
+
+.editor-tools textarea {
+    min-height: 80px
+}
+
+.editor-audio input[type=checkbox] {
+    width: 24px;
+    height: 24px;
+    min-height: 24px
+}
+
+.video-editor .editor-save {
+    background: var(--theme-bright, var(--gold));
+    color: var(--theme-button-text, #111);
+    padding: 10px 16px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center
+}
+
+.video-editor [hidden] {
+    display: none !important
+}
+
+.editor-help {
+    font-size: 12px;
+    color: var(--muted)
+}
+
+@media(max-width:760px) {
+    .editor-workspace {
+        grid-template-columns: minmax(0, 1fr)
+    }
+
+    .video-editor {
+        padding: 16px
+    }
+
+    .editor-preview {
+        position: relative
+    }
+
+    .editor-preview canvas {
+        max-height: 43dvh
+    }
+
+    .editor-tools {
+        max-height: 48dvh;
+        overflow: auto
+    }
+
+    .video-editor>header h2 {
+        font-size: 23px
+    }
+
+    .video-editor>header>button {
+        align-self: start;
+        flex: 0 0 auto
+    }
+
+    .editor-timeline button {
+        flex-basis: 160px
+    }
+}
+
+html[data-accent] body :is(.magic-filters, .watch-feed-filters, .channel-sort, .adv-studio-nav, .settings-section-nav) :is(button.selected, a[aria-current=page]) {
+    background: var(--theme-soft) !important;
+    color: var(--theme-accent) !important;
+    border-color: var(--theme-accent) !important
+}
+
+html[data-accent] body .zen-call-overlay.audio {
+    background: radial-gradient(ellipse at 50% 20%, var(--theme-soft), var(--theme-bg) 70%) !important
+}
+
+html[data-accent] body :is(.settings-card, .editor-tools) a {
+    color: var(--theme-accent)
+}
+
+html[data-accent] body :is(input, select, textarea, button, a):focus-visible {
+    outline-color: var(--theme-accent) !important
+}
+
+/* v48 final layout overrides after legacy styles. */
+.theme-swatches {
+    display: flex !important;
+    overflow-x: auto !important;
+    gap: 10px !important
+}
+
+.theme-swatches button {
+    flex: 0 0 auto !important;
+    min-width: 145px !important;
+    white-space: nowrap !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important
+}
+
+.live-watch-actions {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 12px 0
+}
+
+.live-watch-actions>* {
+    flex: 0 0 auto;
+    min-height: 44px;
+    white-space: nowrap
+}
+
+.live-watch-identity {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin: 12px 0
+}
+
+.live-watch-identity img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover
+}
+
+#chat-send {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important
+}
+
+#chat-send textarea {
+    flex: 1 1 calc(100% - 64px) !important;
+    order: 0;
+    min-width: 120px !important;
+    font-size: 16px !important
+}
+
+#chat-send #chat-send-text {
+    order: 1
+}
+
+#chat-send>button:not(#chat-send-text) {
+    order: 2;
+    flex: 0 0 44px !important;
+    width: 44px !important;
+    min-height: 44px !important
+}
+
+#chat-send[hidden] {
+    display: none !important
+}

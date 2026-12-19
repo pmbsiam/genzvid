@@ -1,0 +1,5 @@
+.ima-ad-slot{position:absolute;inset:0;z-index:40;background:#000}.ima-ad-slot[hidden],.ima-start-gate[hidden],.ima-ad-label[hidden]{display:none!important}.ima-start-gate{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:0;background:linear-gradient(145deg,#17150ff2,#050505ee);color:#f4d57a;font:bold 19px system-ui;z-index:42;cursor:pointer}.ima-start-gate:disabled{cursor:wait}.ima-ad-label{position:absolute;left:10px;top:10px;z-index:41;background:#111d;color:#f4d57a;padding:5px 9px;border-radius:6px;font:12px system-ui;pointer-events:none}/* Dedicated handle above the media, outside the ad interaction surface. */
+.watch-player #adv-player-drag{position:relative;top:auto;left:auto;z-index:60;width:100%;height:30px;min-height:30px;border-radius:0;touch-action:none;user-select:none;visibility:visible!important;background:#151220;cursor:grab}
+.watch-player:has(#adv-player-drag) .ima-ad-slot,.watch-player:has(#adv-player-drag) .ima-start-gate{top:30px}
+.watch-player:has(#adv-player-drag) .ima-ad-label{top:40px}
+.watch-player #adv-player-drag span{background:var(--gold);width:48px;height:4px}

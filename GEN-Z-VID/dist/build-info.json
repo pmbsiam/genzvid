@@ -1,0 +1,20 @@
+{
+  "release": "71c75e4b85dc6b3c",
+  "styles": [
+    "style.css",
+    "ima-test-player.css",
+    "cosmic-ui.css",
+    "brand-library.css",
+    "promo-ui.css",
+    "reference-screens.css",
+    "workspace-ui.css",
+    "v49-ui.css",
+    "v50-ui.css",
+    "create-studio.css"
+  ],
+  "css": "app.71c75e4b85dc6b3c.css",
+  "js_before": 2661994,
+  "js_after": 2604143,
+  "css_before": 313712,
+  "css_after": 305780
+}

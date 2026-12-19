@@ -1,0 +1,35 @@
+import {PGlite} from '@electric-sql/pglite';
+import fs from 'node:fs';import assert from 'node:assert/strict';
+const db=new PGlite();
+await db.exec(`create role anon;create role authenticated;create schema auth;
+create table auth.users(id uuid primary key,email text,email_confirmed_at timestamptz,banned_until timestamptz);
+create table auth.identities(user_id uuid,provider text,provider_id text);
+create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;
+create function auth.jwt() returns jsonb language sql stable as $$select coalesce(nullif(current_setting('request.jwt.claims',true),''),'{}')::jsonb$$;
+grant usage on schema auth to anon,authenticated;grant execute on all functions in schema auth to anon,authenticated;`);
+let sql=fs.readFileSync(new URL('../backend/schema.sql',import.meta.url),'utf8');
+await db.exec(sql.slice(0,sql.indexOf('do $$ begin if not exists(select 1 from pg_publication_tables')));
+await db.exec(fs.readFileSync(new URL('../backend/firebase-import.sql',import.meta.url),'utf8'));
+const owner='11111111-1111-4111-8111-111111111111',attacker='22222222-2222-4222-8222-222222222222';
+await db.query("insert into auth.users values($1,'owner@example.com',now(),null),($2,'other@example.com',now(),null)",[owner,attacker]);
+await db.query("insert into auth.identities values($1,'google','google-owner'),($2,'google','different-subject')",[owner,attacker]);
+await db.exec("insert into gen_private.firebase_identities(legacy_uid,google_sub,enabled) values('legacy-owner','google-owner',true)");
+const fixtures=[['channels/c1',{name:'First',owner_uid:'legacy-owner',editors:[],visibility:'public'}],['verification_badges/c1',{enabled:true,owner_uid:'legacy-owner'}],['users/legacy-owner',{active_channel:'c1'}],['users/legacy-owner/media_settings/c1',{owner_uid:'legacy-owner',asset:{owner_uid:'legacy-owner',proof:'keep-signed-proof'}}],['content/v1',{owner_uid:'legacy-owner',channel_id:'c1',visibility:'public',publish_at:0,expires:0}]];
+for(const [path,data]of fixtures)await db.query('insert into public.gen_documents(path,collection_path,document_id,data) values($1,$2,$3,$4::jsonb)',[path,path.split('/').slice(0,-1).join('/'),path.split('/').at(-1),JSON.stringify(data)]);
+async function as(uid,fn){await db.exec('reset role');await db.query("select set_config('request.jwt.claim.sub',$1,false)",[uid||'']);await db.exec('set role '+(uid?'authenticated':'anon'));try{return await fn()}finally{await db.exec('reset role')}}
+let denied=false;try{await as(null,()=>db.query('select public.gen_claim_firebase_identity()'))}catch{denied=true}assert(denied);
+assert.equal((await as(attacker,()=>db.query('select public.gen_claim_firebase_identity() as v'))).rows[0].v.recovered_documents,0);
+assert.equal((await as(owner,()=>db.query('select public.gen_claim_firebase_identity() as v'))).rows[0].v.recovered_documents,5);
+assert.equal((await as(owner,()=>db.query('select public.gen_claim_firebase_identity() as v'))).rows[0].v.recovered_documents,0);
+const all=(await db.query('select path,data from public.gen_documents')).rows;
+assert.equal(all.find(r=>r.path==='channels/c1').data.owner_uid,owner);
+assert.equal(all.find(r=>r.path==='users/'+owner+'/media_settings/c1').data.asset.proof,'keep-signed-proof');
+assert.equal(all.find(r=>r.path==='users/'+owner+'/media_settings/c1').data.asset.owner_uid,'legacy-owner');
+assert.equal((await as(attacker,()=>db.query("select public.gen_get($1) as v",['users/'+owner]))).rows[0].v,null);
+denied=false;try{await as(owner,()=>db.query('select * from gen_private.firebase_identities'))}catch{denied=true}assert(denied);
+// A new user's existing data must never be overwritten by recovery.
+await db.exec("update gen_private.firebase_identities set claimed_by=null;insert into public.gen_documents(path,collection_path,document_id,data) values('users/legacy-owner','users','legacy-owner','{}')");
+denied=false;try{await as(owner,()=>db.query('select public.gen_claim_firebase_identity()'))}catch(e){denied=e.code==='23505'}assert(denied);
+assert.equal((await db.query('select claimed_by from gen_private.firebase_identities')).rows[0].claimed_by,null);
+console.log('PASS verified Google subject recovery, no anonymous claim, no cross-account claim, idempotency, private preferences, signed receipts preserved, collision rollback');
+await db.close();

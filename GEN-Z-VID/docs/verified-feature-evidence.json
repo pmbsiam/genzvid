@@ -1,0 +1,2749 @@
+[
+  {
+    "Section": "1",
+    "Category": "Account Registration and Login",
+    "Feature": "Email registration",
+    "Status": "Implemented",
+    "Evidence / limits": "web/settings-center.js; tests/settings-center.mjs; email delivery not exercised with a real account"
+  },
+  {
+    "Section": "1",
+    "Category": "Account Registration and Login",
+    "Feature": "Password login",
+    "Status": "Implemented",
+    "Evidence / limits": "web/settings-center.js; Auth API payload tested; real account credential test outstanding"
+  },
+  {
+    "Section": "1",
+    "Category": "Account Registration and Login",
+    "Feature": "Email verification link",
+    "Status": "Implemented",
+    "Evidence / limits": "signUp emailRedirectTo and auth callback; actual email delivery outstanding"
+  },
+  {
+    "Section": "1",
+    "Category": "Account Registration and Login",
+    "Feature": "Google login",
+    "Status": "Implemented",
+    "Evidence / limits": "tests/app-integration.mjs (session recovery); provider enabled; live interactive OAuth not performed"
+  },
+  {
+    "Section": "1",
+    "Category": "Account Registration and Login",
+    "Feature": "Passwordless login",
+    "Status": "Implemented",
+    "Evidence / limits": "Email link sign-in; enabled email provider; test uses SDK test double"
+  },
+  {
+    "Section": "1",
+    "Category": "Account Registration and Login",
+    "Feature": "Magic Link login",
+    "Status": "Implemented",
+    "Evidence / limits": "Email link sign-in; shouldCreateUser false; real email delivery outstanding"
+  },
+  {
+    "Section": "1",
+    "Category": "Account Registration and Login",
+    "Feature": "Automatic login",
+    "Status": "Implemented",
+    "Evidence / limits": "Supabase persisted session restoration; tests/adapter-contract.mjs"
+  },
+  {
+    "Section": "1",
+    "Category": "Account Registration and Login",
+    "Feature": "Forgot password",
+    "Status": "Implemented",
+    "Evidence / limits": "Reset email API and callback recovery route; real email delivery outstanding"
+  },
+  {
+    "Section": "1",
+    "Category": "Account Registration and Login",
+    "Feature": "Reset password",
+    "Status": "Implemented",
+    "Evidence / limits": "Recovery route and updateUser; API contract tested, real reset email outstanding"
+  },
+  {
+    "Section": "1",
+    "Category": "Account Registration and Login",
+    "Feature": "Change password",
+    "Status": "Implemented",
+    "Evidence / limits": "Matching passwords required; updateUser; tests/settings-center.mjs"
+  },
+  {
+    "Section": "1",
+    "Category": "Account Registration and Login",
+    "Feature": "Account switching",
+    "Status": "In Progress",
+    "Evidence / limits": "Existing owned/editor channel switching; separate authenticated-user switching is not implemented"
+  },
+  {
+    "Section": "1",
+    "Category": "Account Registration and Login",
+    "Feature": "Guest mode",
+    "Status": "Implemented",
+    "Evidence / limits": "Public feed browsing without account; write actions require sign-in"
+  },
+  {
+    "Section": "1",
+    "Category": "Account Registration and Login",
+    "Feature": "New user onboarding",
+    "Status": "Implemented",
+    "Evidence / limits": "Replayable five-step Settings guide with real account/create/library/connections/support links"
+  },
+  {
+    "Section": "2",
+    "Category": "User Profile Management",
+    "Feature": "Profile picture",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing gallery upload and customization handlers retained"
+  },
+  {
+    "Section": "2",
+    "Category": "User Profile Management",
+    "Feature": "Cover picture",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing banner gallery/preview/save regression tested"
+  },
+  {
+    "Section": "2",
+    "Category": "User Profile Management",
+    "Feature": "Display name",
+    "Status": "Implemented",
+    "Evidence / limits": "Owned channel name transaction in tests/app-integration.mjs"
+  },
+  {
+    "Section": "2",
+    "Category": "User Profile Management",
+    "Feature": "Unique username",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing unique channel handle transactions; account email remains login identifier"
+  },
+  {
+    "Section": "2",
+    "Category": "User Profile Management",
+    "Feature": "Profile biography",
+    "Status": "Implemented",
+    "Evidence / limits": "Channel description customization"
+  },
+  {
+    "Section": "2",
+    "Category": "User Profile Management",
+    "Feature": "Website links",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing channelLinks sanitizes HTTPS links"
+  },
+  {
+    "Section": "2",
+    "Category": "User Profile Management",
+    "Feature": "Multiple social links",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing labeled channelLinks; no provider access tokens required"
+  },
+  {
+    "Section": "2",
+    "Category": "User Profile Management",
+    "Feature": "Profile location",
+    "Status": "Implemented",
+    "Evidence / limits": "New optional public channel field; customization transaction regression tested"
+  },
+  {
+    "Section": "2",
+    "Category": "User Profile Management",
+    "Feature": "Pronouns",
+    "Status": "Implemented",
+    "Evidence / limits": "New optional public field with explicit visibility note"
+  },
+  {
+    "Section": "2",
+    "Category": "User Profile Management",
+    "Feature": "Occupation",
+    "Status": "Implemented",
+    "Evidence / limits": "New optional public field"
+  },
+  {
+    "Section": "2",
+    "Category": "User Profile Management",
+    "Feature": "Education",
+    "Status": "Implemented",
+    "Evidence / limits": "New optional public field"
+  },
+  {
+    "Section": "2",
+    "Category": "User Profile Management",
+    "Feature": "User interests",
+    "Status": "Implemented",
+    "Evidence / limits": "New optional public interests field; recommendation weighting not added"
+  },
+  {
+    "Section": "2",
+    "Category": "User Profile Management",
+    "Feature": "Verification badge",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing verified Google administrator workflow retained"
+  },
+  {
+    "Section": "2",
+    "Category": "User Profile Management",
+    "Feature": "Follower count",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing subscriber records; counts are channel subscriptions"
+  },
+  {
+    "Section": "2",
+    "Category": "User Profile Management",
+    "Feature": "Following count",
+    "Status": "Implemented",
+    "Evidence / limits": "Channel header shows exact outgoing subscription count from count RPC, on mobile and desktop"
+  },
+  {
+    "Section": "2",
+    "Category": "User Profile Management",
+    "Feature": "Friend count",
+    "Status": "Implemented",
+    "Evidence / limits": "v48 actual aggregate friend counts, mutual members and subscribers; tests/channel-counts-v48.mjs. Private friend lists remain restricted."
+  },
+  {
+    "Section": "2",
+    "Category": "User Profile Management",
+    "Feature": "Post count",
+    "Status": "Implemented",
+    "Evidence / limits": "v49: Exact count of accessible posts/media in the public profile aggregate RPC; private drafts are excluded for guests. tests/channel-counts-v48.mjs."
+  },
+  {
+    "Section": "2",
+    "Category": "User Profile Management",
+    "Feature": "Profile QR code",
+    "Status": "Implemented",
+    "Evidence / limits": "Self-hosted pinned QR encoder; same-origin clean profile links; SVG download; physical scan unverified"
+  },
+  {
+    "Section": "2",
+    "Category": "User Profile Management",
+    "Feature": "Shareable profile link",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing /@handle and /channel/id URLs"
+  },
+  {
+    "Section": "2",
+    "Category": "User Profile Management",
+    "Feature": "Private profile",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing channel visibility settings; external source URLs cannot enforce private media access"
+  },
+  {
+    "Section": "2",
+    "Category": "User Profile Management",
+    "Feature": "Profile analytics",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing channel analytics; not individual-profile visit analytics"
+  },
+  {
+    "Section": "2",
+    "Category": "User Profile Management",
+    "Feature": "Profile customization",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing customization plus five new optional public fields"
+  },
+  {
+    "Section": "2",
+    "Category": "User Profile Management",
+    "Feature": "Edit profile",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing owner-only channel customization with transaction checks"
+  },
+  {
+    "Section": "2",
+    "Category": "User Profile Management",
+    "Feature": "View other profiles",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing public/visibility-controlled channel routes"
+  },
+  {
+    "Section": "3",
+    "Category": "Friends, Followers and Connections",
+    "Feature": "Send friend requests",
+    "Status": "Implemented",
+    "Evidence / limits": "New social_connections table and /connections UI, account-level uniqueness"
+  },
+  {
+    "Section": "3",
+    "Category": "Friends, Followers and Connections",
+    "Feature": "Accept friend requests",
+    "Status": "Implemented",
+    "Evidence / limits": "Recipient-only pending\u2192accepted; SQL and UI\u2192Postgres tests"
+  },
+  {
+    "Section": "3",
+    "Category": "Friends, Followers and Connections",
+    "Feature": "Reject friend requests",
+    "Status": "Implemented",
+    "Evidence / limits": "Recipient-only pending\u2192rejected; SQL tests"
+  },
+  {
+    "Section": "3",
+    "Category": "Friends, Followers and Connections",
+    "Feature": "Cancel friend requests",
+    "Status": "Implemented",
+    "Evidence / limits": "Sender-only pending\u2192cancelled; SQL tests"
+  },
+  {
+    "Section": "3",
+    "Category": "Friends, Followers and Connections",
+    "Feature": "Unfriend",
+    "Status": "Implemented",
+    "Evidence / limits": "Participant-only accepted\u2192unfriended; SQL and UI\u2192Postgres tests"
+  },
+  {
+    "Section": "3",
+    "Category": "Friends, Followers and Connections",
+    "Feature": "Follow",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing channel subscription links; friend requests are separate"
+  },
+  {
+    "Section": "3",
+    "Category": "Friends, Followers and Connections",
+    "Feature": "Unfollow",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing channel subscription deletion"
+  },
+  {
+    "Section": "3",
+    "Category": "Friends, Followers and Connections",
+    "Feature": "Close friends",
+    "Status": "In Progress",
+    "Evidence / limits": "Existing subscription notification mode only; not a private close-friend audience"
+  },
+  {
+    "Section": "3",
+    "Category": "Friends, Followers and Connections",
+    "Feature": "Favorite people",
+    "Status": "Implemented",
+    "Evidence / limits": "v49: Private favorite creator list and optional favorite-only feed; account-synced, RLS protected. tests/workspace-v49.mjs."
+  },
+  {
+    "Section": "3",
+    "Category": "Friends, Followers and Connections",
+    "Feature": "Online status",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing presence sessions"
+  },
+  {
+    "Section": "3",
+    "Category": "Friends, Followers and Connections",
+    "Feature": "Following lists",
+    "Status": "Implemented",
+    "Evidence / limits": "v49: Paginated current-channel Following page; subscription settings remain on each profile."
+  },
+  {
+    "Section": "4",
+    "Category": "News Feed and Posts",
+    "Feature": "Home feed",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing feed regression in app-integration"
+  },
+  {
+    "Section": "4",
+    "Category": "News Feed and Posts",
+    "Feature": "Following feed",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing subscriptions feed"
+  },
+  {
+    "Section": "4",
+    "Category": "News Feed and Posts",
+    "Feature": "For You feed",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing distribution client and category preferences"
+  },
+  {
+    "Section": "4",
+    "Category": "News Feed and Posts",
+    "Feature": "Chronological feed",
+    "Status": "Implemented",
+    "Evidence / limits": "v49: Newest/oldest order for loaded feed content, with Load more and an explicit loaded-content scope. tests/workspace-v49.mjs."
+  },
+  {
+    "Section": "4",
+    "Category": "News Feed and Posts",
+    "Feature": "Algorithmic feed",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing recommendation/distribution functions; no unverified AI claim"
+  },
+  {
+    "Section": "4",
+    "Category": "News Feed and Posts",
+    "Feature": "Text posts",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing community publishing"
+  },
+  {
+    "Section": "4",
+    "Category": "News Feed and Posts",
+    "Feature": "Image posts",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing gallery image publishing; source format restrictions apply"
+  },
+  {
+    "Section": "4",
+    "Category": "News Feed and Posts",
+    "Feature": "Video posts",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing gallery Telegram gateway; 19 MiB maximum"
+  },
+  {
+    "Section": "4",
+    "Category": "News Feed and Posts",
+    "Feature": "Link posts",
+    "Status": "In Progress",
+    "Evidence / limits": "Existing imported external content retained; new gallery composer does not add arbitrary link entry"
+  },
+  {
+    "Section": "4",
+    "Category": "News Feed and Posts",
+    "Feature": "Save drafts",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing content draft flag and Studio management; no new offline draft auto-save"
+  },
+  {
+    "Section": "4",
+    "Category": "News Feed and Posts",
+    "Feature": "Publish posts",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing actual owned content commit regression tested"
+  },
+  {
+    "Section": "4",
+    "Category": "News Feed and Posts",
+    "Feature": "Edit posts",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing owner/editor content controls"
+  },
+  {
+    "Section": "4",
+    "Category": "News Feed and Posts",
+    "Feature": "Delete posts",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing owner/editor content controls"
+  },
+  {
+    "Section": "4",
+    "Category": "News Feed and Posts",
+    "Feature": "Schedule posts",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing publish_at visibility; not background external posting"
+  },
+  {
+    "Section": "4",
+    "Category": "News Feed and Posts",
+    "Feature": "Hashtags",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing tags/search index"
+  },
+  {
+    "Section": "4",
+    "Category": "News Feed and Posts",
+    "Feature": "User mentions",
+    "Status": "In Progress",
+    "Evidence / limits": "Existing @handle search; mention notifications not established"
+  },
+  {
+    "Section": "4",
+    "Category": "News Feed and Posts",
+    "Feature": "Location tagging",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing content location metadata; no live GPS implication"
+  },
+  {
+    "Section": "4",
+    "Category": "News Feed and Posts",
+    "Feature": "Poll posts",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing poll votes and close rules"
+  },
+  {
+    "Section": "4",
+    "Category": "News Feed and Posts",
+    "Feature": "Public/private posts",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing content visibility; external linked files remain public/unlisted"
+  },
+  {
+    "Section": "4",
+    "Category": "News Feed and Posts",
+    "Feature": "Save/bookmark posts",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing per-account library"
+  },
+  {
+    "Section": "4",
+    "Category": "News Feed and Posts",
+    "Feature": "Post views",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing counted view records"
+  },
+  {
+    "Section": "5",
+    "Category": "Photos and Image Editing",
+    "Feature": "Single image upload",
+    "Status": "Implemented",
+    "Evidence / limits": "Gallery selection; supported formats and 19 MiB Telegram bound"
+  },
+  {
+    "Section": "5",
+    "Category": "Photos and Image Editing",
+    "Feature": "Gallery selection",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing file pickers retained, optional editor added"
+  },
+  {
+    "Section": "5",
+    "Category": "Photos and Image Editing",
+    "Feature": "JPEG support",
+    "Status": "Implemented",
+    "Evidence / limits": "Native browser image decode/encode; editor canvas export"
+  },
+  {
+    "Section": "5",
+    "Category": "Photos and Image Editing",
+    "Feature": "PNG support",
+    "Status": "Implemented",
+    "Evidence / limits": "Native browser image decode/encode; editor canvas export"
+  },
+  {
+    "Section": "5",
+    "Category": "Photos and Image Editing",
+    "Feature": "WebP support",
+    "Status": "Implemented",
+    "Evidence / limits": "Browser-dependent native decode/encode; exported MIME determines filename"
+  },
+  {
+    "Section": "5",
+    "Category": "Photos and Image Editing",
+    "Feature": "GIF support",
+    "Status": "Implemented",
+    "Evidence / limits": "Upload supported; editor exports a still frame, not animated editing"
+  },
+  {
+    "Section": "5",
+    "Category": "Photos and Image Editing",
+    "Feature": "Crop",
+    "Status": "Implemented",
+    "Evidence / limits": "New center crop: original, square, 16:9, 9:16, 4:3; geometry tests"
+  },
+  {
+    "Section": "5",
+    "Category": "Photos and Image Editing",
+    "Feature": "Rotate",
+    "Status": "Implemented",
+    "Evidence / limits": "New 90\u00b0 image rotations; geometry and canvas-command tests"
+  },
+  {
+    "Section": "5",
+    "Category": "Photos and Image Editing",
+    "Feature": "Flip",
+    "Status": "Implemented",
+    "Evidence / limits": "New horizontal/vertical image flips"
+  },
+  {
+    "Section": "5",
+    "Category": "Photos and Image Editing",
+    "Feature": "Brightness adjustment",
+    "Status": "Implemented",
+    "Evidence / limits": "New canvas brightness filter; real visual QA outstanding"
+  },
+  {
+    "Section": "5",
+    "Category": "Photos and Image Editing",
+    "Feature": "Contrast adjustment",
+    "Status": "Implemented",
+    "Evidence / limits": "New canvas contrast filter; real visual QA outstanding"
+  },
+  {
+    "Section": "5",
+    "Category": "Photos and Image Editing",
+    "Feature": "Filters",
+    "Status": "Implemented",
+    "Evidence / limits": "Photo editor original/grayscale/sepia; not video/AR filters"
+  },
+  {
+    "Section": "5",
+    "Category": "Photos and Image Editing",
+    "Feature": "Saturation adjustment",
+    "Status": "Implemented",
+    "Evidence / limits": "New canvas saturation filter"
+  },
+  {
+    "Section": "5",
+    "Category": "Photos and Image Editing",
+    "Feature": "Text overlays",
+    "Status": "Implemented",
+    "Evidence / limits": "New still-image text overlay; not video text rendering"
+  },
+  {
+    "Section": "5",
+    "Category": "Photos and Image Editing",
+    "Feature": "Zoom",
+    "Status": "Implemented",
+    "Evidence / limits": "v49: Real photo viewer zoom in/out/fit/rotate controls; tests/image-viewer-v49.mjs."
+  },
+  {
+    "Section": "5",
+    "Category": "Photos and Image Editing",
+    "Feature": "Fullscreen image viewer",
+    "Status": "Implemented",
+    "Evidence / limits": "v49: Accessible photo viewer on image posts with browser fullscreen when supported."
+  },
+  {
+    "Section": "5",
+    "Category": "Photos and Image Editing",
+    "Feature": "Download images",
+    "Status": "Implemented",
+    "Evidence / limits": "v49: Bounded image binary download, up to 19 MiB; cross-origin sources must permit CORS. tests/image-viewer-v49.mjs."
+  },
+  {
+    "Section": "5",
+    "Category": "Photos and Image Editing",
+    "Feature": "Watermarks",
+    "Status": "Implemented",
+    "Evidence / limits": "New still-image text watermark"
+  },
+  {
+    "Section": "5",
+    "Category": "Photos and Image Editing",
+    "Feature": "Image compression",
+    "Status": "Implemented",
+    "Evidence / limits": "Canvas re-encoding, dimension cap and JPEG/WebP quality"
+  },
+  {
+    "Section": "5",
+    "Category": "Photos and Image Editing",
+    "Feature": "Quality selection",
+    "Status": "Implemented",
+    "Evidence / limits": "Image export JPEG/WebP quality slider; not adaptive video encoding"
+  },
+  {
+    "Section": "5",
+    "Category": "Photos and Image Editing",
+    "Feature": "Metadata removal",
+    "Status": "Implemented",
+    "Evidence / limits": "Pixels re-encoded to a new file; original file metadata is not copied"
+  },
+  {
+    "Section": "6",
+    "Category": "Long-Form Video Platform",
+    "Feature": "Long video uploads",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing gallery uploads, bounded by 19 MiB gateway; no multi-GB support"
+  },
+  {
+    "Section": "6",
+    "Category": "Long-Form Video Platform",
+    "Feature": "Video watch pages",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing native/YouTube source watch routes"
+  },
+  {
+    "Section": "6",
+    "Category": "Long-Form Video Platform",
+    "Feature": "MP4 support",
+    "Status": "Implemented",
+    "Evidence / limits": "Native browser codec compatibility applies"
+  },
+  {
+    "Section": "6",
+    "Category": "Long-Form Video Platform",
+    "Feature": "MOV support",
+    "Status": "Implemented",
+    "Evidence / limits": "File picker accepts QuickTime; browser/device codec compatibility applies"
+  },
+  {
+    "Section": "6",
+    "Category": "Long-Form Video Platform",
+    "Feature": "WebM support",
+    "Status": "Implemented",
+    "Evidence / limits": "Native browser codec compatibility applies"
+  },
+  {
+    "Section": "6",
+    "Category": "Long-Form Video Platform",
+    "Feature": "Fullscreen playback",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing native/YouTube controls; platform-specific behavior"
+  },
+  {
+    "Section": "6",
+    "Category": "Long-Form Video Platform",
+    "Feature": "Landscape playback",
+    "Status": "Implemented",
+    "Evidence / limits": "Responsive contain layout; device orientation testing outstanding"
+  },
+  {
+    "Section": "6",
+    "Category": "Long-Form Video Platform",
+    "Feature": "Thumbnails",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing thumbnail fields and gallery picker"
+  },
+  {
+    "Section": "6",
+    "Category": "Long-Form Video Platform",
+    "Feature": "Custom thumbnails",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing thumbnail gallery plus optional image editor"
+  },
+  {
+    "Section": "6",
+    "Category": "Long-Form Video Platform",
+    "Feature": "Video titles",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing metadata and search index"
+  },
+  {
+    "Section": "6",
+    "Category": "Long-Form Video Platform",
+    "Feature": "Video descriptions",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing metadata and chapters"
+  },
+  {
+    "Section": "6",
+    "Category": "Long-Form Video Platform",
+    "Feature": "Video tags",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing tags and search index"
+  },
+  {
+    "Section": "6",
+    "Category": "Long-Form Video Platform",
+    "Feature": "Categories",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing categories and real recommendation filters"
+  },
+  {
+    "Section": "6",
+    "Category": "Long-Form Video Platform",
+    "Feature": "Chapters",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing parsed chapter timestamps and search"
+  },
+  {
+    "Section": "6",
+    "Category": "Long-Form Video Platform",
+    "Feature": "Subtitle uploads",
+    "Status": "Implemented",
+    "Evidence / limits": "Studio WebVTT track manager, <=100 KiB per track, <=20 tracks per content; owner/editor policies"
+  },
+  {
+    "Section": "6",
+    "Category": "Long-Form Video Platform",
+    "Feature": "Playback speed",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing native/YouTube rate control"
+  },
+  {
+    "Section": "6",
+    "Category": "Long-Form Video Platform",
+    "Feature": "Skip forward/backward",
+    "Status": "Implemented",
+    "Evidence / limits": "New \u00b110 second menu and focused-player arrow keys, clamped to duration"
+  },
+  {
+    "Section": "6",
+    "Category": "Long-Form Video Platform",
+    "Feature": "Mini-player",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing same-node playback shell during loading; integration regression"
+  },
+  {
+    "Section": "6",
+    "Category": "Long-Form Video Platform",
+    "Feature": "Picture-in-Picture",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing browser capability-dependent PiP; no guarantee for external iframe sources"
+  },
+  {
+    "Section": "6",
+    "Category": "Long-Form Video Platform",
+    "Feature": "Theater mode",
+    "Status": "Implemented",
+    "Evidence / limits": "New long-player theater layout toggle; mobile visual QA outstanding"
+  },
+  {
+    "Section": "6",
+    "Category": "Long-Form Video Platform",
+    "Feature": "Video loop",
+    "Status": "Implemented",
+    "Evidence / limits": "New native-media loop toggle; embedded source not offered"
+  },
+  {
+    "Section": "6",
+    "Category": "Long-Form Video Platform",
+    "Feature": "Watch Later",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing library later flag"
+  },
+  {
+    "Section": "6",
+    "Category": "Long-Form Video Platform",
+    "Feature": "Watch history",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing per-user library history"
+  },
+  {
+    "Section": "6",
+    "Category": "Long-Form Video Platform",
+    "Feature": "Resume playback",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing rise playback persistence"
+  },
+  {
+    "Section": "6",
+    "Category": "Long-Form Video Platform",
+    "Feature": "Playlists",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing collection editor and routes"
+  },
+  {
+    "Section": "6",
+    "Category": "Long-Form Video Platform",
+    "Feature": "Playlist privacy",
+    "Status": "In Progress",
+    "Evidence / limits": "Existing collection/linked content visibility restrictions"
+  },
+  {
+    "Section": "6",
+    "Category": "Long-Form Video Platform",
+    "Feature": "Video likes/dislikes",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing authorized reactions"
+  },
+  {
+    "Section": "6",
+    "Category": "Long-Form Video Platform",
+    "Feature": "Video downloads",
+    "Status": "Implemented",
+    "Evidence / limits": "Direct supported media only, maximum 100 MiB; excludes YouTube/Drive"
+  },
+  {
+    "Section": "6",
+    "Category": "Long-Form Video Platform",
+    "Feature": "Offline viewing",
+    "Status": "Implemented",
+    "Evidence / limits": "Downloaded direct-media blobs in per-user IndexedDB; not full offline feed"
+  },
+  {
+    "Section": "6",
+    "Category": "Long-Form Video Platform",
+    "Feature": "Shareable video links",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing /watch and /shorts routes"
+  },
+  {
+    "Section": "6",
+    "Category": "Long-Form Video Platform",
+    "Feature": "Video embedding",
+    "Status": "Implemented",
+    "Evidence / limits": "New public-only /embed/id player and iframe copy; no stored user session; private content denied"
+  },
+  {
+    "Section": "6",
+    "Category": "Long-Form Video Platform",
+    "Feature": "Visibility controls",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing authorized content/channel controls"
+  },
+  {
+    "Section": "6",
+    "Category": "Long-Form Video Platform",
+    "Feature": "Upload progress",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing gateway XMLHttpRequest progress"
+  },
+  {
+    "Section": "6",
+    "Category": "Long-Form Video Platform",
+    "Feature": "Channel subscriptions",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing channel follow/unfollow and notification modes"
+  },
+  {
+    "Section": "6",
+    "Category": "Long-Form Video Platform",
+    "Feature": "Related videos",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing category/channel/Shorts filters and feed"
+  },
+  {
+    "Section": "7",
+    "Category": "Reels, Shorts, Stories and Status",
+    "Feature": "Short-form videos",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing Shorts player"
+  },
+  {
+    "Section": "7",
+    "Category": "Reels, Shorts, Stories and Status",
+    "Feature": "Vertical video feed",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing Shorts layout and source contain behavior"
+  },
+  {
+    "Section": "7",
+    "Category": "Reels, Shorts, Stories and Status",
+    "Feature": "Swipe navigation",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing Shorts navigation; physical-touch device QA outstanding"
+  },
+  {
+    "Section": "7",
+    "Category": "Reels, Shorts, Stories and Status",
+    "Feature": "Short video upload",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing gallery kind=short publishing"
+  },
+  {
+    "Section": "7",
+    "Category": "Reels, Shorts, Stories and Status",
+    "Feature": "Reel likes",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing authorized content reactions"
+  },
+  {
+    "Section": "7",
+    "Category": "Reels, Shorts, Stories and Status",
+    "Feature": "Reel comments",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing content comment interface"
+  },
+  {
+    "Section": "7",
+    "Category": "Reels, Shorts, Stories and Status",
+    "Feature": "Reel sharing",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing source link copy/system share where supported"
+  },
+  {
+    "Section": "7",
+    "Category": "Reels, Shorts, Stories and Status",
+    "Feature": "Reel saving",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing library/save actions"
+  },
+  {
+    "Section": "7",
+    "Category": "Reels, Shorts, Stories and Status",
+    "Feature": "Remix",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing source attribution and remix publishing retained"
+  },
+  {
+    "Section": "7",
+    "Category": "Reels, Shorts, Stories and Status",
+    "Feature": "Text overlays",
+    "Status": "Implemented",
+    "Evidence / limits": "New still-image text overlay; not video text rendering"
+  },
+  {
+    "Section": "7",
+    "Category": "Reels, Shorts, Stories and Status",
+    "Feature": "Reel drafts",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing content draft flag; not a local video editing project"
+  },
+  {
+    "Section": "7",
+    "Category": "Reels, Shorts, Stories and Status",
+    "Feature": "Stories",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing actual unexpired status entries/full-screen viewer"
+  },
+  {
+    "Section": "7",
+    "Category": "Reels, Shorts, Stories and Status",
+    "Feature": "Photo stories",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing image status source"
+  },
+  {
+    "Section": "7",
+    "Category": "Reels, Shorts, Stories and Status",
+    "Feature": "Video stories",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing selected video chapter/status source"
+  },
+  {
+    "Section": "7",
+    "Category": "Reels, Shorts, Stories and Status",
+    "Feature": "24-hour expiration",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing expires visibility and tests/status-viewer.mjs"
+  },
+  {
+    "Section": "7",
+    "Category": "Reels, Shorts, Stories and Status",
+    "Feature": "Story replies",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing mutual-member private message callback"
+  },
+  {
+    "Section": "7",
+    "Category": "Reels, Shorts, Stories and Status",
+    "Feature": "Story reactions",
+    "Status": "Implemented",
+    "Evidence / limits": "Eight private receipt emoji plus clear, own-column UPDATE only, creator viewer list; existing mutual-member private reply retained. status-receipts tests."
+  },
+  {
+    "Section": "7",
+    "Category": "Reels, Shorts, Stories and Status",
+    "Feature": "Status updates",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing status publishing/source references"
+  },
+  {
+    "Section": "7",
+    "Category": "Reels, Shorts, Stories and Status",
+    "Feature": "Status privacy",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing content visibility constraints"
+  },
+  {
+    "Section": "7",
+    "Category": "Reels, Shorts, Stories and Status",
+    "Feature": "Status mute",
+    "Status": "Implemented",
+    "Evidence / limits": "v49: Muted channel preference hides its active statuses as well as feed/search content. Subscriptions remain unchanged."
+  },
+  {
+    "Section": "7",
+    "Category": "Reels, Shorts, Stories and Status",
+    "Feature": "Status read receipts",
+    "Status": "Implemented",
+    "Evidence / limits": "Server-backed per-account seen receipts for active statuses; creator-only paginated viewer list, source-status support, cross-device hydration and negative RLS tests"
+  },
+  {
+    "Section": "8",
+    "Category": "Live Streaming",
+    "Feature": "Video livestreaming",
+    "Status": "In Progress",
+    "Evidence / limits": "v48 SQL authorization, HTTP and SDK lifecycle tested; physical Agora/OBS media acceptance pending. docs/V48-RELEASE.md."
+  },
+  {
+    "Section": "8",
+    "Category": "Live Streaming",
+    "Feature": "Audio-only live",
+    "Status": "In Progress",
+    "Evidence / limits": "v48 SQL authorization, HTTP and SDK lifecycle tested; physical Agora/OBS media acceptance pending. docs/V48-RELEASE.md."
+  },
+  {
+    "Section": "8",
+    "Category": "Live Streaming",
+    "Feature": "Webcam livestreaming",
+    "Status": "In Progress",
+    "Evidence / limits": "v48 SQL authorization, HTTP and SDK lifecycle tested; physical Agora/OBS media acceptance pending. docs/V48-RELEASE.md."
+  },
+  {
+    "Section": "8",
+    "Category": "Live Streaming",
+    "Feature": "Screen sharing",
+    "Status": "In Progress",
+    "Evidence / limits": "v48 SQL authorization, HTTP and SDK lifecycle tested; physical Agora/OBS media acceptance pending. docs/V48-RELEASE.md."
+  },
+  {
+    "Section": "8",
+    "Category": "Live Streaming",
+    "Feature": "Live links",
+    "Status": "In Progress",
+    "Evidence / limits": "v48 SQL authorization, HTTP and SDK lifecycle tested; physical Agora/OBS media acceptance pending. docs/V48-RELEASE.md."
+  },
+  {
+    "Section": "8",
+    "Category": "Live Streaming",
+    "Feature": "Co-hosts",
+    "Status": "In Progress",
+    "Evidence / limits": "v45: server-authorized room/token or verified chunk/resume code and real SQL/HTTP/UI tests added; Agora credentials and real-device/external 2 GiB acceptance outstanding. See docs/AGORA-AND-UPLOAD-DELIVERY.md."
+  },
+  {
+    "Section": "8",
+    "Category": "Live Streaming",
+    "Feature": "Multi-guest live",
+    "Status": "In Progress",
+    "Evidence / limits": "v48 SQL authorization, HTTP and SDK lifecycle tested; physical Agora/OBS media acceptance pending. docs/V48-RELEASE.md."
+  },
+  {
+    "Section": "8",
+    "Category": "Live Streaming",
+    "Feature": "RTMP support",
+    "Status": "In Progress",
+    "Evidence / limits": "v48 SQL authorization, HTTP and SDK lifecycle tested; physical Agora/OBS media acceptance pending. docs/V48-RELEASE.md."
+  },
+  {
+    "Section": "9",
+    "Category": "Reactions and Comments",
+    "Feature": "Like",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing authorized video/content reaction"
+  },
+  {
+    "Section": "9",
+    "Category": "Reactions and Comments",
+    "Feature": "Unlike",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing reaction removal/toggle"
+  },
+  {
+    "Section": "9",
+    "Category": "Reactions and Comments",
+    "Feature": "Dislike",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing video reaction -1"
+  },
+  {
+    "Section": "9",
+    "Category": "Reactions and Comments",
+    "Feature": "Comments",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing comments and author controls"
+  },
+  {
+    "Section": "9",
+    "Category": "Reactions and Comments",
+    "Feature": "Comment replies",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing parent comment support"
+  },
+  {
+    "Section": "9",
+    "Category": "Reactions and Comments",
+    "Feature": "Edit comments",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing author edit controls"
+  },
+  {
+    "Section": "9",
+    "Category": "Reactions and Comments",
+    "Feature": "Delete comments",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing author/editor checks"
+  },
+  {
+    "Section": "9",
+    "Category": "Reactions and Comments",
+    "Feature": "Pin comments",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing creator moderation; previously identified comment-creation hardening is not deployed"
+  },
+  {
+    "Section": "9",
+    "Category": "Reactions and Comments",
+    "Feature": "Newest sorting",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing comment order"
+  },
+  {
+    "Section": "9",
+    "Category": "Reactions and Comments",
+    "Feature": "Report comments",
+    "Status": "Implemented",
+    "Evidence / limits": "Video comments include Report; stores reference and volunteered details in private ticket"
+  },
+  {
+    "Section": "10",
+    "Category": "Private Messaging",
+    "Feature": "One-to-one chat",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing mutual subscription access and live message data"
+  },
+  {
+    "Section": "10",
+    "Category": "Private Messaging",
+    "Feature": "Group chat",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing room membership model; previously identified invite-read hardening is not deployed"
+  },
+  {
+    "Section": "10",
+    "Category": "Private Messaging",
+    "Feature": "Text messages",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing authorized chat commit"
+  },
+  {
+    "Section": "10",
+    "Category": "Private Messaging",
+    "Feature": "Emoji messages",
+    "Status": "Implemented",
+    "Evidence / limits": "v48 categorized searchable emoji picker inserts at cursor and keeps recent choices; tests/emoji-picker.mjs."
+  },
+  {
+    "Section": "10",
+    "Category": "Private Messaging",
+    "Feature": "Stickers",
+    "Status": "Implemented",
+    "Evidence / limits": "v48 searchable 1286 emoji PNG sticker renderer and custom image upload; tests/emoji-picker.mjs. Physical delivery acceptance pending."
+  },
+  {
+    "Section": "10",
+    "Category": "Private Messaging",
+    "Feature": "Photo messages",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing signed Cloudinary media flow"
+  },
+  {
+    "Section": "10",
+    "Category": "Private Messaging",
+    "Feature": "Video messages",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing signed Cloudinary media flow"
+  },
+  {
+    "Section": "10",
+    "Category": "Private Messaging",
+    "Feature": "Voice messages",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing audio message recording/upload flow"
+  },
+  {
+    "Section": "10",
+    "Category": "Private Messaging",
+    "Feature": "Voice playback",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing audio message player"
+  },
+  {
+    "Section": "10",
+    "Category": "Private Messaging",
+    "Feature": "Voice playback speed",
+    "Status": "Implemented",
+    "Evidence / limits": "v49: 1x/1.25x/1.5x/2x on loaded voice/audio messages; private per-chat account preference."
+  },
+  {
+    "Section": "10",
+    "Category": "Private Messaging",
+    "Feature": "Read receipts",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing inbox read position/unread counters; not universal status receipts"
+  },
+  {
+    "Section": "10",
+    "Category": "Private Messaging",
+    "Feature": "Typing indicators",
+    "Status": "In Progress",
+    "Evidence / limits": "Existing presence/session logic; live cross-device QA outstanding"
+  },
+  {
+    "Section": "10",
+    "Category": "Private Messaging",
+    "Feature": "Online status",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing presence sessions"
+  },
+  {
+    "Section": "10",
+    "Category": "Private Messaging",
+    "Feature": "Last seen",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing presence sessions"
+  },
+  {
+    "Section": "10",
+    "Category": "Private Messaging",
+    "Feature": "Reply to messages",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing same-chat reference validation"
+  },
+  {
+    "Section": "10",
+    "Category": "Private Messaging",
+    "Feature": "Message reactions",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing own-key changes only"
+  },
+  {
+    "Section": "10",
+    "Category": "Private Messaging",
+    "Feature": "Edit messages",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing sender-only edit"
+  },
+  {
+    "Section": "10",
+    "Category": "Private Messaging",
+    "Feature": "Delete for me",
+    "Status": "Implemented",
+    "Evidence / limits": "v49: Hides selected messages on the current account only. Restore hidden messages in conversation tools. Original messages remain."
+  },
+  {
+    "Section": "10",
+    "Category": "Private Messaging",
+    "Feature": "Delete for everyone",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing sender deletion; remote cache behavior unverified"
+  },
+  {
+    "Section": "10",
+    "Category": "Private Messaging",
+    "Feature": "Star messages",
+    "Status": "Implemented",
+    "Evidence / limits": "v49: Private message references; saved messages are reauthorized before display, not copied to a public feed."
+  },
+  {
+    "Section": "10",
+    "Category": "Private Messaging",
+    "Feature": "Pin conversations",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing device-scoped pin/archive/mute controls are preserved and visible in Inbox conversation menus. tests/cosmic-ui.mjs. Not cross-device synchronized."
+  },
+  {
+    "Section": "10",
+    "Category": "Private Messaging",
+    "Feature": "Search chats",
+    "Status": "Implemented",
+    "Evidence / limits": "v49: Search loaded conversation names, handles and most recent text; existing archive/pin/mute controls preserved."
+  },
+  {
+    "Section": "10",
+    "Category": "Private Messaging",
+    "Feature": "Search messages",
+    "Status": "Implemented",
+    "Evidence / limits": "v49: Search loaded messages with text/media/star filters. Earlier messages remain loadable."
+  },
+  {
+    "Section": "10",
+    "Category": "Private Messaging",
+    "Feature": "Archive chats",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing device-scoped pin/archive/mute controls are preserved and visible in Inbox conversation menus. tests/cosmic-ui.mjs. Not cross-device synchronized."
+  },
+  {
+    "Section": "10",
+    "Category": "Private Messaging",
+    "Feature": "Mute chats",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing device-scoped pin/archive/mute controls are preserved and visible in Inbox conversation menus. tests/cosmic-ui.mjs. Not cross-device synchronized."
+  },
+  {
+    "Section": "10",
+    "Category": "Private Messaging",
+    "Feature": "Media gallery",
+    "Status": "Implemented",
+    "Evidence / limits": "v49: Gallery of loaded accessible media with jump to original conversation and existing private media download checks."
+  },
+  {
+    "Section": "10",
+    "Category": "Private Messaging",
+    "Feature": "Export chats",
+    "Status": "Implemented",
+    "Evidence / limits": "v49: Exports loaded accessible non-deleted message metadata/text only; excludes media binaries and messages hidden by this account."
+  },
+  {
+    "Section": "10",
+    "Category": "Private Messaging",
+    "Feature": "Broadcast messages",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing private broadcast lists and channel broadcast tools"
+  },
+  {
+    "Section": "10",
+    "Category": "Private Messaging",
+    "Feature": "Unread counters",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing filtered incoming unread queries"
+  },
+  {
+    "Section": "11",
+    "Category": "Voice and Video Calls",
+    "Feature": "One-to-one voice calls",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing ZEGO token/room integration; real devices not tested here"
+  },
+  {
+    "Section": "11",
+    "Category": "Voice and Video Calls",
+    "Feature": "One-to-one video calls",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing ZEGO token/room integration; real devices not tested here"
+  },
+  {
+    "Section": "11",
+    "Category": "Voice and Video Calls",
+    "Feature": "Group voice calls",
+    "Status": "In Progress",
+    "Evidence / limits": "v45: server-authorized room/token or verified chunk/resume code and real SQL/HTTP/UI tests added; Agora credentials and real-device/external 2 GiB acceptance outstanding. See docs/AGORA-AND-UPLOAD-DELIVERY.md."
+  },
+  {
+    "Section": "11",
+    "Category": "Voice and Video Calls",
+    "Feature": "Group video calls",
+    "Status": "In Progress",
+    "Evidence / limits": "v45: server-authorized room/token or verified chunk/resume code and real SQL/HTTP/UI tests added; Agora credentials and real-device/external 2 GiB acceptance outstanding. See docs/AGORA-AND-UPLOAD-DELIVERY.md."
+  },
+  {
+    "Section": "11",
+    "Category": "Voice and Video Calls",
+    "Feature": "Incoming call ringing",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing call state and permissions retry"
+  },
+  {
+    "Section": "11",
+    "Category": "Voice and Video Calls",
+    "Feature": "Accept/reject calls",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing real call state handlers"
+  },
+  {
+    "Section": "11",
+    "Category": "Voice and Video Calls",
+    "Feature": "Call history",
+    "Status": "Implemented",
+    "Evidence / limits": "Inbox \u2192 Calls: real persisted incoming/outgoing history, 100-row cursor pagination, channel filter and durations tested against 102 SQL records; real provider call delivery remains separate"
+  },
+  {
+    "Section": "11",
+    "Category": "Voice and Video Calls",
+    "Feature": "Mute microphone",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing engine handler regression tested"
+  },
+  {
+    "Section": "11",
+    "Category": "Voice and Video Calls",
+    "Feature": "Camera on/off",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing engine handler regression tested"
+  },
+  {
+    "Section": "11",
+    "Category": "Voice and Video Calls",
+    "Feature": "Reconnection",
+    "Status": "In Progress",
+    "Evidence / limits": "Existing call/session reconnection logic; live network fault QA outstanding"
+  },
+  {
+    "Section": "12",
+    "Category": "Groups and Communities",
+    "Feature": "Create groups",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing private room UI"
+  },
+  {
+    "Section": "12",
+    "Category": "Groups and Communities",
+    "Feature": "Group names/descriptions",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing room metadata"
+  },
+  {
+    "Section": "12",
+    "Category": "Groups and Communities",
+    "Feature": "Invite links",
+    "Status": "In Progress",
+    "Evidence / limits": "Existing rooms; invite authorization issue remains identified and unpatched"
+  },
+  {
+    "Section": "12",
+    "Category": "Groups and Communities",
+    "Feature": "Member lists",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing room memberships"
+  },
+  {
+    "Section": "12",
+    "Category": "Groups and Communities",
+    "Feature": "Remove members",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing room ownership controls"
+  },
+  {
+    "Section": "13",
+    "Category": "Pages, Channels and Businesses",
+    "Feature": "Video channels",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing channels and public routes"
+  },
+  {
+    "Section": "13",
+    "Category": "Pages, Channels and Businesses",
+    "Feature": "Channel subscriptions",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing channel follow/unfollow and notification modes"
+  },
+  {
+    "Section": "13",
+    "Category": "Pages, Channels and Businesses",
+    "Feature": "Unsubscribe",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing subscription link removal"
+  },
+  {
+    "Section": "13",
+    "Category": "Pages, Channels and Businesses",
+    "Feature": "Subscriber counts",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing channel link counts"
+  },
+  {
+    "Section": "13",
+    "Category": "Pages, Channels and Businesses",
+    "Feature": "Categories",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing categories and real recommendation filters"
+  },
+  {
+    "Section": "13",
+    "Category": "Pages, Channels and Businesses",
+    "Feature": "Contact information",
+    "Status": "Implemented",
+    "Evidence / limits": "Optional channel social links plus publisher support email"
+  },
+  {
+    "Section": "13",
+    "Category": "Pages, Channels and Businesses",
+    "Feature": "Multiple admins",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing channel owner/editor access invitations"
+  },
+  {
+    "Section": "13",
+    "Category": "Pages, Channels and Businesses",
+    "Feature": "Role permissions",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing owner/editor/verified site-admin rules"
+  },
+  {
+    "Section": "13",
+    "Category": "Pages, Channels and Businesses",
+    "Feature": "Page insights",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing channel/Studio analytics"
+  },
+  {
+    "Section": "13",
+    "Category": "Pages, Channels and Businesses",
+    "Feature": "Post scheduling",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing scheduled visibility timestamp"
+  },
+  {
+    "Section": "13",
+    "Category": "Pages, Channels and Businesses",
+    "Feature": "Channel playlists",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing collections"
+  },
+  {
+    "Section": "13",
+    "Category": "Pages, Channels and Businesses",
+    "Feature": "Community posts",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing community kind"
+  },
+  {
+    "Section": "13",
+    "Category": "Pages, Channels and Businesses",
+    "Feature": "Channel banners",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing customization/gallery flow"
+  },
+  {
+    "Section": "13",
+    "Category": "Pages, Channels and Businesses",
+    "Feature": "Channel trailers",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing featured source"
+  },
+  {
+    "Section": "13",
+    "Category": "Pages, Channels and Businesses",
+    "Feature": "Broadcast channels",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing channel broadcast series; not external livestream infrastructure"
+  },
+  {
+    "Section": "14",
+    "Category": "Search and Discovery",
+    "Feature": "Global search",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing indexed RPC search"
+  },
+  {
+    "Section": "14",
+    "Category": "Search and Discovery",
+    "Feature": "Username search",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing @handle/channel search"
+  },
+  {
+    "Section": "14",
+    "Category": "Search and Discovery",
+    "Feature": "Video search",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing title/tag/content search"
+  },
+  {
+    "Section": "14",
+    "Category": "Search and Discovery",
+    "Feature": "Reels search",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing Shorts content filter"
+  },
+  {
+    "Section": "14",
+    "Category": "Search and Discovery",
+    "Feature": "Hashtag search",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing tags index"
+  },
+  {
+    "Section": "14",
+    "Category": "Search and Discovery",
+    "Feature": "Channel search",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing channels/indexed search"
+  },
+  {
+    "Section": "14",
+    "Category": "Search and Discovery",
+    "Feature": "Search suggestions",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing loaded title suggestions"
+  },
+  {
+    "Section": "14",
+    "Category": "Search and Discovery",
+    "Feature": "Search history",
+    "Status": "Implemented",
+    "Evidence / limits": "Opt-in account history in PostgreSQL; save/upsert/list/clear tested with real RLS"
+  },
+  {
+    "Section": "14",
+    "Category": "Search and Discovery",
+    "Feature": "Clear history",
+    "Status": "Implemented",
+    "Evidence / limits": "Account-isolated search history deletion from Search history panel"
+  },
+  {
+    "Section": "14",
+    "Category": "Search and Discovery",
+    "Feature": "Category browsing",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing category filters"
+  },
+  {
+    "Section": "14",
+    "Category": "Search and Discovery",
+    "Feature": "Date filtering",
+    "Status": "Implemented",
+    "Evidence / limits": "v49: Date range filter for loaded content search results: 24 hours, 7 days, 30 days, any time."
+  },
+  {
+    "Section": "14",
+    "Category": "Search and Discovery",
+    "Feature": "Result sorting",
+    "Status": "Implemented",
+    "Evidence / limits": "v49: Recommended/newest/oldest/recorded views sorting of loaded content results."
+  },
+  {
+    "Section": "14",
+    "Category": "Search and Discovery",
+    "Feature": "Personalized recommendations",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing distribution/rise events; no guarantee of AI profiling"
+  },
+  {
+    "Section": "14",
+    "Category": "Search and Discovery",
+    "Feature": "Related videos",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing category/channel/Shorts filters and feed"
+  },
+  {
+    "Section": "14",
+    "Category": "Search and Discovery",
+    "Feature": "Not Interested",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing local feed preference"
+  },
+  {
+    "Section": "14",
+    "Category": "Search and Discovery",
+    "Feature": "Hide recommendations",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing local video/channel hide preference"
+  },
+  {
+    "Section": "14",
+    "Category": "Search and Discovery",
+    "Feature": "Muted keywords",
+    "Status": "Implemented",
+    "Evidence / limits": "v49: Account-private keyword phrases filter feed/search titles, descriptions, tags and channel names."
+  },
+  {
+    "Section": "14",
+    "Category": "Search and Discovery",
+    "Feature": "Follow hashtags",
+    "Status": "Implemented",
+    "Evidence / limits": "v49: Private followed-tag list and tag-only feed filtering; no claim of public hashtag follower totals."
+  },
+  {
+    "Section": "14",
+    "Category": "Search and Discovery",
+    "Feature": "Creator discovery",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing channel search/discovery"
+  },
+  {
+    "Section": "15",
+    "Category": "Notifications",
+    "Feature": "In-app notifications",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing subscription/notification list"
+  },
+  {
+    "Section": "15",
+    "Category": "Notifications",
+    "Feature": "Comments",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing comments and author controls"
+  },
+  {
+    "Section": "15",
+    "Category": "Notifications",
+    "Feature": "Incoming calls",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing incoming call flow"
+  },
+  {
+    "Section": "15",
+    "Category": "Notifications",
+    "Feature": "Notification sounds",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing chat/call media settings"
+  },
+  {
+    "Section": "15",
+    "Category": "Notifications",
+    "Feature": "Custom sounds",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing selected audio settings"
+  },
+  {
+    "Section": "16",
+    "Category": "Privacy and Security",
+    "Feature": "Public/private accounts",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing channel visibility; Auth identity is not a public profile"
+  },
+  {
+    "Section": "16",
+    "Category": "Privacy and Security",
+    "Feature": "Hide profile information",
+    "Status": "Implemented",
+    "Evidence / limits": "Optional public profile fields can be cleared; channel visibility restricts profile"
+  },
+  {
+    "Section": "16",
+    "Category": "Privacy and Security",
+    "Feature": "Mute",
+    "Status": "Implemented",
+    "Evidence / limits": "v49: Account-private channel feed/search/status mute, managed in Content preferences. This is not a chat block."
+  },
+  {
+    "Section": "16",
+    "Category": "Privacy and Security",
+    "Feature": "Logout all devices",
+    "Status": "Implemented",
+    "Evidence / limits": "New other refresh-session revocation; access tokens remain valid until expiry"
+  },
+  {
+    "Section": "16",
+    "Category": "Privacy and Security",
+    "Feature": "Revoke sessions",
+    "Status": "Implemented",
+    "Evidence / limits": "New signOut scope=others; no individual session listing"
+  },
+  {
+    "Section": "16",
+    "Category": "Privacy and Security",
+    "Feature": "TLS encryption",
+    "Status": "Implemented",
+    "Evidence / limits": "Published HTTPS domains; transport encryption is not E2EE"
+  },
+  {
+    "Section": "16",
+    "Category": "Privacy and Security",
+    "Feature": "Privacy dashboard",
+    "Status": "Implemented",
+    "Evidence / limits": "v49: Content preferences and original Settings account/privacy controls reachable from the App hub."
+  },
+  {
+    "Section": "16",
+    "Category": "Privacy and Security",
+    "Feature": "Data export",
+    "Status": "Implemented",
+    "Evidence / limits": "New owned content/library JSON export only; excludes chat archive/media/auth tokens"
+  },
+  {
+    "Section": "16",
+    "Category": "Privacy and Security",
+    "Feature": "Data deletion",
+    "Status": "In Progress",
+    "Evidence / limits": "Support request via published Privacy Policy; no self-service permanent deletion added"
+  },
+  {
+    "Section": "16",
+    "Category": "Privacy and Security",
+    "Feature": "Permission management",
+    "Status": "Implemented",
+    "Evidence / limits": "New current browser permission status; device settings control revocation"
+  },
+  {
+    "Section": "16",
+    "Category": "Privacy and Security",
+    "Feature": "Camera permissions",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing calls prompt; new permissions status query"
+  },
+  {
+    "Section": "16",
+    "Category": "Privacy and Security",
+    "Feature": "Microphone permissions",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing calls/recording prompt; new permissions status query"
+  },
+  {
+    "Section": "17",
+    "Category": "Safety and Moderation",
+    "Feature": "Report users",
+    "Status": "Implemented",
+    "Evidence / limits": "Channel About \u2192 Report channel opens a private safety ticket; administrator review/replies"
+  },
+  {
+    "Section": "17",
+    "Category": "Safety and Moderation",
+    "Feature": "Report posts",
+    "Status": "Implemented",
+    "Evidence / limits": "Community cards expose Report post through the existing real content-report API; owner/admin RLS and UI action tested"
+  },
+  {
+    "Section": "17",
+    "Category": "Safety and Moderation",
+    "Feature": "Report videos",
+    "Status": "Implemented",
+    "Evidence / limits": "content_reports insert + private admin queue, tests/content-reports.mjs"
+  },
+  {
+    "Section": "17",
+    "Category": "Safety and Moderation",
+    "Feature": "Report comments",
+    "Status": "Implemented",
+    "Evidence / limits": "Video comments include Report; stores reference and volunteered details in private ticket"
+  },
+  {
+    "Section": "17",
+    "Category": "Safety and Moderation",
+    "Feature": "Report messages",
+    "Status": "Implemented",
+    "Evidence / limits": "Message action menu Report; no automatic copying of the private conversation"
+  },
+  {
+    "Section": "17",
+    "Category": "Safety and Moderation",
+    "Feature": "Report groups",
+    "Status": "Implemented",
+    "Evidence / limits": "Group conversation settings Report creates a private safety ticket with reference"
+  },
+  {
+    "Section": "17",
+    "Category": "Safety and Moderation",
+    "Feature": "Report fake accounts",
+    "Status": "Implemented",
+    "Evidence / limits": "Safety ticket via Report channel; explain impersonation/fake-account concern in details"
+  },
+  {
+    "Section": "17",
+    "Category": "Safety and Moderation",
+    "Feature": "Report impersonation",
+    "Status": "Implemented",
+    "Evidence / limits": "Safety ticket via Report channel and private staff discussion"
+  },
+  {
+    "Section": "17",
+    "Category": "Safety and Moderation",
+    "Feature": "Copyright reports",
+    "Status": "Implemented",
+    "Evidence / limits": "Report reason and published support/copyright instructions"
+  },
+  {
+    "Section": "17",
+    "Category": "Safety and Moderation",
+    "Feature": "Harassment reports",
+    "Status": "Implemented",
+    "Evidence / limits": "Report reason with optional details"
+  },
+  {
+    "Section": "17",
+    "Category": "Safety and Moderation",
+    "Feature": "Community guidelines",
+    "Status": "Implemented",
+    "Evidence / limits": "Public static /community-guidelines, sitemap and Settings link"
+  },
+  {
+    "Section": "17",
+    "Category": "Safety and Moderation",
+    "Feature": "Moderation dashboard",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing whitelist admin + content report queue"
+  },
+  {
+    "Section": "17",
+    "Category": "Safety and Moderation",
+    "Feature": "Review queue",
+    "Status": "Implemented",
+    "Evidence / limits": "Private pending/reviewing/resolved/dismissed records"
+  },
+  {
+    "Section": "17",
+    "Category": "Safety and Moderation",
+    "Feature": "Human moderation",
+    "Status": "In Progress",
+    "Evidence / limits": "Admin review workflow exists; actual staffing/response time is operational, not code"
+  },
+  {
+    "Section": "17",
+    "Category": "Safety and Moderation",
+    "Feature": "Report tracking",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing content-report history plus private support/safety ticket statuses and replies"
+  },
+  {
+    "Section": "17",
+    "Category": "Safety and Moderation",
+    "Feature": "Appeals",
+    "Status": "Implemented",
+    "Evidence / limits": "In-app appeal ticket category, administrator review/reply/status; operational response timing not guaranteed"
+  },
+  {
+    "Section": "18",
+    "Category": "Creator Studio and Analytics",
+    "Feature": "Creator dashboard",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing Studio"
+  },
+  {
+    "Section": "18",
+    "Category": "Creator Studio and Analytics",
+    "Feature": "Video analytics",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing recorded playback sessions and metrics; prior anti-inflation hardening not deployed"
+  },
+  {
+    "Section": "18",
+    "Category": "Creator Studio and Analytics",
+    "Feature": "Reels analytics",
+    "Status": "Implemented",
+    "Evidence / limits": "Studio \u2192 Analytics \u2192 Shorts analytics table shows recorded views/watch minutes and sampled sessions for loaded Shorts; metadata pagination retained"
+  },
+  {
+    "Section": "18",
+    "Category": "Creator Studio and Analytics",
+    "Feature": "Profile analytics",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing channel analytics; not individual-profile visit analytics"
+  },
+  {
+    "Section": "18",
+    "Category": "Creator Studio and Analytics",
+    "Feature": "View counts",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing unique counted view data"
+  },
+  {
+    "Section": "18",
+    "Category": "Creator Studio and Analytics",
+    "Feature": "Unique viewers",
+    "Status": "In Progress",
+    "Evidence / limits": "Existing view documents; precise aggregate UI coverage unverified"
+  },
+  {
+    "Section": "18",
+    "Category": "Creator Studio and Analytics",
+    "Feature": "Watch time",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing recorded session seconds; prior concurrent-session issue remains"
+  },
+  {
+    "Section": "18",
+    "Category": "Creator Studio and Analytics",
+    "Feature": "Retention graphs",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing recorded bins"
+  },
+  {
+    "Section": "18",
+    "Category": "Creator Studio and Analytics",
+    "Feature": "Follower growth",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing subscription event totals"
+  },
+  {
+    "Section": "18",
+    "Category": "Creator Studio and Analytics",
+    "Feature": "Audience location",
+    "Status": "In Progress",
+    "Evidence / limits": "Existing approximate region metadata; location is not guaranteed accurate"
+  },
+  {
+    "Section": "18",
+    "Category": "Creator Studio and Analytics",
+    "Feature": "Draft management",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing Studio content drafts"
+  },
+  {
+    "Section": "18",
+    "Category": "Creator Studio and Analytics",
+    "Feature": "Bulk uploads",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing bulk metadata/editor tools; no arbitrary multi-GB media merger"
+  },
+  {
+    "Section": "18",
+    "Category": "Creator Studio and Analytics",
+    "Feature": "Thumbnail management",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing galleries/Studio metadata"
+  },
+  {
+    "Section": "18",
+    "Category": "Creator Studio and Analytics",
+    "Feature": "Subtitle management",
+    "Status": "Implemented",
+    "Evidence / limits": "Save/replace/delete by content language; immutable uploader and content identity"
+  },
+  {
+    "Section": "18",
+    "Category": "Creator Studio and Analytics",
+    "Feature": "Collaborator permissions",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing owned/editor invitation flow"
+  },
+  {
+    "Section": "18",
+    "Category": "Creator Studio and Analytics",
+    "Feature": "Creator verification",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing verified-admin badge workflow"
+  },
+  {
+    "Section": "18",
+    "Category": "Creator Studio and Analytics",
+    "Feature": "CSV export",
+    "Status": "Implemented",
+    "Evidence / limits": "v49: Creator Studio exports up to 5000 owned channel content metadata rows with spreadsheet-formula escaping. No invented analytics."
+  },
+  {
+    "Section": "21",
+    "Category": "Events and Location",
+    "Feature": "Event creation",
+    "Status": "Implemented",
+    "Evidence / limits": "New Events UI \u2192 RLS-protected PostgreSQL create/edit; tests/community-services-ui.mjs"
+  },
+  {
+    "Section": "21",
+    "Category": "Events and Location",
+    "Feature": "Public events",
+    "Status": "Implemented",
+    "Evidence / limits": "Public event access without sign-in; cancelled events shown only in organizer view by default"
+  },
+  {
+    "Section": "21",
+    "Category": "Events and Location",
+    "Feature": "Private events",
+    "Status": "Implemented",
+    "Evidence / limits": "Organizer/invited-account visibility; outsider denial and invitation revocation tested"
+  },
+  {
+    "Section": "21",
+    "Category": "Events and Location",
+    "Feature": "RSVP",
+    "Status": "Implemented",
+    "Evidence / limits": "Going/interested/not going; response belongs to authenticated account"
+  },
+  {
+    "Section": "21",
+    "Category": "Events and Location",
+    "Feature": "Guest invitations",
+    "Status": "Implemented",
+    "Evidence / limits": "Organizer invites an account by visible channel handle; invitation persists in event_guests"
+  },
+  {
+    "Section": "21",
+    "Category": "Events and Location",
+    "Feature": "Guest lists",
+    "Status": "Implemented",
+    "Evidence / limits": "Organizer-only guest list with pagination; other users see only their own RSVP"
+  },
+  {
+    "Section": "21",
+    "Category": "Events and Location",
+    "Feature": "Event dates",
+    "Status": "Implemented",
+    "Evidence / limits": "Timezone-aware start/end; local date input, stored timestamps, validation up to 31-day duration"
+  },
+  {
+    "Section": "21",
+    "Category": "Events and Location",
+    "Feature": "Event discussions",
+    "Status": "Implemented",
+    "Evidence / limits": "Authorized event comments with author/organizer delete; private discussion RLS tested"
+  },
+  {
+    "Section": "21",
+    "Category": "Events and Location",
+    "Feature": "Calendar export",
+    "Status": "Implemented",
+    "Evidence / limits": "Actual UTC .ics export with escaped/folded text and safe URLs; calendar app import not physically tested"
+  },
+  {
+    "Section": "21",
+    "Category": "Events and Location",
+    "Feature": "Event sharing",
+    "Status": "Implemented",
+    "Evidence / limits": "Share sheet or copy event URL; private event link still requires an invitation"
+  },
+  {
+    "Section": "21",
+    "Category": "Events and Location",
+    "Feature": "Organizer dashboard",
+    "Status": "Implemented",
+    "Evidence / limits": "Owned events, edit/cancel/restore, invitations and guest management"
+  },
+  {
+    "Section": "22",
+    "Category": "AI and Advanced Editing",
+    "Feature": "Photo editor",
+    "Status": "Implemented",
+    "Evidence / limits": "v49: Existing local canvas crop/rotate/filter/text editor, original entry preserved in v49 App hub. tests/photo-editor.mjs."
+  },
+  {
+    "Section": "22",
+    "Category": "AI and Advanced Editing",
+    "Feature": "Video editor",
+    "Status": "Implemented",
+    "Evidence / limits": "v49: Existing local non-AI trim/split/reorder/speed/text/audio/export tools, discoverable in App hub; actual device codec acceptance separate. tests/video-editor.mjs."
+  },
+  {
+    "Section": "23",
+    "Category": "Languages, Themes and Accessibility",
+    "Feature": "English interface",
+    "Status": "Implemented",
+    "Evidence / limits": "Retained en-US-only certification build"
+  },
+  {
+    "Section": "23",
+    "Category": "Languages, Themes and Accessibility",
+    "Feature": "Light mode",
+    "Status": "Implemented",
+    "Evidence / limits": "New persisted light/dark/system preference"
+  },
+  {
+    "Section": "23",
+    "Category": "Languages, Themes and Accessibility",
+    "Feature": "Dark mode",
+    "Status": "Implemented",
+    "Evidence / limits": "Retained dark style with persisted preference"
+  },
+  {
+    "Section": "23",
+    "Category": "Languages, Themes and Accessibility",
+    "Feature": "System theme",
+    "Status": "Implemented",
+    "Evidence / limits": "New follows matchMedia at apply time; live system theme change listener added"
+  },
+  {
+    "Section": "23",
+    "Category": "Languages, Themes and Accessibility",
+    "Feature": "Accent colors",
+    "Status": "Implemented",
+    "Evidence / limits": "Settings \u2192 Appearance \u2192 Violet/Ocean/Rose preferences persist locally and apply to both responsive layouts"
+  },
+  {
+    "Section": "23",
+    "Category": "Languages, Themes and Accessibility",
+    "Feature": "High contrast",
+    "Status": "Implemented",
+    "Evidence / limits": "New explicit contrast preference"
+  },
+  {
+    "Section": "23",
+    "Category": "Languages, Themes and Accessibility",
+    "Feature": "Custom font sizes",
+    "Status": "Implemented",
+    "Evidence / limits": "New 100/115/130/150% main-content text scaling"
+  },
+  {
+    "Section": "23",
+    "Category": "Languages, Themes and Accessibility",
+    "Feature": "Text scaling",
+    "Status": "Implemented",
+    "Evidence / limits": "New persisted text-size selection"
+  },
+  {
+    "Section": "23",
+    "Category": "Languages, Themes and Accessibility",
+    "Feature": "Keyboard navigation",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing native accessible controls; new focused player shortcut handlers"
+  },
+  {
+    "Section": "23",
+    "Category": "Languages, Themes and Accessibility",
+    "Feature": "Focus indicators",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing focus-visible rules retained"
+  },
+  {
+    "Section": "23",
+    "Category": "Languages, Themes and Accessibility",
+    "Feature": "Screen reader support",
+    "Status": "In Progress",
+    "Evidence / limits": "Existing labels/live regions; full external accessibility audit outstanding"
+  },
+  {
+    "Section": "23",
+    "Category": "Languages, Themes and Accessibility",
+    "Feature": "Accessible labels",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing labels; new controls use labels/status regions"
+  },
+  {
+    "Section": "23",
+    "Category": "Languages, Themes and Accessibility",
+    "Feature": "Closed captions",
+    "Status": "Implemented",
+    "Evidence / limits": "Uploaded WebVTT captions on native videos; actual track Blob and selector tests; embedded provider manages its own captions"
+  },
+  {
+    "Section": "23",
+    "Category": "Languages, Themes and Accessibility",
+    "Feature": "Reduced motion",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing OS preference plus new explicit override"
+  },
+  {
+    "Section": "23",
+    "Category": "Languages, Themes and Accessibility",
+    "Feature": "Touch-friendly layout",
+    "Status": "Implemented",
+    "Evidence / limits": "New controls >=44px plus prior responsive fixes; physical phone QA outstanding"
+  },
+  {
+    "Section": "23",
+    "Category": "Languages, Themes and Accessibility",
+    "Feature": "Responsive design",
+    "Status": "Implemented",
+    "Evidence / limits": "Prior responsive UI preserved; new settings fluid grid"
+  },
+  {
+    "Section": "23",
+    "Category": "Languages, Themes and Accessibility",
+    "Feature": "Accessible forms",
+    "Status": "Implemented",
+    "Evidence / limits": "New account forms with labels, validation and safe status text"
+  },
+  {
+    "Section": "23",
+    "Category": "Languages, Themes and Accessibility",
+    "Feature": "Dyslexia-friendly mode",
+    "Status": "Implemented",
+    "Evidence / limits": "New readable font/spacing option; not a medical effectiveness claim"
+  },
+  {
+    "Section": "24",
+    "Category": "Windows and Microsoft Store Integration",
+    "Feature": "Progressive Web App support",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing manifest/icons/service worker; device install test outstanding"
+  },
+  {
+    "Section": "24",
+    "Category": "Windows and Microsoft Store Integration",
+    "Feature": "Keyboard shortcuts",
+    "Status": "Implemented",
+    "Evidence / limits": "v49: Ctrl/Cmd K launcher, native video Space/J/L/M; ignored while typing or in dialogs."
+  },
+  {
+    "Section": "24",
+    "Category": "Windows and Microsoft Store Integration",
+    "Feature": "File picker",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing uploads; new editor picker"
+  },
+  {
+    "Section": "24",
+    "Category": "Windows and Microsoft Store Integration",
+    "Feature": "Microphone permissions",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing calls/recording prompt; new permissions status query"
+  },
+  {
+    "Section": "24",
+    "Category": "Windows and Microsoft Store Integration",
+    "Feature": "Local file saving",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing download/save flow; new image export"
+  },
+  {
+    "Section": "24",
+    "Category": "Windows and Microsoft Store Integration",
+    "Feature": "External browser opening",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing native auth bridge files; Windows runtime not tested"
+  },
+  {
+    "Section": "24",
+    "Category": "Windows and Microsoft Store Integration",
+    "Feature": "Deep linking",
+    "Status": "Implemented",
+    "Evidence / limits": "Explicit Worker SPA routes, legal pages and new /connections"
+  },
+  {
+    "Section": "24",
+    "Category": "Windows and Microsoft Store Integration",
+    "Feature": "Version information",
+    "Status": "Implemented",
+    "Evidence / limits": "Settings displays the actual build digest; Windows installer version remains separate"
+  },
+  {
+    "Section": "24",
+    "Category": "Windows and Microsoft Store Integration",
+    "Feature": "Feedback system",
+    "Status": "Implemented",
+    "Evidence / limits": "Settings opens a preselected private feedback ticket; owner/admin reply and status flow tested with PostgreSQL permissions"
+  },
+  {
+    "Section": "24",
+    "Category": "Windows and Microsoft Store Integration",
+    "Feature": "Network status indicator",
+    "Status": "Implemented",
+    "Evidence / limits": "New Settings online/offline signal; not a backend health guarantee"
+  },
+  {
+    "Section": "24",
+    "Category": "Windows and Microsoft Store Integration",
+    "Feature": "Offline mode",
+    "Status": "In Progress",
+    "Evidence / limits": "Public offline page + local downloaded media; not offline server-backed editing"
+  },
+  {
+    "Section": "25",
+    "Category": "Performance, Storage and Synchronization",
+    "Feature": "Real-time synchronization",
+    "Status": "In Progress",
+    "Evidence / limits": "Existing Supabase document listeners; new friend lists load on demand"
+  },
+  {
+    "Section": "25",
+    "Category": "Performance, Storage and Synchronization",
+    "Feature": "Multi-device login",
+    "Status": "In Progress",
+    "Evidence / limits": "Supabase sessions; other refresh sessions can be revoked; physical devices untested"
+  },
+  {
+    "Section": "25",
+    "Category": "Performance, Storage and Synchronization",
+    "Feature": "Cloud storage",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing Telegram/Cloudinary gateways and Supabase metadata"
+  },
+  {
+    "Section": "25",
+    "Category": "Performance, Storage and Synchronization",
+    "Feature": "Offline drafts",
+    "Status": "Implemented",
+    "Evidence / limits": "New per-account/channel device text drafts; media files/URLs are excluded; tests/device-drafts.mjs"
+  },
+  {
+    "Section": "25",
+    "Category": "Performance, Storage and Synchronization",
+    "Feature": "Offline saved videos",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing local IndexedDB downloads, 100 MiB per item"
+  },
+  {
+    "Section": "25",
+    "Category": "Performance, Storage and Synchronization",
+    "Feature": "Image compression",
+    "Status": "Implemented",
+    "Evidence / limits": "Canvas re-encoding, dimension cap and JPEG/WebP quality"
+  },
+  {
+    "Section": "25",
+    "Category": "Performance, Storage and Synchronization",
+    "Feature": "Upload progress",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing gateway XMLHttpRequest progress"
+  },
+  {
+    "Section": "25",
+    "Category": "Performance, Storage and Synchronization",
+    "Feature": "Download progress",
+    "Status": "Implemented",
+    "Evidence / limits": "Actual stream bytes/Content-Length percentage or received MiB, two-download bound and cancel/retry"
+  },
+  {
+    "Section": "25",
+    "Category": "Performance, Storage and Synchronization",
+    "Feature": "Pause/resume upload",
+    "Status": "In Progress",
+    "Evidence / limits": "v45: server-authorized room/token or verified chunk/resume code and real SQL/HTTP/UI tests added; Agora credentials and real-device/external 2 GiB acceptance outstanding. See docs/AGORA-AND-UPLOAD-DELIVERY.md."
+  },
+  {
+    "Section": "25",
+    "Category": "Performance, Storage and Synchronization",
+    "Feature": "Failed-upload retry",
+    "Status": "In Progress",
+    "Evidence / limits": "v45: server-authorized room/token or verified chunk/resume code and real SQL/HTTP/UI tests added; Agora credentials and real-device/external 2 GiB acceptance outstanding. See docs/AGORA-AND-UPLOAD-DELIVERY.md."
+  },
+  {
+    "Section": "25",
+    "Category": "Performance, Storage and Synchronization",
+    "Feature": "Connection warnings",
+    "Status": "Implemented",
+    "Evidence / limits": "New Settings online/offline status"
+  },
+  {
+    "Section": "25",
+    "Category": "Performance, Storage and Synchronization",
+    "Feature": "Session restoration",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing Supabase persistent session recovery"
+  },
+  {
+    "Section": "25",
+    "Category": "Performance, Storage and Synchronization",
+    "Feature": "Storage dashboard",
+    "Status": "Implemented",
+    "Evidence / limits": "New navigator.storage estimate and quota display"
+  },
+  {
+    "Section": "25",
+    "Category": "Performance, Storage and Synchronization",
+    "Feature": "Clear cache",
+    "Status": "Implemented",
+    "Evidence / limits": "New own public offline-shell cache deletion; preserves tokens/downloads"
+  },
+  {
+    "Section": "25",
+    "Category": "Performance, Storage and Synchronization",
+    "Feature": "Download management",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing per-account downloaded video playback/remove/save"
+  },
+  {
+    "Section": "25",
+    "Category": "Performance, Storage and Synchronization",
+    "Feature": "Automatic draft saving",
+    "Status": "Implemented",
+    "Evidence / limits": "New debounced create-composer text autosave; restore/clear controls; no offline binary upload queue"
+  },
+  {
+    "Section": "26",
+    "Category": "Integrations and External Platforms",
+    "Feature": "Public web version",
+    "Status": "Implemented",
+    "Evidence / limits": "Both existing Sites/custom domains retained"
+  },
+  {
+    "Section": "26",
+    "Category": "Integrations and External Platforms",
+    "Feature": "Browser-based application",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing PWA/browser app"
+  },
+  {
+    "Section": "26",
+    "Category": "Integrations and External Platforms",
+    "Feature": "System share sheet",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing canShare/native share fallback where available"
+  },
+  {
+    "Section": "26",
+    "Category": "Integrations and External Platforms",
+    "Feature": "Public profile URLs",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing @handle/channel routes"
+  },
+  {
+    "Section": "26",
+    "Category": "Integrations and External Platforms",
+    "Feature": "Post URLs",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing content watch routes"
+  },
+  {
+    "Section": "26",
+    "Category": "Integrations and External Platforms",
+    "Feature": "Video URLs",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing /watch and /shorts routes"
+  },
+  {
+    "Section": "26",
+    "Category": "Integrations and External Platforms",
+    "Feature": "QR sharing",
+    "Status": "Implemented",
+    "Evidence / limits": "Actual generated QR image for clean profile URLs; secrets/query parameters are rejected"
+  },
+  {
+    "Section": "26",
+    "Category": "Integrations and External Platforms",
+    "Feature": "Embedded videos",
+    "Status": "Implemented",
+    "Evidence / limits": "Public direct media and strict YouTube embeds; original third-party availability/codec limits apply"
+  },
+  {
+    "Section": "26",
+    "Category": "Integrations and External Platforms",
+    "Feature": "JSON export",
+    "Status": "Implemented",
+    "Evidence / limits": "New owned metadata export"
+  },
+  {
+    "Section": "26",
+    "Category": "Integrations and External Platforms",
+    "Feature": "CSV export",
+    "Status": "Implemented",
+    "Evidence / limits": "v49: Owned channel content metadata CSV in Creator Studio. Formula-safe text fields."
+  },
+  {
+    "Section": "26",
+    "Category": "Integrations and External Platforms",
+    "Feature": "Email integration",
+    "Status": "In Progress",
+    "Evidence / limits": "Enabled Supabase email auth plus mailto support; no bulk messaging"
+  },
+  {
+    "Section": "27",
+    "Category": "Help, Settings and Customer Support",
+    "Feature": "Help Center",
+    "Status": "Implemented",
+    "Evidence / limits": "New Settings help/legal cards and FAQs"
+  },
+  {
+    "Section": "27",
+    "Category": "Help, Settings and Customer Support",
+    "Feature": "Frequently Asked Questions",
+    "Status": "Implemented",
+    "Evidence / limits": "New upload/download/report/deletion FAQ"
+  },
+  {
+    "Section": "27",
+    "Category": "Help, Settings and Customer Support",
+    "Feature": "User tutorials",
+    "Status": "Implemented",
+    "Evidence / limits": "Public getting-started guide links to real Settings, Library and Support flows"
+  },
+  {
+    "Section": "27",
+    "Category": "Help, Settings and Customer Support",
+    "Feature": "Onboarding walkthrough",
+    "Status": "Implemented",
+    "Evidence / limits": "Settings \u2192 Start guided tour, previous/next/finish, accessible step progress and route cleanup"
+  },
+  {
+    "Section": "27",
+    "Category": "Help, Settings and Customer Support",
+    "Feature": "In-app help",
+    "Status": "Implemented",
+    "Evidence / limits": "New Settings help cards"
+  },
+  {
+    "Section": "27",
+    "Category": "Help, Settings and Customer Support",
+    "Feature": "Contact support",
+    "Status": "Implemented",
+    "Evidence / limits": "Published support mailto link"
+  },
+  {
+    "Section": "27",
+    "Category": "Help, Settings and Customer Support",
+    "Feature": "Email support",
+    "Status": "Implemented",
+    "Evidence / limits": "Published support address; delivery handled by user email client"
+  },
+  {
+    "Section": "27",
+    "Category": "Help, Settings and Customer Support",
+    "Feature": "Support tickets",
+    "Status": "Implemented",
+    "Evidence / limits": "New private ticket and reply tables, owner/admin permissions, shared DB daily/hourly quotas"
+  },
+  {
+    "Section": "27",
+    "Category": "Help, Settings and Customer Support",
+    "Feature": "Bug reporting",
+    "Status": "Implemented",
+    "Evidence / limits": "In-app bug tickets now persist and accept staff replies; mailto fallback retained"
+  },
+  {
+    "Section": "27",
+    "Category": "Help, Settings and Customer Support",
+    "Feature": "Feedback submission",
+    "Status": "Implemented",
+    "Evidence / limits": "In-app feedback tickets persist; private owner/admin discussion"
+  },
+  {
+    "Section": "27",
+    "Category": "Help, Settings and Customer Support",
+    "Feature": "Feature requests",
+    "Status": "Implemented",
+    "Evidence / limits": "In-app feature-request tickets persist; no automatic promise of implementation"
+  },
+  {
+    "Section": "27",
+    "Category": "Help, Settings and Customer Support",
+    "Feature": "App settings",
+    "Status": "Implemented",
+    "Evidence / limits": "New account/accessibility/storage/permissions/reports/help panels"
+  },
+  {
+    "Section": "27",
+    "Category": "Help, Settings and Customer Support",
+    "Feature": "Account settings",
+    "Status": "Implemented",
+    "Evidence / limits": "New password/session/metadata export actions"
+  },
+  {
+    "Section": "27",
+    "Category": "Help, Settings and Customer Support",
+    "Feature": "Privacy settings",
+    "Status": "Implemented",
+    "Evidence / limits": "v49: Private muted keywords/channels, favorite creators and followed tags in Content preferences."
+  },
+  {
+    "Section": "27",
+    "Category": "Help, Settings and Customer Support",
+    "Feature": "Storage settings",
+    "Status": "Implemented",
+    "Evidence / limits": "New quota estimate/persistence request/offline cache clear"
+  },
+  {
+    "Section": "27",
+    "Category": "Help, Settings and Customer Support",
+    "Feature": "About page",
+    "Status": "Implemented",
+    "Evidence / limits": "Public English /about with publisher, real feature limits and navigation"
+  },
+  {
+    "Section": "27",
+    "Category": "Help, Settings and Customer Support",
+    "Feature": "Version display",
+    "Status": "Implemented",
+    "Evidence / limits": "Actual built web release digest in Settings"
+  },
+  {
+    "Section": "27",
+    "Category": "Help, Settings and Customer Support",
+    "Feature": "Release notes",
+    "Status": "Implemented",
+    "Evidence / limits": "Public /about#release-notes for completed web releases"
+  },
+  {
+    "Section": "27",
+    "Category": "Help, Settings and Customer Support",
+    "Feature": "Changelog",
+    "Status": "Implemented",
+    "Evidence / limits": "Public dated web release notes; no fabricated native installer changes"
+  },
+  {
+    "Section": "27",
+    "Category": "Help, Settings and Customer Support",
+    "Feature": "Community guidelines",
+    "Status": "Implemented",
+    "Evidence / limits": "Public static /community-guidelines, sitemap and Settings link"
+  },
+  {
+    "Section": "27",
+    "Category": "Help, Settings and Customer Support",
+    "Feature": "Privacy policy",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing public /privacy-policy retained and linked"
+  },
+  {
+    "Section": "27",
+    "Category": "Help, Settings and Customer Support",
+    "Feature": "Terms of Service",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing public /terms-of-service retained and linked"
+  },
+  {
+    "Section": "27",
+    "Category": "Help, Settings and Customer Support",
+    "Feature": "Copyright policy",
+    "Status": "Implemented",
+    "Evidence / limits": "Dedicated public /copyright-policy, complaint and appeal paths, sitemap/footer/settings links"
+  },
+  {
+    "Section": "27",
+    "Category": "Help, Settings and Customer Support",
+    "Feature": "Support contact information",
+    "Status": "Implemented",
+    "Evidence / limits": "Published email in app/legal pages"
+  },
+  {
+    "Section": "27",
+    "Category": "Help, Settings and Customer Support",
+    "Feature": "Publisher information",
+    "Status": "Implemented",
+    "Evidence / limits": "MIRPUR ENTERTAINMENT NETWORK / PMB SIAM retained"
+  },
+  {
+    "Section": "27",
+    "Category": "Help, Settings and Customer Support",
+    "Feature": "Check for updates",
+    "Status": "Implemented",
+    "Evidence / limits": "Uncached same-origin release check, validated response, explicit reload confirmation and safe offline failure"
+  },
+  {
+    "Section": "27",
+    "Category": "Help, Settings and Customer Support",
+    "Feature": "Known issues",
+    "Status": "Implemented",
+    "Evidence / limits": "docs/DELIVERY-STATUS.md with explicit infrastructure and test limits"
+  },
+  {
+    "Section": "27",
+    "Category": "Help, Settings and Customer Support",
+    "Feature": "Service status",
+    "Status": "In Progress",
+    "Evidence / limits": "New device network status only; no server-wide SLA status page"
+  },
+  {
+    "Section": "4",
+    "Feature": "Multi-media posts",
+    "Status": "In Progress",
+    "Evidence / limits": "Up to 10 photo albums plus text and existing single audio/video attachments. Mixed photo/video albums are not implemented."
+  },
+  {
+    "Section": "4",
+    "Feature": "Text formatting",
+    "Status": "In Progress",
+    "Evidence / limits": "Table/list composer and safe semantic rendering; arithmetic and aggregate-range formulas. Not a full rich-text or Excel engine."
+  },
+  {
+    "Section": "7",
+    "Feature": "Story highlights",
+    "Status": "In Progress",
+    "Evidence / limits": "Channel Home active-status Spotlight. Normal 24-hour expiry remains; permanent expired-story highlights are not implemented."
+  },
+  {
+    "Section": "7",
+    "Feature": "Story viewers",
+    "Status": "Implemented",
+    "Evidence / limits": "Existing private status receipts and paginated creator-only viewers. SQL/RLS and UI tests passed; private viewer profile fallback preserved."
+  }
+]

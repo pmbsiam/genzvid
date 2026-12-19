@@ -1,6 +1,0 @@
-Agora Web SDK 4.24.9
-Package license: MIT
-Publisher: Agora
-https://www.agora.io/
-https://api-ref.agora.io/en/voice-sdk/web/4.x/index.html
-Self-hosted from the pinned npm package agora-rtc-sdk-ng.

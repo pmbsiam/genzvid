@@ -1,8 +1,0 @@
-node_modules/
-*.log
-__pycache__/
-*.pyc
-.env*
-.dev.vars*
-.wrangler/
-.media-receipt-key

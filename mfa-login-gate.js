@@ -165,6 +165,8 @@ export function mountMfaLoginGate(container, client, onSuccess) {
       recoverySetup = true;
       submit.textContent = "Verify new authenticator";
       await challenge();
+      recoveryButton.hidden = true;
+      recoveryInput.hidden = true;
       status.textContent = "Scan the QR code (or enter the manual key), then verify the new authenticator code. Your recovery code has been consumed.";
     } catch (error) {
       status.textContent = error?.message || "Recovery could not be completed.";

@@ -10,7 +10,7 @@ import {
 } from "../account-security.js";
 
 test("normalizes email input without changing the local part", () => {
-  assert.equal(normalizeEmail("  User.Name+tag@Example.COM "), "user.name+tag@example.com");
+  assert.equal(normalizeEmail("  User.Name+tag@Example.COM "), "User.Name+tag@example.com");
 });
 
 test("accepts exactly six numeric OTP digits", () => {
@@ -58,7 +58,7 @@ test("sends email OTP without silently creating an account", async () => {
   let request;
   const client = { auth: { signInWithOtp: async (args) => { request = args; return { error: null }; } } };
   await sendEmailOtp(client, " Person@Example.com ");
-  assert.deepEqual(request, { email: "person@example.com", options: { shouldCreateUser: false } });
+  assert.deepEqual(request, { email: "Person@example.com", options: { shouldCreateUser: false } });
 });
 
 test("verifies email OTP with the email token type", async () => {

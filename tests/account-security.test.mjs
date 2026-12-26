@@ -79,3 +79,11 @@ test("does not send or verify email OTP with invalid inputs", async () => {
   await assert.rejects(() => verifyEmailOtp(client, "person@example.com", "12345"), /six-digit/);
   assert.equal(called, false);
 });
+
+test("supports the Supabase signup OTP token type", async () => {
+  let request;
+  const client = { auth: { verifyOtp: async (args) => { request = args; return { data: { user: { id: "new-user" } }, error: null }; } } };
+  const result = await verifyEmailOtp(client, "new@example.com", "112233", "signup");
+  assert.equal(request.type, "signup");
+  assert.equal(result.user.id, "new-user");
+});

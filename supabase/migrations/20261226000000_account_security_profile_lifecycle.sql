@@ -34,6 +34,17 @@ grant insert (channel_id,owner_uid,relationship_status,visibility,updated_at) on
 grant update (relationship_status,visibility,updated_at) on public.genzvid_profile_relationships to authenticated;
 grant delete on public.genzvid_profile_relationships to authenticated;
 
+create or replace function gen_private.mfa_ok()
+returns boolean language sql stable security definer set search_path = ''
+as $function$
+  select auth.uid() is not null and (
+    auth.jwt()->>'aal' = 'aal2'
+    or not exists (select 1 from auth.mfa_factors f where f.user_id = auth.uid() and f.status::text = 'verified')
+  )
+$function$;
+revoke all on function gen_private.mfa_ok() from public, anon;
+grant execute on function gen_private.mfa_ok() to authenticated;
+
 drop policy if exists genzvid_profile_birthdays_read on public.genzvid_profile_birthdays;
 create policy genzvid_profile_birthdays_read on public.genzvid_profile_birthdays for select to anon, authenticated
 using (owner_uid = (select auth.uid()) or (visibility = 'channel_viewers' and gen_private.visible(channel_id)));

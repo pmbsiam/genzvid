@@ -1,3 +1,4 @@
+import { ensureAal2 } from "./account-hardening.js?v=71c75e4b85dc6b3c";
 export function normalizeEmail(value) {
   const email = String(value ?? "").trim();
   const separator = email.lastIndexOf("@");
@@ -69,13 +70,20 @@ export function mountSecuritySettings(container, { client, getUser, toast, confi
   status.setAttribute("role", "status");
   status.setAttribute("aria-live", "polite");
   const factors = document.createElement("div");
+  const mfaCode = document.createElement("input");
+  mfaCode.inputMode = "numeric";
+  mfaCode.autocomplete = "one-time-code";
+  mfaCode.maxLength = 6;
+  mfaCode.pattern = "[0-9]{6}";
+  mfaCode.placeholder = "Current authenticator code for security changes";
+  mfaCode.setAttribute("aria-label", "Current authenticator code");
   const actions = document.createElement("div");
   actions.className = "settings-action-row";
   const add = document.createElement("button");
   add.type = "button";
   add.textContent = "Set up authenticator";
   actions.append(add);
-  panel.append(heading, description, status, factors, actions);
+  panel.append(heading, description, status, mfaCode, factors, actions);
   container.append(panel);
 
   let enrollment = null;
@@ -116,7 +124,9 @@ export function mountSecuritySettings(container, { client, getUser, toast, confi
         if (factor.status === "verified") {
           row.append(button("Remove", async () => {
             if (!await confirm("Remove this authenticator from your account? You may lose the second factor on this account.")) return;
+            await ensureAal2(client, { code: mfaCode.value });
             await removeTotpFactor(client, factor.id);
+            mfaCode.value = "";
             enrollment = null;
             await refresh();
             toast("Authenticator removed.");

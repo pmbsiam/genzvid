@@ -1,0 +1,75 @@
+import fs from "node:fs";
+import path from "node:path";
+import { spawnSync } from "node:child_process";
+
+const root = process.cwd();
+const failures = [];
+const checked = [];
+
+function fail(message) { failures.push(message); }
+function exists(relativePath) {
+  return fs.existsSync(path.join(root, relativePath.replace(/^\//, "")));
+}
+
+for (const required of ["index.html", "features.html", "manifest.json", "sw.js", "offline.html", "offline.css"]) {
+  if (!exists(required)) fail(`Missing required PWA file: ${required}`);
+  else checked.push(required);
+}
+
+const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
+for (const match of index.matchAll(/(?:src|href)=["'](\/[^"'?#]+)(?:\?[^"']*)?["']/g)) {
+  const asset = match[1];
+  if (/\.(?:css|js|png|jpe?g|svg|webp|ico|woff2?|json)$/i.test(asset) && !exists(asset)) {
+    fail(`index.html references missing local asset: ${asset}`);
+  }
+}
+
+const manifest = JSON.parse(fs.readFileSync(path.join(root, "manifest.json"), "utf8"));
+if (!manifest.name || !manifest.start_url || !Array.isArray(manifest.icons)) fail("manifest.json is missing required PWA metadata.");
+for (const icon of manifest.icons) {
+  if (!icon.src || !exists(icon.src)) fail(`PWA icon does not exist: ${icon.src}`);
+}
+checked.push("manifest.json and declared icons");
+
+const featureHtml = fs.readFileSync(path.join(root, "features.html"), "utf8");
+const articles = [...featureHtml.matchAll(/<article\b(?=[^>]*\bdata-feature\b)([^>]*)>/g)];
+const featureIds = [];
+const statuses = new Set(["Implemented", "In Progress", "Not Started"]);
+const counts = Object.create(null);
+for (const article of articles) {
+  const attrs = article[1];
+  const id = attrs.match(/\bid=["']feature-(\d+)["']/)?.[1];
+  const status = attrs.match(/\bdata-status=["']([^"']+)["']/)?.[1];
+  if (!id) fail("A tracked feature card is missing its stable feature-N id.");
+  else featureIds.push(id);
+  if (!statuses.has(status)) fail(`Unknown or missing feature status: ${status ?? "(missing)"}`);
+  counts[status] = (counts[status] || 0) + 1;
+}
+if (articles.length === 0) fail("No tracked feature cards were found in features.html.");
+if (new Set(featureIds).size !== featureIds.length) fail("Duplicate feature card IDs found in features.html.");
+checked.push(`${articles.length} feature cards (Implemented ${counts["Implemented"] || 0}, In Progress ${counts["In Progress"] || 0}, Not Started ${counts["Not Started"] || 0})`);
+
+function walk(dir) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if ([".git", "node_modules"].includes(entry.name)) continue;
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) walk(full);
+    else if (entry.isFile() && entry.name.endsWith(".js")) {
+      const source = fs.readFileSync(full, "utf8");
+      const result = spawnSync(process.execPath, ["--check", "--input-type=module"], { input: source, encoding: "utf8" });
+      if (result.status !== 0) fail(`JavaScript syntax error in ${path.relative(root, full)}: ${(result.stderr || result.stdout).trim().slice(0, 500)}`);
+      else checked.push(`syntax: ${path.relative(root, full)}`);
+    }
+  }
+}
+walk(root);
+
+if (failures.length) {
+  console.error("GEN Z VID repository validation FAILED");
+  for (const failure of failures) console.error(`- ${failure}`);
+  process.exitCode = 1;
+} else {
+  console.log("GEN Z VID repository validation PASSED");
+  console.log(`Validated ${checked.length} checks/files.`);
+  for (const item of checked) console.log(`- ${item}`);
+}

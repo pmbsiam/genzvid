@@ -12,6 +12,15 @@ export async function startMfaChallenge(client, factorId) {
   return data.id;
 }
 
+export function toAuthenticatorQrImageSource(value) {
+  const qrCode = String(value ?? "").trim();
+  if (/^data:image\/(?:png|jpeg|gif|webp|svg\+xml)(?:;|,)/i.test(qrCode)) return qrCode;
+  if (/^<svg(?:\s|>)/i.test(qrCode)) {
+    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(qrCode);
+  }
+  return "";
+}
+
 export async function enrollRecoveryAuthenticator(client) {
   const { data, error } = await client.auth.mfa.enroll({
     factorType: "totp",
@@ -153,14 +162,8 @@ export function mountMfaLoginGate(container, client, onSuccess) {
       option.textContent = "New recovery authenticator";
       select.append(option);
       select.value = factor.id;
-      if (factor.qrCode) {
-        recoveryQr.src = /^data:image\\//i.test(factor.qrCode)
-          ? factor.qrCode
-          : /^<svg[\\s>]/i.test(factor.qrCode)
-            ? "data:image/svg+xml;charset=utf-8," + encodeURIComponent(factor.qrCode)
-            : "";
-        recoveryQr.hidden = !recoveryQr.src;
-      }
+      recoveryQr.src = toAuthenticatorQrImageSource(factor.qrCode);
+      recoveryQr.hidden = !recoveryQr.src;
       recoverySecret.textContent = "Manual setup key: " + factor.secret;
       recoverySecret.hidden = false;
       recoverySetup = true;

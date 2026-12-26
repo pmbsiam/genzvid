@@ -5,7 +5,7 @@
 - The application checks Supabase Auth's current and next Authenticator Assurance Level during authenticated startup.
 - When a verified MFA factor is enrolled and the session is AAL1, the app displays a blocking second-factor screen. Verified TOTP and phone factors are selectable.
 - The gate creates a fresh challenge, verifies the six-digit code, refreshes the session, and proceeds only after Supabase reports AAL2.
-- Database enforcement is not UI-only: a restrictive policy named `genzvid_mfa_optin_guard` is installed on all 48 public RLS-enabled tables (except the recovery-code and account-lifecycle control tables) and on `storage.objects`.
+- Database enforcement is not UI-only: a restrictive policy named `genzvid_mfa_optin_guard` is installed on all 48 of the 49 public RLS-enabled tables and on `storage.objects`. Only the recovery-code control table is exempt from the general guard so a one-time recovery code can be consumed; the account-lifecycle table remains MFA-guarded but is exempt from the deactivation block so the owner can reactivate.
 - The `gen_private.mfa_ok()` predicate allows AAL1 only when the account has no verified MFA factor; enrolled-factor sessions must be AAL2.
 - The `gen_private.account_active()` predicate blocks authenticated data access for deactivated accounts.
 
@@ -14,7 +14,7 @@
 - Ten random 128-bit codes are generated using Web Crypto.
 - Only SHA-256 hashes are stored in `public.genzvid_recovery_codes`.
 - Replacing a code set requires AAL2 and is atomic through `genzvid_replace_recovery_codes`.
-- `genzvid_consume_recovery_code` atomically consumes a matching code once; replay attempts return false.
+- `genzvid_consume_recovery_code` is a SECURITY INVOKER public wrapper around a private SECURITY DEFINER function and atomically consumes a matching code once; replay attempts return false.
 - A custom recovery code does not mint a Supabase AAL2 session. After a recovery code is consumed, the user must enroll and verify a new authenticator before the normal MFA gate is satisfied.
 - The app UI warns users to store codes securely and shows plaintext only immediately after generation.
 

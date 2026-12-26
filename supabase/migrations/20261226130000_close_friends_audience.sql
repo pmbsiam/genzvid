@@ -39,6 +39,13 @@ create policy genzvid_close_friends_owner_delete
   on public.genzvid_close_friends for delete to authenticated
   using (gen_private.owns(owner_channel_id));
 
+drop policy if exists genzvid_close_friends_mfa_optin_guard on public.genzvid_close_friends;
+create policy genzvid_close_friends_mfa_optin_guard
+  on public.genzvid_close_friends as restrictive
+  for all to authenticated
+  using (gen_private.mfa_ok() and gen_private.account_active())
+  with check (gen_private.mfa_ok() and gen_private.account_active());
+
 create or replace function gen_private.close_friend(p_owner_channel text, p_viewer_channel text)
 returns boolean
 language sql

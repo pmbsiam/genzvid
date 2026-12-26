@@ -42,6 +42,6 @@
 ## Remaining security work
 
 - Enable Supabase leaked-password protection in Authentication → Password Security; the current advisor still reports it disabled.
-- The current Supabase Security Advisor reports three existing `public.socializor_*` SECURITY DEFINER RPCs executable by `anon` and five executable by `authenticated`. These pre-existing functions were not modified in this work; audit each call path and revoke or narrow grants where public access is not required.
+- The current Supabase Security Advisor reports one remaining `public.socializor_*` SECURITY DEFINER RPC executable by `anon` (the public page-count function) and five executable by `authenticated`. The two private recipient RPCs were restricted to authenticated users. Review the remaining calls and narrow grants where public access is not required.
 - The new recovery-code RPCs are exposed as SECURITY INVOKER wrappers; their privileged implementation lives in the unexposed `gen_private` schema.
 - Build and schedule the permanent account-purge worker, including Storage and Telegram/external asset cleanup, then run a dedicated test account deletion end-to-end.

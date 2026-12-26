@@ -12,7 +12,7 @@ function safeHttpsUrl(value) {
 }
 
 function inlineMarkup(value, linkFor) {
-  const pattern = /(\*\*[^*\n]+\*\*|~~[^~\n]+~~|`[^`\n]+`|\*[^*\n]+\*|https?:\/\/[^\s<>]+)/g;
+  const pattern = /(\*\*[^*\n]+\*\*|~~[^~\n]+~~|\x60[^\x60\n]+\x60|\*[^*\n]+\*|https?:\/\/[^\s<>]+|(^|[^A-Za-z0-9._%+-])@[A-Za-z0-9_-]{3,40})/g;
   let output = "";
   let offset = 0;
   for (const match of value.matchAll(pattern)) {
@@ -22,7 +22,11 @@ function inlineMarkup(value, linkFor) {
     else if (token.startsWith("~~")) output += "<del>" + escapeHtml(token.slice(2, -2)) + "</del>";
     else if (token.startsWith("`")) output += "<code>" + escapeHtml(token.slice(1, -1)) + "</code>";
     else if (token.startsWith("*")) output += "<em>" + escapeHtml(token.slice(1, -1)) + "</em>";
-    else {
+    else if (token.includes("@")) {
+      const mention = token.slice(token.lastIndexOf("@"));
+      const prefix = token.slice(0, token.lastIndexOf("@"));
+      output += escapeHtml(prefix) + "<a class=\"post-mention\" href=\"/@" + encodeURIComponent(mention.slice(1)) + "\">" + escapeHtml(mention) + "</a>";
+    } else {
       const href = linkFor(token);
       output += href
         ? '<a href="' + escapeHtml(href) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(token) + "</a>"

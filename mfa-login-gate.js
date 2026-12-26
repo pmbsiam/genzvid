@@ -90,6 +90,7 @@ export function mountMfaLoginGate(container, client, onSuccess) {
   let factors = [];
   let challengeId = "";
   let busy = false;
+  let recoverySetup = false;
 
   async function challenge() {
     const factor = factors.find((item) => item.id === select.value);

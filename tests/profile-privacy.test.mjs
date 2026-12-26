@@ -11,11 +11,19 @@ test("validates month/day pairs including leap day", () => {
   assert.equal(validBirthday("2", "29"), true);
 });
 
-function profileClient({ existing = null } = {}) {
+function profileClient({ existing = null, birthday = null, relationship = null } = {}) {
   const calls = [];
   return {
     calls,
     from: (table) => ({
+      select: (columns) => ({
+        eq: (column, value) => ({
+          maybeSingle: async () => {
+            calls.push({ kind: "select", table, columns, column, value });
+            return { data: table === "genzvid_profile_birthdays" ? birthday : relationship, error: null };
+          },
+        }),
+      }),
       update: (row) => ({
         eq: (column, value) => ({
           select: (columns) => ({
@@ -70,4 +78,21 @@ test("updates and inserts only supported relationship statuses and visibility", 
   assert.equal(PROFILE_RELATIONSHIPS.some(([value]) => value === "married"), true);
   await assert.rejects(() => api.saveRelationship({ channelId: "channel-1", ownerUid: "user-1", relationshipStatus: "unknown", visibility: "private" }), /valid relationship status/);
   await assert.rejects(() => api.saveRelationship({ channelId: "channel-1", ownerUid: "user-1", relationshipStatus: "single", visibility: "public" }), /valid relationship visibility/);
+});
+
+test("loads saved birthday and relationship privacy without selecting owner identity", async () => {
+  const client = profileClient({
+    birthday: { birth_month: 7, birth_day: 12, visibility: "private" },
+    relationship: { relationship_status: "married", visibility: "channel_viewers" },
+  });
+  const api = createProfilePrivacyApi(client);
+  const result = await api.load("channel-1");
+  assert.deepEqual(result, {
+    birthday: { birth_month: 7, birth_day: 12, visibility: "private" },
+    relationship: { relationship_status: "married", visibility: "channel_viewers" },
+  });
+  assert.equal(client.calls.length, 2);
+  assert.equal(client.calls.every(call => call.kind === "select" && call.column === "channel_id" && call.value === "channel-1"), true);
+  assert.equal(client.calls.some(call => call.columns.includes("owner_uid")), false);
+  await assert.rejects(() => api.load(""), /Choose a channel/);
 });

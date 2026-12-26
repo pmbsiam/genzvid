@@ -35,7 +35,7 @@
 
 ## Verification performed
 
-- The GitHub Actions suite previously passed 25 Node unit tests. Three additional tests now cover the deletion worker's Telegram 48-hour boundary, message de-duplication and partial-cleanup reporting; the updated total is pending the next CI run. The suite also covers email/TOTP helpers, AAL2 challenge handling, recovery-code generation/hash/consumption and replacement enrollment, MFA login challenge behavior, and profile input validation.
+- The GitHub Actions suite passes 28 Node unit tests, including deletion-worker tests for Telegram's 48-hour boundary, message de-duplication and partial-cleanup reporting. The suite also covers email/TOTP helpers, AAL2 challenge handling, recovery-code generation/hash/consumption and replacement enrollment, MFA login challenge behavior, and profile input validation.
 - Supabase SQL integration checks were run inside transactions and rolled back. They verified profile owner reads/inserts/updates, non-owner write denial, owner-ID immutability, hidden owner IDs, anonymous private-read denial, recovery-code AAL2 replacement, one-time consumption/replay rejection, deactivated-account data blocking, `gen_commit` account-status enforcement, reactivation, deletion queue claiming, Storage inventory, owned-document purge, Telegram message inventory, and URL-encoded legacy Telegram ticket revocation.
 - A live browser sign-in using a real enrolled MFA factor, a live phone/TOTP challenge, and an end-to-end recovery/re-enrollment session have not yet been run. The opt-in workflow requires a dedicated test account and six GitHub Actions secrets.
 

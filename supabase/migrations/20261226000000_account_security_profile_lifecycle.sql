@@ -81,13 +81,9 @@ create table if not exists public.genzvid_recovery_codes (
 );
 alter table public.genzvid_recovery_codes enable row level security;
 revoke all on public.genzvid_recovery_codes from public, anon, authenticated;
-grant insert, delete on public.genzvid_recovery_codes to authenticated;
 drop policy if exists genzvid_recovery_codes_insert_aal2 on public.genzvid_recovery_codes;
-create policy genzvid_recovery_codes_insert_aal2 on public.genzvid_recovery_codes for insert to authenticated
-with check (user_id = (select auth.uid()) and coalesce(auth.jwt()->>'aal','') = 'aal2');
 drop policy if exists genzvid_recovery_codes_delete_aal2 on public.genzvid_recovery_codes;
-create policy genzvid_recovery_codes_delete_aal2 on public.genzvid_recovery_codes for delete to authenticated
-using (user_id = (select auth.uid()) and coalesce(auth.jwt()->>'aal','') = 'aal2');
+revoke all on public.genzvid_recovery_codes from public, anon, authenticated;
 
 create table if not exists public.genzvid_account_lifecycle (
   user_id uuid primary key references auth.users(id) on delete cascade,

@@ -230,3 +230,27 @@ export function mountSecuritySettings(container, { client, getUser, toast, confi
   refresh();
   return () => panel.remove();
 }
+
+export async function sendEmailOtp(client, email) {
+  const address = normalizeEmail(email);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)) throw new Error("Enter a valid email address.");
+  const { error } = await client.auth.signInWithOtp({
+    email: address,
+    options: { shouldCreateUser: false },
+  });
+  if (error) throw error;
+}
+
+export async function verifyEmailOtp(client, email, code) {
+  const address = normalizeEmail(email);
+  const token = String(code ?? "").trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)) throw new Error("Enter a valid email address.");
+  if (!isValidEmailOtp(token)) throw new Error("Enter the six-digit email code.");
+  const { data, error } = await client.auth.verifyOtp({
+    email: address,
+    token,
+    type: "email",
+  });
+  if (error) throw error;
+  return data;
+}

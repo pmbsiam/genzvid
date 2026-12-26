@@ -33,6 +33,22 @@ export function createProfilePrivacyApi(client) {
   }
 
   return {
+    async load(channelId) {
+      if (!channelId) throw new Error("Choose a channel to load profile privacy.");
+      const [birthdayResult, relationshipResult] = await Promise.all([
+        client.from("genzvid_profile_birthdays")
+          .select("birth_month,birth_day,visibility")
+          .eq("channel_id", channelId)
+          .maybeSingle(),
+        client.from("genzvid_profile_relationships")
+          .select("relationship_status,visibility")
+          .eq("channel_id", channelId)
+          .maybeSingle(),
+      ]);
+      if (birthdayResult.error) throw birthdayResult.error;
+      if (relationshipResult.error) throw relationshipResult.error;
+      return { birthday: birthdayResult.data || null, relationship: relationshipResult.data || null };
+    },
     async saveBirthday({ channelId, ownerUid, month, day, visibility }) {
       const m = Number(month);
       const d = Number(day);

@@ -5,7 +5,7 @@
 - The application checks Supabase Auth's current and next Authenticator Assurance Level during authenticated startup.
 - When a verified MFA factor is enrolled and the session is AAL1, the app displays a blocking second-factor screen. Verified TOTP and phone factors are selectable.
 - The gate creates a fresh challenge, verifies the six-digit code, refreshes the session, and proceeds only after Supabase reports AAL2.
-- Database enforcement is not UI-only: a restrictive policy named `genzvid_mfa_optin_guard` is installed on all 48 of the 49 public RLS-enabled tables and on `storage.objects`. Only the recovery-code control table is exempt from the general guard so a one-time recovery code can be consumed; the account-lifecycle table remains MFA-guarded but is exempt from the deactivation block so the owner can reactivate.
+- Database enforcement is not UI-only: a restrictive policy named `genzvid_mfa_optin_guard` is installed on all 48 of the 49 public RLS-enabled tables and on `storage.objects`. The app's `gen_private.gen_commit` SECURITY DEFINER write path also checks both MFA assurance and account status before writing, so it cannot bypass table RLS. Only the recovery-code control table is exempt from the general guard so a one-time recovery code can be consumed; the account-lifecycle table remains MFA-guarded but is exempt from the deactivation block so the owner can reactivate.
 - The `gen_private.mfa_ok()` predicate allows AAL1 only when the account has no verified MFA factor; enrolled-factor sessions must be AAL2.
 - The `gen_private.account_active()` predicate blocks authenticated data access for deactivated accounts.
 

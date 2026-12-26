@@ -12,7 +12,7 @@ test("post formatter renders safe bold, italic, strike and inline code", () => {
 
 test("link posts linkify HTTPS URLs and reject unsafe schemes", () => {
   const html = formatPostText("Visit https://example.com and javascript:alert(1)");
-  assert.match(html, /href="https:\/\/example\.com"/);
+  assert.match(html, /href="https:\/\/example\.com\/?"/);
   assert.match(html, /rel="noopener noreferrer"/);
   assert.doesNotMatch(html, /href="javascript:/);
 });

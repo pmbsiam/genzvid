@@ -15,7 +15,7 @@
 - Only SHA-256 hashes are stored in `public.genzvid_recovery_codes`.
 - Replacing a code set requires AAL2 and is atomic through `genzvid_replace_recovery_codes`.
 - `genzvid_consume_recovery_code` is a SECURITY INVOKER public wrapper around a private SECURITY DEFINER function and atomically consumes a matching code once; replay attempts return false.
-- A custom recovery code does not mint a Supabase AAL2 session. After a recovery code is consumed, the user must enroll and verify a new authenticator before the normal MFA gate is satisfied.
+- A custom recovery code does not mint a Supabase AAL2 session. The sign-in gate consumes it once, enrolls a replacement TOTP factor, and requires the user to scan the QR/manual key and verify the new authenticator before continuing.
 - The app UI warns users to store codes securely and shows plaintext only immediately after generation.
 
 ## Profile privacy

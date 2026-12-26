@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { getVerifiedMfaFactors, startMfaChallenge, verifyMfaLogin, enrollRecoveryAuthenticator } from "../mfa-login-gate.js";
 
 test("only verified TOTP and phone factors are selectable", () => {
@@ -65,4 +66,9 @@ test("starts a replacement TOTP enrollment after recovery", async () => {
 test("rejects incomplete replacement authenticator setup", async () => {
   const client = { auth: { mfa: { enroll: async () => ({ data: { id: "new-factor", totp: {} }, error: null }) } } };
   await assert.rejects(() => enrollRecoveryAuthenticator(client), /setup details/);
+});
+
+test("recovery setup mode is explicitly initialized before the UI flow uses it", () => {
+  const source = readFileSync(new URL("../mfa-login-gate.js", import.meta.url), "utf8");
+  assert.match(source, /let recoverySetup = false;/);
 });

@@ -119,7 +119,10 @@ export function mountMfaLoginGate(container, client, onSuccess) {
       const { data, error } = await client.auth.mfa.listFactors();
       if (error) throw error;
       factors = getVerifiedMfaFactors(data);
-      if (!factors.length) throw new Error("No verified MFA factor was found. Contact support before retrying sign-in.");
+      if (!factors.length) {
+        const unsupported = (data?.all ?? []).some((factor) => factor.status === "verified");
+        throw new Error(unsupported ? "A verified factor is enrolled, but this app currently supports TOTP and phone verification only. Contact support to use another factor." : "No verified MFA factor was found. Contact support before retrying sign-in.");
+      }
       for (const factor of factors) {
         const option = document.createElement("option");
         option.value = factor.id;

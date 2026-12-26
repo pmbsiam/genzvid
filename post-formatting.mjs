@@ -22,7 +22,7 @@ function inlineMarkup(value, linkFor) {
     else if (token.startsWith("~~")) output += "<del>" + escapeHtml(token.slice(2, -2)) + "</del>";
     else if (token.startsWith("`")) output += "<code>" + escapeHtml(token.slice(1, -1)) + "</code>";
     else if (token.startsWith("*")) output += "<em>" + escapeHtml(token.slice(1, -1)) + "</em>";
-    else if (token.includes("@")) {
+    else if (!token.startsWith("http") && token.includes("@")) {
       const mention = token.slice(token.lastIndexOf("@"));
       const prefix = token.slice(0, token.lastIndexOf("@"));
       output += escapeHtml(prefix) + "<a class=\"post-mention\" href=\"/@" + encodeURIComponent(mention.slice(1)) + "\">" + escapeHtml(mention) + "</a>";

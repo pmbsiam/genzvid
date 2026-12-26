@@ -3,3 +3,6 @@ var c=Object.defineProperty;var t=(e,i)=>c(e,"name",{value:i,configurable:!0});e
 export const CALL_RECONNECT_TIMEOUT_MS=10000;
 export function shouldStartCallReconnectTimer(state){return state==="RECONNECTING";}
 export function isCallConnectionRecovered(state){return state==="CONNECTED";}
+
+export const GROUP_CALL_MAX_PARTICIPANTS=6;
+export function isGroupCallMode(mode){return mode==="group_audio"||mode==="group_video";}

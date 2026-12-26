@@ -27,11 +27,11 @@ revoke all on public.genzvid_profile_birthdays from public, anon, authenticated;
 revoke all on public.genzvid_profile_relationships from public, anon, authenticated;
 grant select (channel_id,birth_month,birth_day,visibility,updated_at) on public.genzvid_profile_birthdays to anon, authenticated;
 grant insert (channel_id,owner_uid,birth_month,birth_day,visibility,updated_at) on public.genzvid_profile_birthdays to authenticated;
-grant update (owner_uid,birth_month,birth_day,visibility,updated_at) on public.genzvid_profile_birthdays to authenticated;
+grant update (birth_month,birth_day,visibility,updated_at) on public.genzvid_profile_birthdays to authenticated;
 grant delete on public.genzvid_profile_birthdays to authenticated;
 grant select (channel_id,relationship_status,visibility,updated_at) on public.genzvid_profile_relationships to anon, authenticated;
 grant insert (channel_id,owner_uid,relationship_status,visibility,updated_at) on public.genzvid_profile_relationships to authenticated;
-grant update (owner_uid,relationship_status,visibility,updated_at) on public.genzvid_profile_relationships to authenticated;
+grant update (relationship_status,visibility,updated_at) on public.genzvid_profile_relationships to authenticated;
 grant delete on public.genzvid_profile_relationships to authenticated;
 
 create or replace function gen_private.mfa_ok()

@@ -1,3 +1,4 @@
+import { consumeRecoveryCode } from "./account-hardening.js?v=71c75e4b85dc6b3c";
 export function getVerifiedMfaFactors(data) {
   return [...(Array.isArray(data?.totp) ? data.totp : []), ...(Array.isArray(data?.phone) ? data.phone : [])]
     .filter((factor) => factor.status === "verified" && factor.id && ["totp", "phone"].includes(factor.factor_type || (factor.phone ? "phone" : "totp")));
@@ -9,6 +10,16 @@ export async function startMfaChallenge(client, factorId) {
   if (error) throw error;
   if (!data?.id) throw new Error("The MFA challenge could not be started.");
   return data.id;
+}
+
+export async function enrollRecoveryAuthenticator(client) {
+  const { data, error } = await client.auth.mfa.enroll({
+    factorType: "totp",
+    friendlyName: "GEN Z VID recovery authenticator",
+  });
+  if (error) throw error;
+  if (!data?.id || !data?.totp?.secret) throw new Error("Supabase did not return the new authenticator setup details.");
+  return { id: data.id, factor_type: "totp", status: "unverified", friendly_name: "Recovery authenticator", qrCode: data.totp.qr_code || "", secret: data.totp.secret };
 }
 
 export async function verifyMfaLogin(client, { factorId, challengeId, code }) {
@@ -54,11 +65,27 @@ export function mountMfaLoginGate(container, client, onSuccess) {
   const resend = document.createElement("button");
   resend.type = "button";
   resend.textContent = "Send a new code";
+  const recoveryInput = document.createElement("input");
+  recoveryInput.autocomplete = "off";
+  recoveryInput.spellcheck = false;
+  recoveryInput.placeholder = "One-time recovery code";
+  recoveryInput.setAttribute("aria-label", "One-time recovery code");
+  recoveryInput.hidden = true;
+  const recoveryButton = document.createElement("button");
+  recoveryButton.type = "button";
+  recoveryButton.textContent = "Use recovery code and set up a new authenticator";
+  const recoveryQr = document.createElement("img");
+  recoveryQr.alt = "New authenticator setup QR code";
+  recoveryQr.width = 190;
+  recoveryQr.height = 190;
+  recoveryQr.hidden = true;
+  const recoverySecret = document.createElement("code");
+  recoverySecret.hidden = true;
   const signOut = document.createElement("button");
   signOut.type = "button";
   signOut.textContent = "Sign out";
   form.append(input, submit, resend);
-  section.append(heading, intro, status, selectLabel, form, signOut);
+  section.append(heading, intro, status, selectLabel, form, recoveryInput, recoveryButton, recoveryQr, recoverySecret, signOut);
   container.replaceChildren(section);
   let factors = [];
   let challengeId = "";
@@ -95,12 +122,58 @@ export function mountMfaLoginGate(container, client, onSuccess) {
     submit.disabled = true;
     try {
       await verifyMfaLogin(client, { factorId: select.value, challengeId, code: input.value });
-      status.textContent = "MFA verified. Opening your account…";
+      status.textContent = recoverySetup ? "New authenticator verified. Opening your account…" : "MFA verified. Opening your account…";
       await onSuccess?.();
     } catch (error) {
       status.textContent = error?.message || "The code was not accepted. Try again.";
     } finally { busy = false; submit.disabled = false; }
   });
+  recoveryButton.addEventListener("click", async () => {
+    if (busy) return;
+    const code = recoveryInput.value.trim();
+    if (!code) {
+      recoveryInput.hidden = false;
+      recoveryInput.focus();
+      status.textContent = "Enter one of your unused recovery codes.";
+      return;
+    }
+    busy = true;
+    recoveryButton.disabled = true;
+    try {
+      const accepted = await consumeRecoveryCode(client, code);
+      if (!accepted) throw new Error("That recovery code is invalid or has already been used.");
+      recoveryInput.value = "";
+      recoveryInput.hidden = true;
+      status.textContent = "Recovery code accepted once. Setting up a replacement authenticator…";
+      const factor = await enrollRecoveryAuthenticator(client);
+      factors.push(factor);
+      const option = document.createElement("option");
+      option.value = factor.id;
+      option.textContent = "New recovery authenticator";
+      select.append(option);
+      select.value = factor.id;
+      if (factor.qrCode) {
+        recoveryQr.src = /^data:image\\//i.test(factor.qrCode)
+          ? factor.qrCode
+          : /^<svg[\\s>]/i.test(factor.qrCode)
+            ? "data:image/svg+xml;charset=utf-8," + encodeURIComponent(factor.qrCode)
+            : "";
+        recoveryQr.hidden = !recoveryQr.src;
+      }
+      recoverySecret.textContent = "Manual setup key: " + factor.secret;
+      recoverySecret.hidden = false;
+      recoverySetup = true;
+      submit.textContent = "Verify new authenticator";
+      await challenge();
+      status.textContent = "Scan the QR code (or enter the manual key), then verify the new authenticator code. Your recovery code has been consumed.";
+    } catch (error) {
+      status.textContent = error?.message || "Recovery could not be completed.";
+    } finally {
+      busy = false;
+      recoveryButton.disabled = false;
+    }
+  });
+
   signOut.addEventListener("click", async () => {
     if (busy) return;
     busy = true;

@@ -12,7 +12,13 @@ async function cacheOne(cache, path) {
   } catch {}
 }
 
-async function precacheAssets(cache, assets) {\n  for (let index = 0; index < assets.length; index += 8) {\n    await Promise.allSettled(assets.slice(index, index + 8).map(path => cacheOne(cache, path)));\n  }\n}\n\nself.addEventListener("install", event => {
+async function precacheAssets(cache, assets) {
+  for (let index = 0; index < assets.length; index += 8) {
+    await Promise.allSettled(assets.slice(index, index + 8).map(path => cacheOne(cache, path)));
+  }
+}
+
+self.addEventListener("install", event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
     let assets = CORE;

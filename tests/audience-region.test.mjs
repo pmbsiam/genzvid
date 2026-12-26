@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import { normalizeAudienceRegion } from "../audience-region.mjs";
 
 test("audience analytics retain only coarse country, region and continent labels", () => {
@@ -22,4 +23,12 @@ test("unknown or malformed geo data stays unknown and bounded", () => {
     country: "unknown", region: "x".repeat(80), continent: "AAAAAAAAAA"
   });
   assert.equal(normalizeAudienceRegion({ country: "1!", region: "\u0000hidden" }).country, "unknown");
+});
+
+test("Creator Studio uses authenticated coarse geo and clearly avoids GPS collection", async () => {
+  const source = await readFile(new URL("../spark-app.js", import.meta.url), "utf8");
+  assert.match(source, /cloudRequest\("\/audience-region"/);
+  assert.match(source, /Estimated audience country \/ region/);
+  assert.match(source, /GPS is not collected/);
+  assert.match(source, /normalizeAudienceRegion/);
 });

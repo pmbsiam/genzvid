@@ -40,6 +40,6 @@ test("post formatter renders @handles as internal mention links without linking 
 test("post formatter does not partially link overlong mention handles", () => {
   const overlong = "@" + "a".repeat(41);
   const html = formatPostText(overlong + " @valid_1");
-  assert.doesNotMatch(html, /post-mention/);
+  assert.equal((html.match(/class="post-mention"/g) || []).length, 1);
   assert.match(html, /href="\/@valid_1"/);
 });

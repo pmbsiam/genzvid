@@ -99,17 +99,6 @@ drop policy if exists genzvid_account_lifecycle_read_own on public.genzvid_accou
 create policy genzvid_account_lifecycle_read_own on public.genzvid_account_lifecycle for select to authenticated
 using (user_id = (select auth.uid()));
 
-create or replace function gen_private.mfa_ok()
-returns boolean language sql stable security definer set search_path = ''
-as $function$
-  select auth.uid() is not null and (
-    auth.jwt()->>'aal' = 'aal2'
-    or not exists (select 1 from auth.mfa_factors f where f.user_id = auth.uid() and f.status::text = 'verified')
-  )
-$function$;
-revoke all on function gen_private.mfa_ok() from public, anon;
-grant execute on function gen_private.mfa_ok() to authenticated;
-
 create or replace function gen_private.account_active()
 returns boolean language sql stable security definer set search_path = ''
 as $function$

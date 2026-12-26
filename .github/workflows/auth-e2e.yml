@@ -1,0 +1,40 @@
+name: Live Supabase MFA and recovery browser E2E
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "mfa-login-gate.js"
+      - "account-hardening.js"
+      - "tests/e2e/**"
+      - ".github/workflows/auth-e2e.yml"
+permissions:
+  contents: read
+jobs:
+  browser-auth-e2e:
+    if: ${{ vars.E2E_AUTH_E2E_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      E2E_SUPABASE_URL: ${{ secrets.E2E_SUPABASE_URL }}
+      E2E_SUPABASE_ANON_KEY: ${{ secrets.E2E_SUPABASE_ANON_KEY }}
+      E2E_MFA_EMAIL: ${{ secrets.E2E_MFA_EMAIL }}
+      E2E_MFA_PASSWORD: ${{ secrets.E2E_MFA_PASSWORD }}
+      E2E_TOTP_SECRET: ${{ secrets.E2E_TOTP_SECRET }}
+      E2E_RECOVERY_CODE: ${{ secrets.E2E_RECOVERY_CODE }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install pinned browser test dependencies
+        run: npm install --no-save --no-audit --no-fund playwright@1.58.0 otpauth@9.4.0
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Verify required dedicated test account secrets
+        run: |
+          for name in E2E_SUPABASE_URL E2E_SUPABASE_ANON_KEY E2E_MFA_EMAIL E2E_MFA_PASSWORD E2E_TOTP_SECRET E2E_RECOVERY_CODE; do
+            if [ -z "${!name}" ]; then echo "Missing required secret: $name"; exit 1; fi
+          done
+      - name: Run live Supabase MFA and recovery browser flow
+        run: node tests/e2e/mfa.spec.mjs

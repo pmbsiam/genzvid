@@ -29,3 +29,10 @@ test("table posts limit rows and columns and escape cell content", () => {
   assert.match(html, /&lt;script&gt;/);
   assert.doesNotMatch(html, /<script>/);
 });
+
+test("post formatter renders @handles as internal mention links without linking email addresses", () => {
+  const html = formatPostText("Hello @PMB_SIAM and email user@example.com");
+  assert.match(html, /href="\/@PMB_SIAM"/);
+  assert.match(html, /class="post-mention"/);
+  assert.doesNotMatch(html, /href="\/@example/);
+});

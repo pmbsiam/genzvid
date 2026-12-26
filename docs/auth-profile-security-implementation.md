@@ -35,8 +35,8 @@
 
 ## Verification performed
 
-- Node unit tests cover email/TOTP helpers, AAL2 challenge handling, recovery-code generation/hash/consumption behavior, MFA login challenge behavior, and profile input validation.
-- Supabase SQL integration checks were run inside transactions and rolled back. They verified profile owner reads, non-owner write denial, hidden owner IDs, anonymous private-read denial, recovery-code AAL2 replacement, one-time consumption/replay rejection, deactivated-account data blocking, reactivation, and deletion grace-period access.
+- The GitHub Actions suite passes 25 Node unit tests covering email/TOTP helpers, AAL2 challenge handling, recovery-code generation/hash/consumption and replacement enrollment, MFA login challenge behavior, and profile input validation.
+- Supabase SQL integration checks were run inside transactions and rolled back. They verified profile owner reads/inserts/updates, non-owner write denial, owner-ID immutability, hidden owner IDs, anonymous private-read denial, recovery-code AAL2 replacement, one-time consumption/replay rejection, deactivated-account data blocking, `gen_commit` account-status enforcement, reactivation, and deletion grace-period access.
 - A live browser sign-in using a real enrolled MFA factor, a live phone/TOTP challenge, and an end-to-end recovery/re-enrollment session have not yet been run.
 
 ## Remaining security work

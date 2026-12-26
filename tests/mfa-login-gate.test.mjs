@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { getVerifiedMfaFactors, startMfaChallenge, verifyMfaLogin, enrollRecoveryAuthenticator } from "../mfa-login-gate.js";
+import { getVerifiedMfaFactors, startMfaChallenge, verifyMfaLogin, enrollRecoveryAuthenticator, toAuthenticatorQrImageSource } from "../mfa-login-gate.js";
 
 test("only verified TOTP and phone factors are selectable", () => {
   const factors = getVerifiedMfaFactors({
@@ -71,4 +71,16 @@ test("rejects incomplete replacement authenticator setup", async () => {
 test("recovery setup mode is explicitly initialized before the UI flow uses it", () => {
   const source = readFileSync(new URL("../mfa-login-gate.js", import.meta.url), "utf8");
   assert.match(source, /let recoverySetup = false;/);
+});
+
+test("authenticator QR source accepts image data and encodes SVG safely", () => {
+  const dataUrl = "data:image/png;base64,AA==";
+  assert.equal(toAuthenticatorQrImageSource(dataUrl), dataUrl);
+  const svg = "<svg viewBox=\"0 0 1 1\"><path d=\"M0 0\"/></svg>";
+  assert.equal(
+    toAuthenticatorQrImageSource(svg),
+    "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg),
+  );
+  assert.equal(toAuthenticatorQrImageSource("javascript:alert(1)"), "");
+  assert.equal(toAuthenticatorQrImageSource(""), "");
 });

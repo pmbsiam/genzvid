@@ -12,7 +12,7 @@ function safeHttpsUrl(value) {
 }
 
 function inlineMarkup(value, linkFor) {
-  const pattern = /(\*\*[^*\n]+\*\*|~~[^~\n]+~~|\x60[^\x60\n]+\x60|\*[^*\n]+\*|https?:\/\/[^\s<>]+|(^|[^A-Za-z0-9._%+-])@[A-Za-z0-9_-]{3,40})/g;
+  const pattern = /(\*\*[^*\n]+\*\*|~~[^~\n]+~~|\x60[^\x60\n]+\x60|\*[^*\n]+\*|https?:\/\/[^\s<>]+|(^|[^A-Za-z0-9._%+-])@[A-Za-z0-9_-]{3,40}(?![A-Za-z0-9_-]))/g;
   let output = "";
   let offset = 0;
   for (const match of value.matchAll(pattern)) {

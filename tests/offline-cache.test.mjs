@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import { shouldCachePublicAsset } from "../offline-cache-core.mjs";
 
 const base = { method: "GET", origin: "https://genzvid.example", appOrigin: "https://genzvid.example" };
@@ -22,4 +23,13 @@ test("offline cache never stores private API, media or authenticated responses",
 test("offline cache accepts only GET and same-origin public assets", () => {
   assert.equal(shouldCachePublicAsset({ ...base, method: "POST", pathname: "/spark-app.js" }), false);
   assert.equal(shouldCachePublicAsset({ ...base, origin: "https://cdn.example", pathname: "/spark-app.js" }), false);
+});
+
+test("precache manifest contains only allowlisted public static assets", async () => {
+  const manifest = JSON.parse(await readFile(new URL("../precache-manifest.json", import.meta.url), "utf8"));
+  assert.ok(manifest.assets.includes("/index.html"));
+  assert.ok(manifest.assets.includes("/spark-app.js"));
+  for (const pathname of manifest.assets.filter(path => path !== "/")) {
+    assert.equal(shouldCachePublicAsset({ ...base, pathname }), true, pathname);
+  }
 });

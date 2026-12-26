@@ -11,7 +11,7 @@ function exists(relativePath) {
   return fs.existsSync(path.join(root, relativePath.replace(/^\//, "")));
 }
 
-for (const required of ["index.html", "features.html", "manifest.json", "sw.js", "offline.html", "offline.css"]) {
+for (const required of ["index.html", "features.html", "manifest.json", "sw.js", "offline.html", "offline.css", "account-security.js", "account-security.css"]) {
   if (!exists(required)) fail(`Missing required PWA file: ${required}`);
   else checked.push(required);
 }

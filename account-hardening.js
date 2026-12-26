@@ -34,7 +34,7 @@ export async function ensureAal2(client, { code } = {}) {
   const { data: assurance, error: assuranceError } = await client.auth.mfa.getAuthenticatorAssuranceLevel();
   if (assuranceError) throw assuranceError;
   if (assurance?.currentLevel === "aal2") return assurance;
-  if (assurance?.nextLevel !== "aal2") throw new Error("A verified authenticator is required before this action.");
+  if (assurance?.nextLevel !== "aal2") return assurance;
   const { data: factorData, error: factorError } = await client.auth.mfa.listFactors();
   if (factorError) throw factorError;
   const factors = Array.isArray(factorData?.totp) ? factorData.totp : [];

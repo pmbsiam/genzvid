@@ -8,6 +8,8 @@ import {
   sendEmailOtp,
   verifyEmailOtp,
 } from "../account-security.js";
+import { webcrypto } from "node:crypto";
+import { normalizeRecoveryCode, hashRecoveryCode, createRecoveryCodes, ensureAal2, saveRecoveryCodes, consumeRecoveryCode } from "../account-hardening.js";
 
 test("normalizes email input without changing the local part", () => {
   assert.equal(normalizeEmail("  User.Name+tag@Example.COM "), "User.Name+tag@example.com");
@@ -86,4 +88,73 @@ test("supports the Supabase signup OTP token type", async () => {
   const result = await verifyEmailOtp(client, "new@example.com", "112233", "signup");
   assert.equal(request.type, "signup");
   assert.equal(result.user.id, "new-user");
+});
+
+test("generates ten unique high-entropy recovery codes and hashes", async () => {
+  const result = await createRecoveryCodes(webcrypto);
+  assert.equal(result.codes.length, 10);
+  assert.equal(result.hashes.length, 10);
+  assert.equal(new Set(result.codes).size, 10);
+  assert.equal(new Set(result.hashes).size, 10);
+  for (const code of result.codes) assert.match(code, /^[0-9A-F]{4}(?:-[0-9A-F]{4}){7}$/);
+  for (const hash of result.hashes) assert.match(hash, /^[0-9a-f]{64}$/);
+});
+
+test("normalizes and hashes recovery codes consistently", async () => {
+  const a = await hashRecoveryCode("ABCD-EF01-2345-6789-ABCD-EF01-2345-6789", webcrypto);
+  const b = await hashRecoveryCode("abcd ef01 2345 6789 abcd ef01 2345 6789", webcrypto);
+  assert.equal(normalizeRecoveryCode("abcd-ef01"), "ABCDEF01");
+  assert.equal(a, b);
+  await assert.rejects(() => hashRecoveryCode("too-short", webcrypto), /valid 32-character/);
+});
+
+test("requires a fresh TOTP challenge and refreshes the session to AAL2", async () => {
+  const calls = [];
+  let assuranceCalls = 0;
+  const client = { auth: {
+    mfa: {
+      getAuthenticatorAssuranceLevel: async () => {
+        assuranceCalls++;
+        return { data: assuranceCalls === 1 ? { currentLevel: "aal1", nextLevel: "aal2" } : { currentLevel: "aal2", nextLevel: "aal2" }, error: null };
+      },
+      listFactors: async () => ({ data: { totp: [{ id: "factor-1", status: "verified" }] }, error: null }),
+      challenge: async (args) => { calls.push(["challenge", args]); return { data: { id: "challenge-1" }, error: null }; },
+      verify: async (args) => { calls.push(["verify", args]); return { data: {}, error: null }; },
+    },
+    refreshSession: async () => { calls.push(["refresh"]); return { error: null }; },
+  } };
+  const result = await ensureAal2(client, { code: "123456" });
+  assert.equal(result.currentLevel, "aal2");
+  assert.deepEqual(calls, [
+    ["challenge", { factorId: "factor-1" }],
+    ["verify", { factorId: "factor-1", challengeId: "challenge-1", code: "123456" }],
+    ["refresh"],
+  ]);
+});
+
+test("does not claim AAL2 when the current session is only AAL1", async () => {
+  const client = { auth: { mfa: {
+    getAuthenticatorAssuranceLevel: async () => ({ data: { currentLevel: "aal1", nextLevel: "aal2" }, error: null }),
+    listFactors: async () => ({ data: { totp: [{ id: "factor-1", status: "verified" }] }, error: null }),
+  } } };
+  await assert.rejects(() => ensureAal2(client), (error) => error.code === "MFA_CHALLENGE_REQUIRED");
+});
+
+test("saves only ten hashed recovery codes through the protected RPC", async () => {
+  const codes = (await createRecoveryCodes(webcrypto)).codes;
+  let request;
+  const client = { rpc: async (name, args) => { request = { name, args }; return { data: 10, error: null }; } };
+  assert.equal(await saveRecoveryCodes(client, codes), 10);
+  assert.equal(request.name, "genzvid_replace_recovery_codes");
+  assert.equal(request.args.p_hashes.length, 10);
+  assert.ok(request.args.p_hashes.every((hash) => /^[0-9a-f]{64}$/.test(hash)));
+  assert.equal(request.args.p_hashes.includes(codes[0]), false);
+});
+
+test("consumes a recovery code by its hash, never by plaintext", async () => {
+  let request;
+  const client = { rpc: async (name, args) => { request = { name, args }; return { data: true, error: null }; } };
+  assert.equal(await consumeRecoveryCode(client, "ABCD-EF01-2345-6789-ABCD-EF01-2345-6789"), true);
+  assert.equal(request.name, "genzvid_consume_recovery_code");
+  assert.match(request.args.p_code_hash, /^[0-9a-f]{64}$/);
 });

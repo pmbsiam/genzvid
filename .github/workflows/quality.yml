@@ -27,4 +27,6 @@ jobs:
         with:
           node-version: 22
       - name: Validate app shell, assets, feature registry and JavaScript syntax
-        run: node scripts/validate-repo.mjs
+        run: |
+          node scripts/validate-repo.mjs
+          node --test tests/*.test.mjs

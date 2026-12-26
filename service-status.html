@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b1c">
+<meta name="description" content="Live public availability checks for GEN Z VID services.">
+<title>Service status — GEN Z VID</title>
+<link rel="stylesheet" href="/offline.css">
+<style>
+main{width:min(100%,620px);text-align:left;padding:28px;border:1px solid #ffffff24;border-radius:20px;background:#100e20}
+h1{margin:0 0 8px}h2{margin:24px 0 8px}#service-summary{padding:14px;border-radius:12px;background:#242039}
+#service-summary[data-state=operational]{border-left:4px solid #22c55e}
+#service-summary[data-state=degraded]{border-left:4px solid #eab308}
+#service-summary[data-state=unavailable]{border-left:4px solid #ef4444}
+#service-list{list-style:none;padding:0;margin:0}#service-list li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #ffffff20}
+#service-list span[data-state=operational]{color:#86efac}#service-list span[data-state=unavailable]{color:#fca5a5}
+button{min-height:44px;padding:10px 18px;border:0;border-radius:24px;background:#9254ef;color:white;font:inherit;cursor:pointer}
+a{color:#c4b5fd}#last-checked{font-size:13px;color:#bcb5d0}
+</style>
+</head>
+<body><main>
+<p><a href="/">← Back to GEN Z VID</a></p>
+<h1>Service status</h1>
+<p>Public availability checks. No account information or private service credentials are displayed.</p>
+<p id="service-summary" role="status" aria-live="polite">Checking services…</p>
+<h2>Monitored components</h2>
+<ul id="service-list"><li>Loading…</li></ul>
+<p id="last-checked">Waiting for first check…</p>
+<button id="refresh-status" type="button">Refresh status</button>
+</main>
+<script type="module" src="/service-status.js"></script>
+</body></html>

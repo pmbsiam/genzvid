@@ -13,51 +13,47 @@ export function validBirthday(month, day) {
 }
 
 export function createProfilePrivacyApi(client) {
+  async function saveOwnedRow(table, channelId, ownerUid, insertValues, updateValues, returning) {
+    const { data: updated, error: updateError } = await client.from(table)
+      .update({ ...updateValues, updated_at: new Date().toISOString() })
+      .eq("channel_id", channelId)
+      .select(returning)
+      .maybeSingle();
+    if (updateError) throw updateError;
+    if (updated) return updated;
+
+    const { data: inserted, error: insertError } = await client.from(table)
+      .insert({ channel_id: channelId, owner_uid: ownerUid, ...insertValues })
+      .select(returning)
+      .single();
+    if (insertError) throw insertError;
+    return inserted;
+  }
+
   return {
-    async load(channelId) {
-      const [birthday, relationship] = await Promise.all([
-        client.from("genzvid_profile_birthdays").select("birth_month,birth_day,visibility").eq("channel_id", channelId).maybeSingle(),
-        client.from("genzvid_profile_relationships").select("relationship_status,visibility").eq("channel_id", channelId).maybeSingle(),
-      ]);
-      if (birthday.error) throw birthday.error;
-      if (relationship.error) throw relationship.error;
-      return { birthday: birthday.data, relationship: relationship.data };
-    },
     async saveBirthday({ channelId, ownerUid, month, day, visibility }) {
-      if (!validBirthday(month, day)) throw new Error("Choose a valid birthday month and day.");
-      if (!["private", "channel_viewers"].includes(visibility)) throw new Error("Choose a valid birthday visibility.");
-      const { data, error } = await client.from("genzvid_profile_birthdays")
-        .upsert({ channel_id: channelId, owner_uid: ownerUid, birth_month: Number(month), birth_day: Number(day), visibility, updated_at: new Date().toISOString() }, { onConflict: "channel_id" })
-        .select("birth_month,birth_day,visibility").single();
-      if (error) throw error;
-      return data;
+      const m = Number(month);
+      const d = Number(day);
+      if (!channelId || !ownerUid || !validBirthday(m, d)) throw new Error("Enter a valid birthday month and day.");
+      if (!PROFILE_VISIBILITIES.includes(visibility)) throw new Error("Choose a valid birthday visibility.");
+      return saveOwnedRow(
+        "genzvid_profile_birthdays", channelId, ownerUid,
+        { birth_month: m, birth_day: d, visibility },
+        { birth_month: m, birth_day: d, visibility },
+        "birth_month,birth_day,visibility"
+      );
     },
     async saveRelationship({ channelId, ownerUid, relationshipStatus, visibility }) {
-      if (!PROFILE_RELATIONSHIPS.some(([value]) => value === relationshipStatus)) throw new Error("Choose a valid relationship status.");
-      if (!["private", "channel_viewers"].includes(visibility)) throw new Error("Choose a valid relationship visibility.");
-      const { data, error } = await client.from("genzvid_profile_relationships")
-        .upsert({ channel_id: channelId, owner_uid: ownerUid, relationship_status: relationshipStatus, visibility, updated_at: new Date().toISOString() }, { onConflict: "channel_id" })
-        .select("relationship_status,visibility").single();
-      if (error) throw error;
-      return data;
+      if (!channelId || !ownerUid || !PROFILE_RELATIONSHIPS.some(([value]) => value === relationshipStatus)) throw new Error("Choose a valid relationship status.");
+      if (!PROFILE_VISIBILITIES.includes(visibility)) throw new Error("Choose a valid relationship visibility.");
+      return saveOwnedRow(
+        "genzvid_profile_relationships", channelId, ownerUid,
+        { relationship_status: relationshipStatus, visibility },
+        { relationship_status: relationshipStatus, visibility },
+        "relationship_status,visibility"
+      );
     },
   };
-}
-
-function field(labelText, control) {
-  const label = document.createElement("label");
-  label.append(document.createTextNode(labelText), control);
-  return label;
-}
-function select(options) {
-  const control = document.createElement("select");
-  for (const [value, label] of options) {
-    const option = document.createElement("option");
-    option.value = value;
-    option.textContent = label;
-    control.append(option);
-  }
-  return control;
 }
 
 export function mountProfilePrivacy(container, { client, getUser, getChannel, toast = () => {} }) {

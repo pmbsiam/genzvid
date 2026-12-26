@@ -135,8 +135,8 @@ export function mountSecuritySettings(container, { client, getUser, toast, confi
       setStatus(items.some((item) => item.status === "verified")
         ? "Authenticator registered · current session assurance: " + level
         : "No verified authenticator is connected.");
-      add.disabled = items.some((item) => item.status === "verified");
-      if (!items.some((item) => item.status === "verified")) add.hidden = false;
+      add.disabled = items.length >= 10;
+      add.textContent = items.some((item) => item.status === "verified") ? "Add backup authenticator" : "Set up authenticator";
     } catch {
       setStatus("Authenticator settings could not be loaded. Check your connection and retry.");
     }

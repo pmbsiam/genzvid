@@ -1,5 +1,7 @@
 export function normalizeEmail(value) {
-  return String(value ?? "").trim().toLowerCase();
+  const email = String(value ?? "").trim();
+  const separator = email.lastIndexOf("@");
+  return separator > 0 ? email.slice(0, separator) + "@" + email.slice(separator + 1).toLowerCase() : email;
 }
 
 export function isValidEmailOtp(value) {

@@ -30,3 +30,9 @@ jobs:
         run: |
           node scripts/validate-repo.mjs
           node --test tests/*.test.mjs
+      - name: Set up Deno for Edge Function type checking
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: Type-check account deletion worker
+        run: deno check supabase/functions/genzvid-account-deletion-worker/index.ts

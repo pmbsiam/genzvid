@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>GEN Z VID MFA browser integration test</title>
+  <link rel="stylesheet" href="/mfa-login-gate.css">
+  <style>
+    body{font:16px system-ui,sans-serif;max-width:620px;margin:32px auto;padding:0 18px;background:#f7f8fa;color:#17202a}
+    form{display:grid;gap:12px}input,button{font:inherit;padding:12px;border:1px solid #aab4c0;border-radius:8px}
+    button{cursor:pointer;background:#152b45;color:#fff}button:disabled{opacity:.5}
+    #status{min-height:24px}#gate{margin-top:24px}
+  </style>
+</head>
+<body>
+  <h1>GEN Z VID · Auth E2E</h1>
+  <p>This private test harness exercises the real Supabase Auth MFA and recovery RPCs through the production MFA gate component.</p>
+  <form id="signin">
+    <label>Email <input id="email" type="email" autocomplete="username" required></label>
+    <label>Password <input id="password" type="password" autocomplete="current-password" required></label>
+    <button type="submit">Sign in to test account</button>
+  </form>
+  <p id="status" role="status" aria-live="polite">Waiting for test credentials.</p>
+  <div id="gate"></div>
+  <script type="module">
+    import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
+    import { mountMfaLoginGate } from "/mfa-login-gate.js";
+    const config = window.__E2E_CONFIG__ || {};
+    const status = document.querySelector("#status");
+    const gate = document.querySelector("#gate");
+    const client = createClient(config.url || "", config.key || "", {
+      auth: { persistSession: true, autoRefreshToken: false, detectSessionInUrl: false }
+    });
+    document.querySelector("#signin").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      status.textContent = "Signing in to the dedicated E2E account…";
+      const { data, error } = await client.auth.signInWithPassword({
+        email: document.querySelector("#email").value,
+        password: document.querySelector("#password").value
+      });
+      if (error || !data.session) {
+        status.textContent = "Sign-in failed: " + (error?.message || "No session returned");
+        return;
+      }
+      const { data: assurance, error: assuranceError } = await client.auth.mfa.getAuthenticatorAssuranceLevel();
+      if (assuranceError) {
+        status.textContent = "Assurance lookup failed: " + assuranceError.message;
+        return;
+      }
+      if (assurance.currentLevel === "aal2") {
+        status.textContent = "Test account already has an AAL2 session; sign out and retry with a fresh password login.";
+        return;
+      }
+      if (assurance.nextLevel !== "aal2") {
+        status.textContent = "Test account has no verified MFA factor. Configure a verified TOTP factor first.";
+        return;
+      }
+      document.querySelector("#signin").hidden = true;
+      status.textContent = "MFA required. Initializing production gate…";
+      mountMfaLoginGate(gate, client, async () => {
+        const { data: finalAssurance, error: finalError } = await client.auth.mfa.getAuthenticatorAssuranceLevel();
+        if (finalError || finalAssurance?.currentLevel !== "aal2") {
+          status.textContent = "FAIL: Supabase did not confirm AAL2.";
+          return;
+        }
+        document.body.dataset.result = "pass";
+        status.textContent = "PASS: Supabase confirmed AAL2 through the production MFA gate.";
+      });
+    });
+  </script>
+</body>
+</html>

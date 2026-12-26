@@ -4,6 +4,7 @@ import {
   normalizeEmail,
   isValidEmailOtp,
   listTotpFactors,
+  verifyTotpEnrollment,
 } from "../account-security.js";
 
 test("normalizes email input without changing the local part", () => {
@@ -28,4 +29,25 @@ test("lists only TOTP factors from Supabase factor data", () => {
   assert.deepEqual(listTotpFactors({ all: factors }), [factors[0], factors[2]]);
   assert.deepEqual(listTotpFactors({ all: [] }), []);
   assert.deepEqual(listTotpFactors(null), []);
+});
+
+test("verifies TOTP with a fresh Supabase challenge", async () => {
+  const calls = [];
+  const client = { auth: { mfa: {
+    challenge: async (args) => { calls.push(["challenge", args]); return { data: { id: "challenge-1" }, error: null }; },
+    verify: async (args) => { calls.push(["verify", args]); return { data: { access_token: "test" }, error: null }; },
+  } } };
+  const result = await verifyTotpEnrollment(client, "factor-1", "123456");
+  assert.deepEqual(result, { access_token: "test" });
+  assert.deepEqual(calls, [
+    ["challenge", { factorId: "factor-1" }],
+    ["verify", { factorId: "factor-1", challengeId: "challenge-1", code: "123456" }],
+  ]);
+});
+
+test("rejects malformed authenticator codes before calling Supabase", async () => {
+  let called = false;
+  const client = { auth: { mfa: { challenge: async () => { called = true; } } } };
+  await assert.rejects(() => verifyTotpEnrollment(client, "factor-1", "12345"), /six-digit/);
+  assert.equal(called, false);
 });

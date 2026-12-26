@@ -51,7 +51,8 @@ function mountAccessibilityTools() {
   ];
   for (const [key, label] of options) {
     const wrapper = element("label", label);
-    const checkbox = element("input", null, { type: "checkbox", checked: String(preferences[key]) });
+    const checkbox = element("input", null, { type: "checkbox" });
+    checkbox.checked = preferences[key];
     checkbox.addEventListener("change", () => {
       preferences = normalizeAccessibilityPreferences({ ...preferences, [key]: checkbox.checked });
       applyPreferences();

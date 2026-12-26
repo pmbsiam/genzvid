@@ -1,0 +1,1 @@
+.offline-indicator{position:fixed;z-index:10001;top:0;left:0;right:0;padding:10px 16px;background:#7c2d12;color:#fff;text-align:center;font:600 14px/1.4 system-ui,sans-serif;box-shadow:0 2px 12px #0005}.offline-indicator[hidden]{display:none}

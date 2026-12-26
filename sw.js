@@ -1,7 +1,7 @@
 import { shouldCachePublicAsset } from "./offline-cache-core.mjs";
 
 const CACHE = "genzvid-public-shell-20261226-v1";
-const CORE = ["/", "/index.html", "/offline.html", "/offline.css", "/manifest.json", "/precache-manifest.json"];
+const CORE = ["/", "/index.html", "/offline.html", "/offline.css", "/manifest.json", "/precache-manifest.json", "/offline-cache-core.mjs", "/offline-status.js", "/offline-status.css"];
 
 async function cacheOne(cache, path) {
   try {

@@ -73,7 +73,7 @@ begin
   result=coalesce(p_result,'{}'::jsonb),updated_at=now() where user_id=p_user_id;
  if p_state in ('completed','completed_partial') then
   insert into gen_private.genzvid_account_deletion_audit(user_hash,state,result)
-  values(encode(digest(p_user_id::text,'sha256'),'hex'),p_state,coalesce(p_result,'{}'::jsonb));
+  values(encode(extensions.digest(p_user_id::text,'sha256'),'hex'),p_state,coalesce(p_result,'{}'::jsonb));
  end if;
 end $function$;
 

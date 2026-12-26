@@ -54,7 +54,7 @@ function walk(dir) {
     if ([".git", "node_modules"].includes(entry.name)) continue;
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) walk(full);
-    else if (entry.isFile() && entry.name.endsWith(".js")) {
+    else if (entry.isFile() && (entry.name.endsWith(".js") || entry.name.endsWith(".mjs"))) {
       const source = fs.readFileSync(full, "utf8");
       const result = spawnSync(process.execPath, ["--check", "--input-type=module"], { input: source, encoding: "utf8" });
       if (result.status !== 0) fail(`JavaScript syntax error in ${path.relative(root, full)}: ${(result.stderr || result.stdout).trim().slice(0, 500)}`);

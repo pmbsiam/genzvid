@@ -192,3 +192,46 @@ revoke all on function public.socializor_additional_recipients(uuid) from public
 grant execute on function public.socializor_additional_recipients(uuid) to authenticated;
 revoke all on function public.socializor_my_recipients(uuid) from public, anon;
 grant execute on function public.socializor_my_recipients(uuid) to authenticated;
+
+-- gen_commit is SECURITY DEFINER and bypasses gen_documents RLS, so enforce
+-- MFA assurance and lifecycle state inside the RPC as well as table policies.
+create or replace function gen_private.gen_commit(operations jsonb, preconditions jsonb default '[]'::jsonb)
+returns jsonb language plpgsql security definer set search_path = ''
+as $function$
+declare a jsonb:='{}'; op jsonb; p text; o jsonb; d jsonb; checkrow jsonb; k text; v jsonb; rev uuid; parts text[];
+begin
+  if gen_private.uid() is null then raise exception 'Sign in required' using errcode='42501'; end if;
+  if not gen_private.mfa_ok() then raise exception 'MFA verification required' using errcode='42501'; end if;
+  if not gen_private.account_active() then raise exception 'Account is deactivated' using errcode='42501'; end if;
+  if jsonb_typeof(operations)<>'array' or jsonb_array_length(operations)>200 or jsonb_typeof(preconditions)<>'array' or jsonb_array_length(preconditions)>200 or octet_length(operations::text)>4194304 then raise exception 'Invalid batch'; end if;
+  perform pg_advisory_xact_lock(704836209);
+  for checkrow in select value from jsonb_array_elements(preconditions) loop
+    select revision into rev from public.gen_documents where path=checkrow->>'path';
+    if rev::text is distinct from checkrow->>'revision' then raise exception 'Transaction changed; retry' using errcode='40001'; end if;
+  end loop;
+  for op in select value from jsonb_array_elements(operations) loop
+    p:=op->>'path'; parts:=string_to_array(p,'/');
+    if p is null or length(p)>700 or p~'(^/|/$|//)' or cardinality(parts)%2<>0 or cardinality(parts)>4 or exists(select 1 from unnest(parts) part where part !~ '^[A-Za-z0-9_@.-]{1,210}$') then raise exception 'Invalid document path'; end if;
+    if a ? p then raise exception 'Duplicate operation path'; end if;
+    o:=gen_private.doc(p);
+    if op->>'op'='delete' then d:=null;
+    elsif op->>'op' in ('set','merge','update') then
+      if jsonb_typeof(op->'data')<>'object' then raise exception 'Object data required'; end if;
+      if op->>'op'='update' and o is null then raise exception 'Document does not exist'; end if;
+      if op->>'op'='set' then d:=gen_private.resolve(op->'data',o);
+      else d:=coalesce(o,'{}'); for k,v in select * from jsonb_each(op->'data') loop d:=gen_private.set_deep(d,string_to_array(k,'.'),gen_private.resolve(v,o#>string_to_array(k,'.'))); end loop; end if;
+    else raise exception 'Invalid operation'; end if;
+    if d is not null and octet_length(d::text)>1048576 then raise exception 'Document too large'; end if;
+    a:=a||jsonb_build_object(p,d);
+  end loop;
+  for p,d in select * from jsonb_each(a) loop
+    d:=nullif(d,'null'); o:=gen_private.doc(p);
+    if not coalesce(gen_private.can_write(p,o,d,a),false) then raise exception 'Permission denied for %',p using errcode='42501'; end if;
+  end loop;
+  for p,d in select * from jsonb_each(a) loop
+    if d='null' then delete from public.gen_documents where path=p;
+    else parts:=string_to_array(p,'/'); insert into public.gen_documents(path,collection_path,document_id,data) values(p,array_to_string(parts[1:cardinality(parts)-1],'/'),parts[cardinality(parts)],d) on conflict(path) do update set data=excluded.data,revision=gen_random_uuid(),updated_at=now(); end if;
+  end loop;
+  return jsonb_build_object('ok',true,'writes',jsonb_array_length(operations));
+end
+$function$;

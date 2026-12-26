@@ -241,15 +241,16 @@ export async function sendEmailOtp(client, email) {
   if (error) throw error;
 }
 
-export async function verifyEmailOtp(client, email, code) {
+export async function verifyEmailOtp(client, email, code, type = "email") {
   const address = normalizeEmail(email);
   const token = String(code ?? "").trim();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)) throw new Error("Enter a valid email address.");
   if (!isValidEmailOtp(token)) throw new Error("Enter the six-digit email code.");
+  if (!["email", "signup"].includes(type)) throw new Error("Unsupported email verification type.");
   const { data, error } = await client.auth.verifyOtp({
     email: address,
     token,
-    type: "email",
+    type,
   });
   if (error) throw error;
   return data;

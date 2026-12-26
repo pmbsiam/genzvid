@@ -24,7 +24,7 @@ async function requireAal2IfEnrolled(client: ReturnType<typeof createClient>) {
   ]);
   if (assuranceError) throw assuranceError;
   if (factorError) throw factorError;
-  const verified = [...(factors?.totp ?? []), ...(factors?.phone ?? [])].some((factor) => factor.status === "verified");
+  const verified = (factors?.all ?? [...(factors?.totp ?? []), ...(factors?.phone ?? [])]).some((factor) => factor.status === "verified");
   if (verified && assurance?.currentLevel !== "aal2") {
     throw new Error("MFA_REQUIRED: verify a second factor before changing account status.");
   }

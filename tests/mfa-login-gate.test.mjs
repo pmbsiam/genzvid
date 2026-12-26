@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { getVerifiedMfaFactors, startMfaChallenge, verifyMfaLogin } from "../mfa-login-gate.js";
+import { getVerifiedMfaFactors, startMfaChallenge, verifyMfaLogin, enrollRecoveryAuthenticator } from "../mfa-login-gate.js";
 
 test("only verified TOTP and phone factors are selectable", () => {
   const factors = getVerifiedMfaFactors({
@@ -44,4 +44,25 @@ test("does not accept malformed MFA codes or an AAL1 result", async () => {
   await assert.rejects(() => verifyMfaLogin(client, { factorId: "factor-1", challengeId: "challenge-1", code: "12345" }), /six-digit/);
   assert.equal(called, false);
   await assert.rejects(() => verifyMfaLogin(client, { factorId: "factor-1", challengeId: "challenge-1", code: "123456" }), /has not reached AAL2/);
+});
+
+test("starts a replacement TOTP enrollment after recovery", async () => {
+  let request;
+  const client = { auth: { mfa: {
+    enroll: async (args) => {
+      request = args;
+      return { data: { id: "new-factor", totp: { secret: "ABCD1234", qr_code: "<svg></svg>" } }, error: null };
+    },
+  } } };
+  const factor = await enrollRecoveryAuthenticator(client);
+  assert.deepEqual(request, { factorType: "totp", friendlyName: "GEN Z VID recovery authenticator" });
+  assert.equal(factor.id, "new-factor");
+  assert.equal(factor.status, "unverified");
+  assert.equal(factor.secret, "ABCD1234");
+  assert.equal(factor.qrCode, "<svg></svg>");
+});
+
+test("rejects incomplete replacement authenticator setup", async () => {
+  const client = { auth: { mfa: { enroll: async () => ({ data: { id: "new-factor", totp: {} }, error: null }) } } };
+  await assert.rejects(() => enrollRecoveryAuthenticator(client), /setup details/);
 });

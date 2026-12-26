@@ -11,7 +11,7 @@ function exists(relativePath) {
   return fs.existsSync(path.join(root, relativePath.replace(/^\//, "")));
 }
 
-for (const required of ["index.html", "features.html", "manifest.json", "sw.js", "offline.html", "offline.css", "account-security.js", "account-security.css", "account-hardening.js", "account-hardening.css", "profile-privacy.js", "profile-privacy.css", "mfa-login-gate.js", "mfa-login-gate.css", "account-lifecycle.js", "account-lifecycle.css"]) {
+for (const required of ["index.html", "features.html", "manifest.json", "sw.js", "offline.html", "offline.css", "account-security.js", "account-security.css", "account-hardening.js", "account-hardening.css", "profile-privacy.js", "profile-privacy.css", "mfa-login-gate.js", "mfa-login-gate.css", "account-lifecycle.js", "account-lifecycle.css", "supabase/functions/genzvid-account-lifecycle/index.ts", "supabase/migrations/20261226000000_account_security_profile_lifecycle.sql"]) {
   if (!exists(required)) fail(`Missing required PWA file: ${required}`);
   else checked.push(required);
 }

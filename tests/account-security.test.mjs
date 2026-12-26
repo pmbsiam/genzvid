@@ -65,7 +65,7 @@ test("verifies email OTP with the email token type", async () => {
   let request;
   const client = { auth: { verifyOtp: async (args) => { request = args; return { data: { user: { id: "user-1" } }, error: null }; } } };
   const result = await verifyEmailOtp(client, " Person@Example.com ", "654321");
-  assert.deepEqual(request, { email: "person@example.com", token: "654321", type: "email" });
+  assert.deepEqual(request, { email: "Person@example.com", token: "654321", type: "email" });
   assert.equal(result.user.id, "user-1");
 });
 

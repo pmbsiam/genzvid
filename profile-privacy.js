@@ -1,3 +1,4 @@
+import { ensureAal2 } from "./account-hardening.js?v=71c75e4b85dc6b3c";
 export const PROFILE_RELATIONSHIPS = [
   ["single", "Single"],
   ["in_relationship", "In a relationship"],
@@ -69,6 +70,13 @@ export function mountProfilePrivacy(container, { client, getUser, getChannel, to
   const status = document.createElement("p");
   status.setAttribute("role", "status");
   status.setAttribute("aria-live", "polite");
+  const mfaCode = document.createElement("input");
+  mfaCode.inputMode = "numeric";
+  mfaCode.autocomplete = "one-time-code";
+  mfaCode.maxLength = 6;
+  mfaCode.pattern = "[0-9]{6}";
+  mfaCode.placeholder = "Authenticator code (only if MFA is enabled)";
+  mfaCode.setAttribute("aria-label", "Authenticator code for profile privacy changes");
   const api = createProfilePrivacyApi(client);
   const birthdayForm = document.createElement("form");
   const birthdayTitle = document.createElement("h4");
@@ -90,13 +98,13 @@ export function mountProfilePrivacy(container, { client, getUser, getChannel, to
   saveRelationship.type = "submit";
   saveRelationship.textContent = "Save relationship status";
   relationshipForm.append(relationshipTitle, field("Status", relationship), field("Status visibility", relationshipVisibility), saveRelationship);
-  section.append(title, intro, status, birthdayForm, relationshipForm);
+  section.append(title, intro, status, mfaCode, birthdayForm, relationshipForm);
   container.append(section);
 
   const channelId = getChannel?.();
   const user = getUser?.();
   const canEdit = Boolean(channelId && user?.uid);
-  for (const control of [month, day, birthdayVisibility, saveBirthday, relationship, relationshipVisibility, saveRelationship]) control.disabled = !canEdit;
+  for (const control of [mfaCode, month, day, birthdayVisibility, saveBirthday, relationship, relationshipVisibility, saveRelationship]) control.disabled = !canEdit;
   if (!canEdit) status.textContent = "Choose one of your channels and sign in to edit profile privacy.";
   else {
     status.textContent = "Loading saved profile privacy…";
@@ -120,7 +128,9 @@ export function mountProfilePrivacy(container, { client, getUser, getChannel, to
     if (!canEdit || saveBirthday.disabled) return;
     saveBirthday.disabled = true;
     try {
+      await ensureAal2(client, { code: mfaCode.value });
       await api.saveBirthday({ channelId, ownerUid: user.uid, month: month.value, day: day.value, visibility: birthdayVisibility.value });
+      mfaCode.value = "";
       toast("Birthday privacy saved.");
       status.textContent = "Birthday privacy saved.";
     } catch (error) {
@@ -132,7 +142,9 @@ export function mountProfilePrivacy(container, { client, getUser, getChannel, to
     if (!canEdit || saveRelationship.disabled) return;
     saveRelationship.disabled = true;
     try {
+      await ensureAal2(client, { code: mfaCode.value });
       await api.saveRelationship({ channelId, ownerUid: user.uid, relationshipStatus: relationship.value, visibility: relationshipVisibility.value });
+      mfaCode.value = "";
       toast("Relationship privacy saved.");
       status.textContent = "Relationship privacy saved.";
     } catch (error) {

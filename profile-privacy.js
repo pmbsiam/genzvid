@@ -1,4 +1,6 @@
 import { ensureAal2 } from "./account-hardening.js?v=71c75e4b85dc6b3c";
+export const PROFILE_VISIBILITIES = ["private", "channel_viewers"];
+
 export const PROFILE_RELATIONSHIPS = [
   ["single", "Single"],
   ["in_relationship", "In a relationship"],

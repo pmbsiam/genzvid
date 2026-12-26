@@ -18,7 +18,7 @@ function installOn(form) {
   button.type = "button";
   button.className = "publisher-camera-capture";
   button.textContent = "Take photo";
-  button.addEventListener("click", () => camera.click());
+  button.addEventListener("click", () => { if (!picker.disabled) camera.click(); });
 
   const status = form.querySelector(".publisher-status");
   camera.addEventListener("change", () => {

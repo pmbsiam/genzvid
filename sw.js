@@ -1,1 +1,70 @@
-const CACHE="genzvid-public-shell-71c75e4b85dc6b3c",SHELL=["/offline.html","/offline.css","/icons/icon-192.png","/icons/icon-512.png","/icons/maskable-192.png","/icons/maskable-512.png","/icons/apple-touch-icon.png"];self.addEventListener("install",t=>t.waitUntil(caches.open(CACHE).then(e=>e.addAll(SHELL)))),self.addEventListener("activate",t=>t.waitUntil(caches.keys().then(e=>Promise.all(e.filter(n=>n.startsWith("genzvid-public-shell-")&&n!==CACHE).map(n=>caches.delete(n)))))),self.addEventListener("fetch",t=>{const e=t.request,n=new URL(e.url);if(!(e.method!=="GET"||n.origin!==self.location.origin||e.headers.has("Authorization"))){if(e.mode==="navigate"){t.respondWith(fetch(e).catch(()=>caches.open(CACHE).then(c=>c.match("/offline.html"))));return}!SHELL.includes(n.pathname)||n.search||t.respondWith(fetch(e).catch(()=>caches.open(CACHE).then(c=>c.match(n.pathname))))}});
+import { shouldCachePublicAsset } from "./offline-cache-core.mjs";
+
+const CACHE = "genzvid-public-shell-20261226-v1";
+const CORE = ["/", "/index.html", "/offline.html", "/offline.css", "/manifest.json", "/precache-manifest.json"];
+
+async function cacheOne(cache, path) {
+  try {
+    const response = await fetch(path, { cache: "reload", credentials: "same-origin" });
+    if (response.ok && response.type !== "opaque" && !response.headers.has("set-cookie")) {
+      await cache.put(path, response);
+    }
+  } catch {}
+}
+
+self.addEventListener("install", event => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    let assets = CORE;
+    try {
+      const response = await fetch("/precache-manifest.json", { cache: "no-store" });
+      if (response.ok) {
+        const manifest = await response.json();
+        if (Array.isArray(manifest.assets)) assets = [...new Set([...CORE, ...manifest.assets])];
+      }
+    } catch {}
+    await Promise.allSettled(assets.map(path => cacheOne(cache, path)));
+    await self.skipWaiting();
+  })());
+});
+
+self.addEventListener("activate", event => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(key => key.startsWith("genzvid-public-shell-") && key !== CACHE).map(key => caches.delete(key)));
+    await self.clients.claim();
+  })());
+});
+
+self.addEventListener("fetch", event => {
+  const request = event.request;
+  const url = new URL(request.url);
+  if (request.method !== "GET" || url.origin !== self.location.origin || request.headers.has("Authorization") || request.headers.has("Range")) return;
+
+  if (request.mode === "navigate") {
+    event.respondWith(fetch(request).catch(async () => {
+      const cache = await caches.open(CACHE);
+      return await cache.match(request) || await cache.match("/index.html") || await cache.match("/offline.html");
+    }));
+    return;
+  }
+
+  if (!shouldCachePublicAsset({
+    method: request.method,
+    origin: url.origin,
+    appOrigin: self.location.origin,
+    pathname: url.pathname,
+    authorization: request.headers.has("Authorization"),
+    range: request.headers.has("Range")
+  })) return;
+
+  event.respondWith(fetch(request).then(response => {
+    if (response.ok && response.type !== "opaque" && !response.headers.has("set-cookie")) {
+      caches.open(CACHE).then(cache => cache.put(request, response.clone())).catch(() => {});
+    }
+    return response;
+  }).catch(async () => {
+    const cache = await caches.open(CACHE);
+    return await cache.match(request) || await cache.match(url.pathname);
+  }));
+});

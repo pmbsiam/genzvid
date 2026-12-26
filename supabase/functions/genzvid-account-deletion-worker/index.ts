@@ -1,12 +1,12 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
+import { telegramMessageDisposition, uniqueTelegramMessages, isPartialAccountDeletion } from "./core.mjs";
 
 const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
 const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const telegramToken = Deno.env.get("TELEGRAM_BOT_TOKEN") || "";
 const telegramChannel = Deno.env.get("TELEGRAM_CHANNEL_ID") || "-1004435555251";
 const admin = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
-const TELEGRAM_DELETE_WINDOW_MS = 48 * 60 * 60 * 1000;
 
 type TelegramMessage = { message_id: number; created_at: string; source: string; file_id: string };
 type CleanupResult = {
@@ -54,25 +54,14 @@ async function revokeAndCleanTelegram(userId: string, result: CleanupResult) {
   });
   if (listError) throw listError;
 
-  const unique = new Map<number, TelegramMessage>();
-  for (const item of (messages || []) as TelegramMessage[]) {
-    if (Number.isSafeInteger(Number(item.message_id)) && Number(item.message_id) > 0) {
-      unique.set(Number(item.message_id), item);
-    }
-  }
-
-  for (const [messageId, item] of unique) {
-    const created = Date.parse(item.created_at || "");
-    const age = Date.now() - created;
-    if (!Number.isFinite(created) || age >= TELEGRAM_DELETE_WINDOW_MS || age < 0) {
+  const unique = uniqueTelegramMessages((messages || []) as TelegramMessage[]);
+  for (const item of unique) {
+    if (telegramMessageDisposition(item.created_at) === "retained") {
       result.telegram_messages_retained++;
       continue;
     }
-    if (await callTelegramDelete(messageId)) {
-      result.telegram_messages_deleted++;
-    } else {
-      result.telegram_messages_retained++;
-    }
+    if (await callTelegramDelete(item.message_id)) result.telegram_messages_deleted++;
+    else result.telegram_messages_retained++;
   }
 }
 
@@ -117,12 +106,8 @@ async function processUser(userId: string): Promise<{ state: "completed" | "comp
   await revokeAndCleanTelegram(userId, result);
   result.storage_objects_deleted = await removeOwnedStorage(userId);
 
-  const { data: documentsDeleted, error: documentsError } = await admin.rpc("genzvid_delete_user_documents", {
-    p_user_id: userId,
-  });
-  if (documentsError) throw documentsError;
-  result.documents_deleted = Number(documentsDeleted || 0);
-
+  // The legacy single-file Telegram endpoint did not persist message IDs.
+  // Capture owned channels before purging their documents so the result stays honest.
   const { count: ownedChannels, error: channelError } = await admin
     .from("gen_documents")
     .select("path", { count: "exact", head: true })
@@ -131,10 +116,16 @@ async function processUser(userId: string): Promise<{ state: "completed" | "comp
   if (channelError) throw channelError;
   result.legacy_telegram_assets_possible = Number(ownedChannels || 0) > 0;
 
+  const { data: documentsDeleted, error: documentsError } = await admin.rpc("genzvid_delete_user_documents", {
+    p_user_id: userId,
+  });
+  if (documentsError) throw documentsError;
+  result.documents_deleted = Number(documentsDeleted || 0);
+
   const { error: deleteError } = await admin.auth.admin.deleteUser(userId, false);
   if (deleteError) throw deleteError;
 
-  const partial = result.telegram_messages_retained > 0 || result.legacy_telegram_assets_possible;
+  const partial = isPartialAccountDeletion(result);
   return { state: partial ? "completed_partial" : "completed", result };
 }
 

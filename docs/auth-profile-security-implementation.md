@@ -35,13 +35,16 @@
 
 ## Verification performed
 
-- The GitHub Actions suite passes 25 Node unit tests covering email/TOTP helpers, AAL2 challenge handling, recovery-code generation/hash/consumption and replacement enrollment, MFA login challenge behavior, and profile input validation.
-- Supabase SQL integration checks were run inside transactions and rolled back. They verified profile owner reads/inserts/updates, non-owner write denial, owner-ID immutability, hidden owner IDs, anonymous private-read denial, recovery-code AAL2 replacement, one-time consumption/replay rejection, deactivated-account data blocking, `gen_commit` account-status enforcement, reactivation, and deletion grace-period access.
-- A live browser sign-in using a real enrolled MFA factor, a live phone/TOTP challenge, and an end-to-end recovery/re-enrollment session have not yet been run.
+- The GitHub Actions suite previously passed 25 Node unit tests. Three additional tests now cover the deletion worker's Telegram 48-hour boundary, message de-duplication and partial-cleanup reporting; the updated total is pending the next CI run. The suite also covers email/TOTP helpers, AAL2 challenge handling, recovery-code generation/hash/consumption and replacement enrollment, MFA login challenge behavior, and profile input validation.
+- Supabase SQL integration checks were run inside transactions and rolled back. They verified profile owner reads/inserts/updates, non-owner write denial, owner-ID immutability, hidden owner IDs, anonymous private-read denial, recovery-code AAL2 replacement, one-time consumption/replay rejection, deactivated-account data blocking, `gen_commit` account-status enforcement, reactivation, deletion queue claiming, Storage inventory, owned-document purge, Telegram message inventory, and URL-encoded legacy Telegram ticket revocation.
+- A live browser sign-in using a real enrolled MFA factor, a live phone/TOTP challenge, and an end-to-end recovery/re-enrollment session have not yet been run. The opt-in workflow requires a dedicated test account and six GitHub Actions secrets.
 
 ## Remaining security work
 
 - Enable Supabase leaked-password protection in Authentication → Password Security; the current advisor still reports it disabled.
 - The current Supabase Security Advisor reports one remaining `public.socializor_*` SECURITY DEFINER RPC executable by `anon` (the public page-count function) and five executable by `authenticated`. The two private recipient RPCs were restricted to authenticated users. Review the remaining calls and narrow grants where public access is not required.
 - The new recovery-code RPCs are exposed as SECURITY INVOKER wrappers; their privileged implementation lives in the unexposed `gen_private` schema.
-- Build and schedule the permanent account-purge worker, including Storage and Telegram/external asset cleanup, then run a dedicated test account deletion end-to-end.
+- A deletion queue, private Telegram asset ledger, legacy-ticket revocation, Storage object inventory and service-role cleanup RPCs are deployed. The Telegram and chunk-upload Edge Functions now record new media messages so later cleanup can enumerate them.
+- Telegram Bot API deletion is limited to messages younger than 48 hours and does not purge Telegram's underlying file cache. Older/untracked items are reported as retained; such requests must be `completed_partial`, not complete erasure.
+- The deletion worker endpoint v1 is deployed, but its scheduled cron job is paused pending the final worker deployment and dedicated acceptance tests. See `docs/permanent-account-deletion-worker.md`.
+- A Playwright browser workflow now tests real Supabase TOTP sign-in and recovery-code replacement when a dedicated E2E account's repository secrets are configured. It has not yet run against live test credentials. Cloudinary cleanup remains a separate external-asset task.

@@ -1,4 +1,4 @@
-import { mountBrowserCapabilities } from "./browser-device-capabilities.js?v=20261227";
+import { mountBrowserCapabilities } from "./browser-device-capabilities.js?v=20261227b";
 import{signOutOtherSessions,signOutLocalSession}from"./session-management.mjs?v=20261226";
 import { mountSecuritySettings, normalizeEmail, sendEmailOtp, verifyEmailOtp } from "./account-security.js?v=71c75e4b85dc6b3c";
 import { mountProfilePrivacy } from "./profile-privacy.js";

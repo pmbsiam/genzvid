@@ -99,3 +99,15 @@ body .live-studio-page,body .studio-page,body .inbox-page{max-width:1600px;margi
  body .card h3{font-size:15px}
  body .hero{padding:22px}
 }
+
+/* Browser device permission centre */
+.device-capabilities{display:grid;gap:16px;margin-top:12px}
+.device-capabilities>p,.device-capability-group>p{color:var(--gzv-muted,#aaa);font-size:13px;line-height:1.55}
+.device-capability-group{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px;padding:15px;border:1px solid var(--gzv-border,#303030);border-radius:13px;background:var(--gzv-surface,#181818)}
+.device-capability-group h3{grid-column:1/-1;margin:0;font-size:15px}
+.device-capability-group>p{grid-column:1/-1;margin:0 0 4px}
+.device-capability-group button{min-height:42px;border:1px solid var(--gzv-border,#303030);border-radius:9px;background:var(--gzv-raised,#212121);color:var(--gzv-text,#f1f1f1);padding:10px 13px;text-align:left;font-size:13px}
+.device-capability-group button:hover{border-color:var(--gzv-accent,#ff3154)}
+.device-capability-group button:disabled{opacity:.55;cursor:wait}
+.device-permission-status{padding:12px 14px;border-radius:10px;background:#252525;color:#f4f4f4;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+@media(max-width:650px){.device-capability-group{grid-template-columns:1fr;padding:12px}.device-capability-group button{width:100%}}

@@ -59,28 +59,55 @@
         <i data-lucide="circle-plus"></i>
       </button><button id="account" aria-label="Open account">Sign in</button>
   </header>
-    <aside>
-      <div class="nav-label">Explore</div>
-      <button data-page="home"><i data-lucide="house"></i><span>Home</span></button>
-      <button data-page="short"><i data-lucide="zap"></i><span>Shorts</span></button>
-      <button data-page="subscriptions"><i data-lucide="users"></i><span>Subscriptions</span></button>
+    <aside class="gzv-sidebar" aria-label="Main navigation">
+      <div class="gzv-nav-group">
+        <div class="nav-label">Discover</div>
+        <button data-page="home"><i data-lucide="house"></i><span>Home</span></button>
+        <button data-page="short"><i data-lucide="clapperboard"></i><span>Shorts</span></button>
+        <a class="sidebar-service" href="/events"><i data-lucide="compass"></i><span>Explore events</span></a>
+        <button data-page="subscriptions"><i data-lucide="tv"></i><span>Subscriptions</span></button>
+      </div>
       <hr>
-      <div class="nav-label">You</div>
-      <button data-page="channel"><i data-lucide="circle-user-round"></i><span>Your channel</span></button>
-      <button data-page="history"><i data-lucide="history"></i><span>History</span></button>
-      <button data-page="collections"><i data-lucide="list-video"></i><span>Playlists</span></button>
+      <div class="gzv-nav-group">
+        <div class="nav-label">Your space</div>
+        <button data-page="you"><i data-lucide="circle-user-round"></i><span>Your channel</span></button>
+        <button data-page="history"><i data-lucide="history"></i><span>History</span></button>
+        <button data-page="later"><i data-lucide="clock-3"></i><span>Watch later</span></button>
+        <button data-page="liked"><i data-lucide="thumbs-up"></i><span>Liked videos</span></button>
+        <button data-page="collections"><i data-lucide="list-video"></i><span>Playlists & collections</span></button>
+        <a class="sidebar-service" href="/saved-messages"><i data-lucide="bookmark"></i><span>Saved messages</span></a>
+        <a class="sidebar-service" href="/following"><i data-lucide="user-check"></i><span>Following</span></a>
+      </div>
       <hr>
-      <div class="nav-label">Creator</div>
-      <button data-page="studio"><i data-lucide="chart-no-axes-column"></i><span>Creator Studio</span></button>
-      <button data-page="live"><i data-lucide="radio"></i><span>Go live</span></button>
-      <button data-page="community"><i data-lucide="messages-square"></i><span>Community</span></button>
-      <button data-page="status"><i data-lucide="activity"></i><span>Status</span></button>
+      <div class="gzv-nav-group">
+        <div class="nav-label">Create & manage</div>
+        <a class="sidebar-service" href="/create"><i data-lucide="upload"></i><span>Upload content</span></a>
+        <button data-page="studio"><i data-lucide="chart-no-axes-column"></i><span>Creator Studio</span></button>
+        <a class="sidebar-service" href="/studio/analytics"><i data-lucide="chart-line"></i><span>Channel analytics</span></a>
+        <button data-page="live"><i data-lucide="radio-tower"></i><span>Live Studio</span></button>
+        <a class="sidebar-service" href="/settings/uploads"><i data-lucide="cloud-upload"></i><span>Upload settings</span></a>
+      </div>
       <hr>
-      <a class="sidebar-service" href="/connections"><i data-lucide="user-round-plus"></i><span>Friends & requests</span></a>
-      <a class="sidebar-service" href="/preferences"><i data-lucide="sliders-horizontal"></i><span>Preferences</span></a>
-      <a class="sidebar-service" href="/support"><i data-lucide="life-buoy"></i><span>Help & support</span></a>
+      <div class="gzv-nav-group">
+        <div class="nav-label">Connect</div>
+        <a class="sidebar-service" href="/inbox"><i data-lucide="messages-square"></i><span>Messages & calls</span></a>
+        <a class="sidebar-service" href="/connections"><i data-lucide="users"></i><span>Friends & requests</span></a>
+        <button data-page="community"><i data-lucide="users-round"></i><span>Community</span></button>
+        <button data-page="status"><i data-lucide="circle-dot"></i><span>Status</span></button>
+        <a class="sidebar-service" href="/notifications"><i data-lucide="bell"></i><span>Notifications</span></a>
+        <a class="sidebar-service" href="/workspace"><i data-lucide="panels-top-left"></i><span>Workspace</span></a>
+      </div>
+      <hr>
+      <div class="gzv-nav-group">
+        <div class="nav-label">Preferences & help</div>
+        <button data-page="settings"><i data-lucide="settings-2"></i><span>Settings</span></button>
+        <a class="sidebar-service" href="/preferences"><i data-lucide="sliders-horizontal"></i><span>Preferences</span></a>
+        <a class="sidebar-service" href="/settings/calling"><i data-lucide="phone"></i><span>Calling settings</span></a>
+        <a class="sidebar-service" href="/settings/live"><i data-lucide="radio"></i><span>Live settings</span></a>
+        <a class="sidebar-service" href="/support"><i data-lucide="life-buoy"></i><span>Help & support</span></a>
+      </div>
       <div class="sidebar-foot">CREATE. CONNECT. BELONG.<br><strong>GEN Z VID</strong></div>
-      <a href="/privacy-policy" style="display:block;padding:14px 12px;color:inherit;text-decoration:underline;font-size:13px">Privacy Policy</a>
+      <a href="/privacy-policy" class="sidebar-service gzv-legal-link">Privacy Policy</a>
     </aside><main id="main">
           <h1 class="home-page-title">
             Videos, Shorts and Community on GEN Z VID</h1></main>

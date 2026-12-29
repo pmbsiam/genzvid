@@ -42,7 +42,8 @@ class ProfilePrivacyRepository(private val auth:SupabaseAuthRepository){
   val s=auth.session?:throw IOException("Sign in first.")
   val body=JSONObject().put("owner_uid",s.userId).put("channel_id",channelId).put("birth_month",month).put("birth_day",day).put("visibility",visibility)
   val filter="genzvid_profile_birthdays?channel_id=eq."+enc(channelId)
-  val patched=request(filter,"PATCH",JSONObject(body.toString()).remove("owner_uid"))
+  val patch=JSONObject().put("birth_month",month).put("birth_day",day).put("visibility",visibility)
+  val patched=request(filter,"PATCH",patch)
   if(patched=="[]"||patched.isBlank())request("genzvid_profile_birthdays","POST",body)
  }
  suspend fun saveRelationship(channelId:String,status:String,visibility:String)=withContext(Dispatchers.IO){
@@ -50,7 +51,8 @@ class ProfilePrivacyRepository(private val auth:SupabaseAuthRepository){
   if(visibility !in setOf("private","channel_viewers"))throw IOException("Invalid relationship visibility.")
   val s=auth.session?:throw IOException("Sign in first.")
   val body=JSONObject().put("owner_uid",s.userId).put("channel_id",channelId).put("relationship_status",status).put("visibility",visibility)
-  val patched=request("genzvid_profile_relationships?channel_id=eq."+enc(channelId),"PATCH",JSONObject(body.toString()).remove("owner_uid"))
+  val patch=JSONObject().put("relationship_status",status).put("visibility",visibility)
+  val patched=request("genzvid_profile_relationships?channel_id=eq."+enc(channelId),"PATCH",patch)
   if(patched=="[]"||patched.isBlank())request("genzvid_profile_relationships","POST",body)
  }
  suspend fun closeFriends(channelId:String):List<String>=withContext(Dispatchers.IO){

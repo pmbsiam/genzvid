@@ -44,7 +44,9 @@ class MfaRepository(private val auth:SupabaseAuthRepository){
  }
  suspend fun verify(factorId:String,challengeId:String,code:String):JSONObject=withContext(Dispatchers.IO){
   if(!code.matches(Regex("[0-9]{6}")))throw IOException("Enter the six-digit authenticator code.")
-  request("/auth/v1/factors/"+factorId+"/verify","POST",JSONObject().put("challenge_id",challengeId).put("code",code))
+  val verified=request("/auth/v1/factors/"+factorId+"/verify","POST",JSONObject().put("challenge_id",challengeId).put("code",code))
+  auth.acceptSessionResponse(verified)
+  verified
  }
  suspend fun unenroll(factorId:String)=withContext(Dispatchers.IO){request("/auth/v1/factors/"+factorId,"DELETE")}
  suspend fun generateRecoveryCodes():List<String> =withContext(Dispatchers.IO){

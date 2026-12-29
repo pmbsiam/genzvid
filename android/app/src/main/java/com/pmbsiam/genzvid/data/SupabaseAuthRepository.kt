@@ -58,6 +58,10 @@ class SupabaseAuthRepository(context:Context) {
   val expiry=System.currentTimeMillis()/1000+(fields["expires_in"]?.toLongOrNull()?:3600L)
   return AuthSession(token,fields["refresh_token"].orEmpty(),uid,email,expiry).also{session=it;vault.save(it)}
  }
+ fun acceptSessionResponse(json:JSONObject):AuthSession? {
+  if(json.optString("access_token").isBlank())return null
+  return store(json)
+ }
  private fun store(json:JSONObject):AuthSession {
   val user=json.optJSONObject("user")?:throw IOException("Authentication response was incomplete.")
   val token=json.optString("access_token")

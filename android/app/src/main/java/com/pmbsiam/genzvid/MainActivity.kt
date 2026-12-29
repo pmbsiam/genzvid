@@ -26,7 +26,7 @@ import org.json.JSONObject
 
 private val BG=Color(0xFF080B14); private val SURFACE=Color(0xFF171D2D); private val ACCENT=Color(0xFF48E2C4); private val PURPLE=Color(0xFF9B78FF)
 class MainActivity:ComponentActivity(){
- private val auth by lazy{SupabaseAuthRepository()}
+ private val auth by lazy{SupabaseAuthRepository(applicationContext)}
  override fun onCreate(savedInstanceState:Bundle?){super.onCreate(savedInstanceState);intent?.data?.let{auth.acceptOAuthCallback(it.toString())};setContent{App(auth){startActivity(Intent(Intent.ACTION_VIEW,Uri.parse(BuildConfig.SUPABASE_URL+"/auth/v1/authorize?provider=google&redirect_to=genzvid://auth")))}}}
  override fun onNewIntent(i:Intent){super.onNewIntent(i);setIntent(i);i.data?.let{auth.acceptOAuthCallback(it.toString())}}
 }

@@ -73,6 +73,46 @@ class SupabaseDataRepository(private val auth:SupabaseAuthRepository) {
             .put(op(path("users",owner.userId),"merge",JSONObject().put("active_channel",channelId)))
         commit(ops);return channelId
     }
+    suspend fun setProfileVisibility(channelId:String,visibility:String){
+        if(visibility !in setOf("public","private"))throw IOException("Choose public or private profile visibility.")
+        updateChannel(channelId,JSONObject().put("visibility",visibility))
+    }
+    suspend fun setProfileCustomization(channelId:String,theme:String,accent:String){
+        if(theme !in setOf("dark","light","midnight","creator"))throw IOException("Unsupported profile theme.")
+        if(!accent.matches(Regex("^#[0-9A-Fa-f]{6}$")))throw IOException("Enter a valid six-digit color.")
+        updateChannel(channelId,JSONObject().put("profile_theme",theme).put("profile_accent",accent))
+    }
+    suspend fun pinPost(channelId:String,postId:String,pinned:Boolean){
+        val post=get(path("content",postId))?:throw IOException("Post not found.")
+        if(post.optString("channel_id")!=channelId||post.optString("owner_uid")!=auth.session?.userId)throw IOException("Only the post owner can pin it.")
+        val channel=channel(channelId)
+        val existing=channel.optJSONArray("pinned_posts")?:JSONArray()
+        val values=(0 until existing.length()).map{existing.optString(it)}.toMutableList()
+        if(pinned&&postId !in values)values.add(0,postId)
+        if(!pinned)values.remove(postId)
+        val array=JSONArray();values.take(3).forEach{array.put(it)}
+        updateChannel(channelId,JSONObject().put("pinned_posts",array))
+    }
+    suspend fun setFeaturedMedia(channelId:String,postId:String?){
+        if(postId!=null){
+            val post=get(path("content",postId))?:throw IOException("Post not found.")
+            if(post.optString("channel_id")!=channelId||post.optString("owner_uid")!=auth.session?.userId)throw IOException("Only your own media can be featured.")
+        }
+        updateChannel(channelId,JSONObject().put("featured_media",postId))
+    }
+    suspend fun profileStats(channelId:String):Map<String,Long>{
+        suspend fun count(collection:String,constraints:JSONArray):Long{
+            val result=rpc("gen_count",JSONObject().put("collection_path",collection).put("constraints",constraints))
+            return when(result){is Number->result.toLong();is String->result.toLongOrNull()?:0L;else->0L}
+        }
+        fun where(field:String,value:String)=JSONArray().put(JSONObject().put("kind","where").put("field",field).put("op","==").put("value",value))
+        val followers=count("links",where("target",channelId))
+        val following=count("links",where("follower",channelId))
+        val posts=count("content",where("channel_id",channelId))
+        return mapOf("followers" to followers,"following" to following,"posts" to posts)
+    }
+    fun shareableProfileUrl(handle:String):String =
+        "https://gen-z-vid-supabase.mirpurentertainmentn.chatgpt.site/@"+handle.trim().removePrefix("@")
     suspend fun setActiveChannel(channelId:String) {
         val owner=auth.session?:throw IOException("Sign in first.")
         val channel=channel(channelId)

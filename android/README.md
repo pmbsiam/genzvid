@@ -6,7 +6,7 @@ Native Kotlin + Jetpack Compose Android app. **No WebView.**
 - Version: `1.0` (`versionCode 1`)
 - Minimum Android: 8.0 / API 26
 - Compile / target SDK: 35
-- First release target: first 100 website catalogue items, F001–F100.
+- First release target: first 200 website catalogue items, F001–F200.
 - Backend: existing GEN Z VID Supabase project; uses the public publishable key and existing RPC/document paths, with server-side RLS remaining authoritative.
 
 ## Native functionality currently in source
@@ -34,4 +34,4 @@ GitHub Actions workflow: [Android Version 1](https://github.com/pmbsiam/genzvid/
 
 ## Release gate
 
-The source contains real native flows, but this is **not yet a verified 100-feature release**. Several catalogue items remain partial or unimplemented. Live Supabase tests, physical-device acceptance tests and a successful APK artifact are required before calling the 100-feature version complete. See [V1_FEATURE_SCOPE.md](V1_FEATURE_SCOPE.md) for the exact F001–F100 status register.
+The source contains real native flows, but this is **not yet a verified 200-feature release**. Several catalogue items remain partial or unimplemented. Live Supabase tests, physical-device acceptance tests and a successful APK artifact are required before calling the 200-feature version complete. See [V1_FEATURE_SCOPE.md](V1_FEATURE_SCOPE.md) for the exact F001–F200 status register.

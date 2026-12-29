@@ -37,11 +37,11 @@ class MainActivity:ComponentActivity(){
  var createChannel by remember{mutableStateOf(false)};var edit by remember{mutableStateOf(false)};var publish by remember{mutableStateOf(false)};var securityOpen by remember{mutableStateOf(false)};var privacyOpen by remember{mutableStateOf(false)}
  var channelId by remember{mutableStateOf<String?>(null)};var channelName by remember{mutableStateOf("")};var handle by remember{mutableStateOf("")}
  var channels by remember{mutableStateOf(emptyList<GzDocument>())};var feed by remember{mutableStateOf(emptyList<GzDocument>())};var following by remember{mutableStateOf(emptyList<GzDocument>())}
- var query by remember{mutableStateOf("")};var selected by remember{mutableStateOf<GzDocument?>(null)};var comment by remember{mutableStateOf("")};var notice by remember{mutableStateOf<String?>(null)};var busy by remember{mutableStateOf(false)}
+ var query by remember{mutableStateOf("")};var feedMode by remember{mutableStateOf("for_you")};var selected by remember{mutableStateOf<GzDocument?>(null)};var comment by remember{mutableStateOf("")};var notice by remember{mutableStateOf<String?>(null)};var busy by remember{mutableStateOf(false)}
  suspend fun loadChannels(){if(!signed)return;runCatching{repo.myChannels()}.onSuccess{channels=it;if(channelId==null&&it.isNotEmpty()){channelId=it[0].id;channelName=it[0].data.optString("name");handle=it[0].data.optString("handle")}}.onFailure{notice=it.message}}
- suspend fun loadFeed(){busy=true;runCatching{if(channelId==null)repo.publicFeed()else repo.channelFeed(channelId!!)}.onSuccess{feed=it}.onFailure{notice=it.message};busy=false}
+ suspend fun loadFeed(){busy=true;runCatching{repo.homeFeed(channelId,feedMode)}.onSuccess{feed=it}.onFailure{notice=it.message};busy=false}
  LaunchedEffect(signed){if(signed){loadChannels();loadFeed()}else{channelId=null;channels=emptyList();feed=emptyList()}}
- LaunchedEffect(channelId){if(signed)loadFeed()}
+ LaunchedEffect(channelId,feedMode){if(signed)loadFeed()}
  LaunchedEffect(notice){notice?.let{snack.showSnackbar(it);notice=null}}
  MaterialTheme(colorScheme=darkColorScheme(primary=PURPLE,secondary=ACCENT,background=BG,surface=SURFACE)){
  Scaffold(
@@ -67,7 +67,7 @@ class MainActivity:ComponentActivity(){
  ){padding->
  when(tab){
  "Home"->LazyColumn(Modifier.fillMaxSize().padding(padding),contentPadding=PaddingValues(16.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
-  item{Column(Modifier.fillMaxWidth().background(SURFACE,RoundedCornerShape(22.dp)).padding(20.dp)){Text("YOUR WORLD IN MOTION",color=ACCENT,fontWeight=FontWeight.Bold);Text("Discover. Create. Belong.",color=Color.White,fontSize=25.sp,fontWeight=FontWeight.ExtraBold);Text(if(channelName.isBlank())"Public GEN Z VID feed"else"Posting as "+channelName+" · @"+handle,color=Color.LightGray);Button(onClick={scope.launch{loadFeed()}},colors=ButtonDefaults.buttonColors(containerColor=ACCENT,contentColor=BG)){Text("Refresh feed")}}}
+  item{Column(Modifier.fillMaxWidth().background(SURFACE,RoundedCornerShape(22.dp)).padding(20.dp)){Text("YOUR WORLD IN MOTION",color=ACCENT,fontWeight=FontWeight.Bold);Text("Discover. Create. Belong.",color=Color.White,fontSize=25.sp,fontWeight=FontWeight.ExtraBold);Text(if(channelName.isBlank())"Public GEN Z VID feed"else"Posting as "+channelName+" · @"+handle,color=Color.LightGray);Row{listOf("for_you","following","latest").forEach{mode->FilterChip(selected=feedMode==mode,onClick={feedMode=mode},label={Text(mode.replace("_"," "))})}};Button(onClick={scope.launch{loadFeed()}},colors=ButtonDefaults.buttonColors(containerColor=ACCENT,contentColor=BG)){Text("Refresh feed")}}}
   if(busy)item{LinearProgressIndicator(Modifier.fillMaxWidth())}
   if(feed.isEmpty()&&!busy)item{Text("No posts available yet. Sign in and publish the first post.",color=Color.LightGray)}
   items(feed,key={it.id}){post->Column(Modifier.fillMaxWidth().background(SURFACE,RoundedCornerShape(18.dp)).padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){

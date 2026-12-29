@@ -44,22 +44,22 @@ Source of truth: first 100 entries (F001–F100) in website `features.html`. Web
 | F036 | Website links | Implemented | Partially wired / needs verification |
 | F037 | Multiple social links | Implemented | Partially wired / needs verification |
 | F038 | Profile location | Implemented | Partially wired / needs verification |
-| F039 | Birthday visibility | Implemented | Partially wired / needs verification |
+| F039 | Birthday visibility | Implemented | Implemented in native v1 source |
 | F040 | Pronouns | Implemented | Partially wired / needs verification |
 | F041 | Occupation | Implemented | Partially wired / needs verification |
 | F042 | Education | Implemented | Partially wired / needs verification |
-| F043 | Relationship status | Implemented | Partially wired / needs verification |
+| F043 | Relationship status | Implemented | Implemented in native v1 source |
 | F044 | User interests | Implemented | Partially wired / needs verification |
 | F045 | Verification badge | Implemented | Partially wired / needs verification |
-| F046 | Follower count | Implemented | Partially wired / needs verification |
-| F047 | Following count | Implemented | Partially wired / needs verification |
+| F046 | Follower count | Implemented | Implemented in native v1 source |
+| F047 | Following count | Implemented | Implemented in native v1 source |
 | F048 | Friend count | Implemented | Partially wired / needs verification |
-| F049 | Post count | Implemented | Partially wired / needs verification |
-| F050 | Pinned posts | Not Started | Not implemented yet |
-| F051 | Featured media | Not Started | Not implemented yet |
+| F049 | Post count | Implemented | Implemented in native v1 source |
+| F050 | Pinned posts | Not Started | Partially wired / needs verification |
+| F051 | Featured media | Not Started | Partially wired / needs verification |
 | F052 | Profile QR code | Implemented | Partially wired / needs verification |
-| F053 | Shareable profile link | Implemented | Partially wired / needs verification |
-| F054 | Private profile | Implemented | Partially wired / needs verification |
+| F053 | Shareable profile link | Implemented | Implemented in native v1 source |
+| F054 | Private profile | Implemented | Implemented in native v1 source |
 | F055 | Profile view count | Not Started | Not implemented yet |
 | F056 | Profile analytics | Implemented | Partially wired / needs verification |
 | F057 | Profile customization | Implemented | Partially wired / needs verification |

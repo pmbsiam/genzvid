@@ -28,8 +28,11 @@ class SupabaseAuthRepository {
  fun acceptOAuthCallback(uri:String):AuthSession? {
   val fields=uri.substringAfter("#","").split("&").mapNotNull { p->val a=p.split("=",limit=2);if(a.size==2)a[0] to java.net.URLDecoder.decode(a[1],"UTF-8") else null}.toMap()
   val token=fields["access_token"]?:return null
-  val uid=fields["user_id"]?:return null
-  return AuthSession(token,fields["refresh_token"].orEmpty(),uid,fields["email"]).also{session=it}
+  val payload=token.split(".").getOrNull(1)?:return null
+  val claims=runCatching { JSONObject(String(java.util.Base64.getUrlDecoder().decode(payload), Charsets.UTF_8)) }.getOrNull()?:return null
+  val uid=claims.optString("sub").takeIf{it.isNotBlank()}?:return null
+  val email=fields["email"]?:claims.optString("email").takeIf{it.isNotBlank()}
+  return AuthSession(token,fields["refresh_token"].orEmpty(),uid,email).also{session=it}
  }
  private fun store(j:JSONObject):AuthSession {
   val user=j.optJSONObject("user")?:throw IOException("Authentication response was incomplete.")

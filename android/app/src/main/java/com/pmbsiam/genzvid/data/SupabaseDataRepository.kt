@@ -170,6 +170,20 @@ class SupabaseDataRepository(private val auth:SupabaseAuthRepository) {
             GzDocument(item.optString("id"),path("content",item.optString("id")),item.optJSONObject("data")?:JSONObject())
         }
     }
+    suspend fun followingFeed(channelId:String):List<GzDocument>{
+        val subscriptions=following(channelId)
+        val targets=subscriptions.mapNotNull{it.data.optString("target").takeIf{s->s.isNotBlank()}}
+        val all=mutableMapOf<String,GzDocument>()
+        targets.forEach{target->runCatching{channelFeed(target)}.getOrDefault(emptyList()).forEach{all[it.id]=it}}
+        return all.values.sortedByDescending{it.data.optLong("created")}
+    }
+    suspend fun homeFeed(channelId:String?,mode:String="for_you"):List<GzDocument>{
+        val public=publicFeed()
+        if(channelId.isNullOrBlank()||mode=="for_you")return public.sortedByDescending{it.data.optLong("created")}
+        val followed=followingFeed(channelId)
+        val merged=(public+followed).associateBy{it.id}.values
+        return when(mode){"following"->followed;"latest"->merged.sortedByDescending{it.data.optLong("created")};else->public}
+    }
     suspend fun channelFeed(channelId:String):List<GzDocument>{
         val entries=query(path("channels",channelId)+"/feed",limit=60)
         return entries.mapNotNull { entry ->

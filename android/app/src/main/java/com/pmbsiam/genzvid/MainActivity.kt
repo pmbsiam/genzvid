@@ -1,96 +1,82 @@
 package com.pmbsiam.genzvid
-
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.pmbsiam.genzvid.data.SupabaseAuthRepository
+import com.pmbsiam.genzvid.data.*
 import kotlinx.coroutines.launch
+import org.json.JSONObject
 
-private val Ink=Color(0xFF090B16)
-private val Panel=Color(0xFF15192A)
-private val Violet=Color(0xFF9A72FF)
-private val Mint=Color(0xFF42E3C2)
-
+private val BG=Color(0xFF080B14); private val SURFACE=Color(0xFF171D2D); private val ACCENT=Color(0xFF48E2C4); private val PURPLE=Color(0xFF9B78FF)
 class MainActivity:ComponentActivity(){
  private val auth by lazy{SupabaseAuthRepository()}
- override fun onCreate(savedInstanceState:Bundle?){super.onCreate(savedInstanceState);intent?.data?.let{auth.acceptOAuthCallback(it.toString())};setContent{GenZVidApp(auth){openGoogleOAuth()}}}
- override fun onNewIntent(intent:Intent){super.onNewIntent(intent);setIntent(intent);intent.data?.let{auth.acceptOAuthCallback(it.toString())}}
- private fun openGoogleOAuth(){startActivity(Intent(Intent.ACTION_VIEW,Uri.parse(BuildConfig.SUPABASE_URL.trimEnd('/')+"/auth/v1/authorize?provider=google&redirect_to=genzvid://auth")))}
+ override fun onCreate(savedInstanceState:Bundle?){super.onCreate(savedInstanceState);intent?.data?.let{auth.acceptOAuthCallback(it.toString())};setContent{App(auth){startActivity(Intent(Intent.ACTION_VIEW,Uri.parse(BuildConfig.SUPABASE_URL+"/auth/v1/authorize?provider=google&redirect_to=genzvid://auth")))}}}
+ override fun onNewIntent(i:Intent){super.onNewIntent(i);setIntent(i);i.data?.let{auth.acceptOAuthCallback(it.toString())}}
 }
-
 @OptIn(ExperimentalMaterial3Api::class)
-@Composable private fun GenZVidApp(auth:SupabaseAuthRepository,onGoogle:()->Unit){
- var tab by remember{mutableStateOf("Home")};var authOpen by remember{mutableStateOf(false)}
- var signed by remember{mutableStateOf(auth.session!=null)};val scope=rememberCoroutineScope();var notice by remember{mutableStateOf<String?>(null)}
- MaterialTheme(colorScheme=darkColorScheme(background=Ink,surface=Panel,primary=Violet,secondary=Mint,onBackground=Color.White,onSurface=Color.White)){
-  Scaffold(containerColor=Ink,topBar={CenterAlignedTopAppBar(title={Brand()},navigationIcon={IconButton(onClick={notice="Menu sections will be enabled as their native modules ship."}){Icon(Icons.Default.Menu,null,tint=Color.White)}},actions={IconButton(onClick={authOpen=true}){Icon(Icons.Default.AccountCircle,null,tint=Mint)}},colors=TopAppBarDefaults.centerAlignedTopAppBarColors(containerColor=Ink))},
-   bottomBar={NavigationBar(containerColor=Panel){listOf("Home" to Icons.Default.Home,"Shorts" to Icons.Default.Bolt,"Create" to Icons.Default.AddCircle,"Inbox" to Icons.Default.Mail,"You" to Icons.Default.Person).forEach{(n,i)->NavigationBarItem(selected=tab==n,onClick={if(n=="Create"&&!signed)authOpen=true else tab=n},icon={Icon(i,n)},label={Text(n)},colors=NavigationBarItemDefaults.colors(selectedIconColor=Mint,indicatorColor=Color(0xFF29334B),selectedTextColor=Mint))}}}
-  ){p->Box(Modifier.fillMaxSize().padding(p)){when(tab){
-   "Home"->Home(onSearch={tab="Search"},onSignIn={authOpen=true})
-   "Shorts"->Coming("Shorts","Native vertical video playback and gestures are in a later verified batch.")
-   "Create"->Coming("Create","Native capture, media picker and upload pipeline are being built.")
-   "Inbox"->Coming("Inbox","Private messaging will connect to the existing GEN Z VID data model.")
-   "Search"->SearchPage()
-   else->Profile(signed,auth.session?.email,{authOpen=true}){scope.launch{runCatching{auth.signOut()}.onFailure{notice=it.message};signed=false}}
-  }}}
-  if(authOpen)AuthDialog(auth,onGoogle,{authOpen=false}){signed=true;authOpen=false;tab="You"}
-  notice?.let{n->LaunchedEffect(n){SnackbarHostState().showSnackbar(n);notice=null}}
+@Composable private fun App(auth:SupabaseAuthRepository,google:()->Unit){
+ val repo= remember{SupabaseDataRepository(auth)};val scope=rememberCoroutineScope();val snack=remember{SnackbarHostState()}
+ var tab by remember{mutableStateOf("Home")};var signed by remember{mutableStateOf(auth.session!=null)};var authDialog by remember{mutableStateOf(false)}
+ var createChannel by remember{mutableStateOf(false)};var edit by remember{mutableStateOf(false)};var publish by remember{mutableStateOf(false)}
+ var channelId by remember{mutableStateOf<String?>(null)};var channelName by remember{mutableStateOf("")};var handle by remember{mutableStateOf("")}
+ var channels by remember{mutableStateOf(emptyList<GzDocument>())};var feed by remember{mutableStateOf(emptyList<GzDocument>())};var following by remember{mutableStateOf(emptyList<GzDocument>())}
+ var query by remember{mutableStateOf("")};var selected by remember{mutableStateOf<GzDocument?>(null)};var comment by remember{mutableStateOf("")};var notice by remember{mutableStateOf<String?>(null)};var busy by remember{mutableStateOf(false)}
+ suspend fun loadChannels(){if(!signed)return;runCatching{repo.myChannels()}.onSuccess{channels=it;if(channelId==null&&it.isNotEmpty()){channelId=it[0].id;channelName=it[0].data.optString("name");handle=it[0].data.optString("handle")}}.onFailure{notice=it.message}}
+ suspend fun loadFeed(){busy=true;runCatching{if(channelId==null)repo.publicFeed()else repo.channelFeed(channelId!!)}.onSuccess{feed=it}.onFailure{notice=it.message};busy=false}
+ LaunchedEffect(signed){if(signed){loadChannels();loadFeed()}else{channelId=null;channels=emptyList();feed=emptyList()}}
+ LaunchedEffect(channelId){if(signed)loadFeed()}
+ LaunchedEffect(notice){notice?.let{snack.showSnackbar(it);notice=null}}
+ MaterialTheme(colorScheme=darkColorScheme(primary=PURPLE,secondary=ACCENT,background=BG,surface=SURFACE)){
+ Scaffold(containerColor=BG,snackbarHost={SnackbarHost(snack)},topBar={CenterAlignedTopAppBar(title={Text("GEN Z VID",fontWeight=FontWeight.Black,color=Color.White)},actions={IconButton(onClick={tab="Discover"}){Icon(Icons.Default.Search,null)};IconButton(onClick={if(signed)tab="You"else authDialog=true){Icon(Icons.Default.AccountCircle,null,tint=ACCENT)}},colors=TopAppBarDefaults.centerAlignedTopAppBarColors(containerColor=BG))},
+ bottomBar={NavigationBar(containerColor=SURFACE){listOf("Home" to Icons.Default.Home,"Discover" to Icons.Default.Explore,"Create" to Icons.Default.AddCircle,"People" to Icons.Default.Groups,"You" to Icons.Default.Person).forEach{(label,icon)->NavigationBarItem(selected=tab==label,onClick={if(label=="Create"){if(signed)publish=true else authDialog=true}else tab=label},icon={Icon(icon,label)},label={Text(label)})}}}
+ ){padding->
+ when(tab){
+ "Home"->LazyColumn(Modifier.fillMaxSize().padding(padding),contentPadding=PaddingValues(16.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
+  item{Column(Modifier.fillMaxWidth().background(SURFACE,RoundedCornerShape(22.dp)).padding(20.dp)){Text("YOUR WORLD IN MOTION",color=ACCENT,fontWeight=FontWeight.Bold);Text("Discover. Create. Belong.",color=Color.White,fontSize=25.sp,fontWeight=FontWeight.ExtraBold);Text(if(channelName.isBlank())"Public GEN Z VID feed"else"Posting as "+channelName+" · @"+handle,color=Color.LightGray);Button(onClick={scope.launch{loadFeed()}},colors=ButtonDefaults.buttonColors(containerColor=ACCENT,contentColor=BG)){Text("Refresh feed")}}}
+  if(busy)item{LinearProgressIndicator(Modifier.fillMaxWidth())}
+  if(feed.isEmpty()&&!busy)item{Text("No posts available yet. Sign in and publish the first post.",color=Color.LightGray)}
+  items(feed,key={it.id}){post->Column(Modifier.fillMaxWidth().background(SURFACE,RoundedCornerShape(18.dp)).padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
+   Text(post.data.optString("channel_name","GEN Z VID"),color=ACCENT,fontWeight=FontWeight.Bold)
+   Text(post.data.optString("title").ifBlank{post.data.optString("description")},color=Color.White,fontSize=17.sp)
+   if(post.data.optString("description").isNotBlank()&&post.data.optString("title").isNotBlank())Text(post.data.optString("description"),color=Color.LightGray)
+   if(post.data.optString("media_url").isNotBlank())Text("Media: "+post.data.optString("media_url"),color=ACCENT,fontSize=12.sp)
+   Row{TextButton(onClick={scope.launch{runCatching{repo.react(post.id,channelId?:throw Exception("Select a channel first."),1)}.onSuccess{notice="Liked"}.onFailure{notice=it.message}}}){Text("♡ Like")};TextButton(onClick={selected=post}){Text("Comment")};TextButton(onClick={scope.launch{runCatching{repo.saveToLibrary(channelId?:throw Exception("Select a channel."),post.id)}.onSuccess{notice="Saved"}.onFailure{notice=it.message}}}){Text("Save")}}
+  }}
+ }
+ "Discover"->Column(Modifier.fillMaxSize().padding(padding).padding(20.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){Text("Discover creators",color=Color.White,fontSize=24.sp,fontWeight=FontWeight.Bold);OutlinedTextField(query,{query=it},modifier=Modifier.fillMaxWidth(),label={Text("Channel username")});Button(onClick={scope.launch{busy=true;runCatching{repo.channelByHandle(query)}.onSuccess{target->if(target==null)notice="Channel not found"else if(channelId==null)notice="Create your channel before following"else{repo.follow(channelId!!,target.id,true);notice="Following @"+target.data.optString("handle")}}.onFailure{notice=it.message};busy=false}},enabled=query.trim().length>=3){Text("Find & Follow")}}
+ "People"->LazyColumn(Modifier.fillMaxSize().padding(padding).padding(16.dp)){item{Text("Your channels",color=Color.White,fontSize=23.sp,fontWeight=FontWeight.Bold);Button(onClick={createChannel=true}){Text("Create channel")}};items(channels){c->Text(c.data.optString("name")+" · @"+c.data.optString("handle"),Modifier.fillMaxWidth().background(SURFACE,RoundedCornerShape(12.dp)).clickable{scope.launch{runCatching{repo.setActiveChannel(c.id);channelId=c.id;channelName=c.data.optString("name");handle=c.data.optString("handle")}.onFailure{notice=it.message}}}.padding(16.dp),color=Color.White)};item{Button(onClick={scope.launch{runCatching{following=repo.following(channelId?:throw Exception("Select a channel."))}.onFailure{notice=it.message}}}){Text("Load following")};Text("Following: "+following.size,color=ACCENT)};items(following){Text(it.data.optString("target"),color=Color.White)}}
+ else->Column(Modifier.fillMaxSize().padding(padding).padding(20.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){Text("Your account",color=Color.White,fontSize=24.sp,fontWeight=FontWeight.Bold);Text(if(signed)channelName+" · @"+handle else"Not signed in",color=ACCENT);Text(auth.session?.email.orEmpty(),color=Color.LightGray);if(signed){Button(onClick={edit=true}){Text("Edit channel profile")};Button(onClick={createChannel=true}){Text("Create channel")};OutlinedButton(onClick={scope.launch{runCatching{auth.signOut()}.onFailure{notice=it.message};signed=false}}){Text("Sign out")}}else Button(onClick={authDialog=true}){Text("Sign in / Register")}}
+ }
+ }
+ }
+ if(authDialog)AuthDialog(auth,google,{authDialog=false}){signed=true;authDialog=false;tab="You"}
+ if(createChannel)ChannelDialog({createChannel=false}){n,h->scope.launch{runCatching{repo.createChannel(n,h)}.onSuccess{id->createChannel=false;channelId=id;channelName=n;handle=h;loadChannels();loadFeed();notice="Channel created"}.onFailure{notice=it.message}}}
+ if(edit)EditDialog(channelName,handle,{edit=false}){n,bio,h->scope.launch{runCatching{val id=channelId?:throw Exception("Select a channel.");repo.updateChannel(id,JSONObject().put("name",n).put("description",bio));if(h!=handle)repo.setHandle(id,h);channelName=n;handle=h;edit=false;notice="Profile updated"}.onFailure{notice=it.message}}}
+ if(publish)PublishDialog({publish=false},{fields->scope.launch{runCatching{repo.publish(channelId?:throw Exception("Create a channel first."),fields)}.onSuccess{publish=false;notice="Published";loadFeed()}.onFailure{notice=it.message}}},{fields->scope.launch{runCatching{repo.saveDraft(channelId?:throw Exception("Create a channel first."),fields)}.onSuccess{notice="Draft saved"}.onFailure{notice=it.message}}})
+ selected?.let{p->AlertDialog(onDismissRequest={selected=null},title={Text("Comment on post")},text={OutlinedTextField(comment,{comment=it},label={Text("Your comment")})},confirmButton={Button(onClick={scope.launch{runCatching{repo.addComment(p.id,channelId?:throw Exception("Select a channel."),channelName,comment)}.onSuccess{comment="";notice="Comment posted";selected=null}.onFailure{notice=it.message}}},enabled=comment.isNotBlank()){Text("Send")}},dismissButton={TextButton(onClick={selected=null}){Text("Close")}})}
  }
 }
-
-@Composable private fun Brand(){Row(verticalAlignment=Alignment.CenterVertically){Text("GEN",fontWeight=FontWeight.Black,color=Color.White);Text(" Z ",fontWeight=FontWeight.Black,color=Mint);Text("VID",fontWeight=FontWeight.Black,color=Color.White)}}
-@Composable private fun Home(onSearch:()->Unit,onSignIn:()->Unit){
- Column(Modifier.fillMaxSize().padding(18.dp),verticalArrangement=Arrangement.spacedBy(16.dp)){
-  Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(Brush.linearGradient(listOf(Color(0xFF32205E),Color(0xFF142B40),Color(0xFF10231F)))).padding(22.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
-   Text("YOUR WORLD IN MOTION",color=Mint,fontSize=11.sp,fontWeight=FontWeight.Bold)
-   Text("Discover. Create. Belong.",color=Color.White,fontSize=28.sp,fontWeight=FontWeight.ExtraBold)
-   Text("A true native Android experience — not a website inside an app.",color=Color(0xFFD8D9E7))
-   Button(onClick=onSearch,colors=ButtonDefaults.buttonColors(containerColor=Mint,contentColor=Ink)){Text("Explore");Icon(Icons.Default.ArrowForward,null)}
-  }
-  Text("Your feed",color=Color.White,fontSize=21.sp,fontWeight=FontWeight.Bold)
-  EmptyCard("Your feed is ready for your account","Sign in to continue. Live feed data will be enabled after the existing website schema and access rules are mapped to the native client.",Icons.Default.PlayCircle)
-  OutlinedButton(onClick=onSignIn,modifier=Modifier.fillMaxWidth()){Icon(Icons.Default.Login,null);Text("  Sign in / Create account")}
-  Text("Made for creators",color=Color.White,fontWeight=FontWeight.Bold,fontSize=18.sp)
-  Tile("Channels & profiles","Creator identity and audience tools",Icons.Default.AccountBox)
-  Tile("Short videos & live","Native video and broadcast modules",Icons.Default.Bolt)
-  Tile("Community & messaging","Connect with creators and friends",Icons.Default.Groups)
- }
+@Composable private fun AuthDialog(auth:SupabaseAuthRepository,google:()->Unit,close:()->Unit,success:()->Unit){
+ var mode by remember{mutableStateOf("Sign in")};var email by remember{mutableStateOf("")};var password by remember{mutableStateOf("")};var name by remember{mutableStateOf("")};var error by remember{mutableStateOf<String?>(null)};var busy by remember{mutableStateOf(false)};val scope=rememberCoroutineScope()
+ AlertDialog(onDismissRequest=close,title={Text(mode)},text={Column(verticalArrangement=Arrangement.spacedBy(8.dp)){if(mode=="Register")OutlinedTextField(name,{name=it},label={Text("Name")});OutlinedTextField(email,{email=it},label={Text("Email")});if(mode!="Reset")OutlinedTextField(password,{password=it},label={Text("Password")},visualTransformation=PasswordVisualTransformation());error?.let{Text(it,color=Color.Red)};TextButton(onClick={mode=if(mode=="Register")"Sign in"else"Register"}){Text("Switch sign in / register")};TextButton(onClick={mode="Reset"}){Text("Forgot password")};TextButton(onClick={scope.launch{runCatching{auth.magicLink(email)}.onSuccess{error="Magic link requested"}.onFailure{error=it.message}}}){Text("Send magic link")};OutlinedButton(onClick=google){Text("Continue with Google")}}},confirmButton={Button(enabled=!busy&&email.contains("@")&&(mode=="Reset"||password.length>=6),onClick={scope.launch{busy=true;runCatching{when(mode){"Register"->auth.signUp(email,password,name);"Reset"->{auth.resetPassword(email);null};else->auth.signIn(email,password)}}.onSuccess{if(mode=="Reset")error="Reset link requested"else if(mode=="Register"&&it==null)error="Check your email"else success()}.onFailure{error=it.message};busy=false}}){Text(if(busy)"Please wait"else mode)}},dismissButton={TextButton(onClick=close){Text("Cancel")}})
 }
-@Composable private fun SearchPage(){var q by remember{mutableStateOf("")};Column(Modifier.fillMaxSize().padding(20.dp),verticalArrangement=Arrangement.spacedBy(14.dp)){Text("Search GEN Z VID",color=Color.White,fontSize=24.sp,fontWeight=FontWeight.Bold);OutlinedTextField(q,{q=it},modifier=Modifier.fillMaxWidth(),singleLine=true,placeholder={Text("Videos, creators, hashtags")},leadingIcon={Icon(Icons.Default.Search,null)});EmptyCard("Search connection pending","Search endpoints and visibility rules are being mapped before live results are shown.",Icons.Default.TravelExplore)}}
-@Composable private fun Profile(signed:Boolean,email:String?,onSignIn:()->Unit,onSignOut:()->Unit){Column(Modifier.fillMaxSize().padding(20.dp),verticalArrangement=Arrangement.spacedBy(16.dp)){Text("Your space",color=Color.White,fontSize=25.sp,fontWeight=FontWeight.Bold);Row(verticalAlignment=Alignment.CenterVertically){Box(Modifier.size(60.dp).clip(CircleShape).background(Brush.linearGradient(listOf(Violet,Mint))),contentAlignment=Alignment.Center){Icon(Icons.Default.Person,null,tint=Ink,modifier=Modifier.size(34.dp))};Spacer(Modifier.width(12.dp));Column{Text(if(signed)email?:"Signed in" else "Welcome to GEN Z VID",color=Color.White,fontWeight=FontWeight.Bold);Text(if(signed)"Account connected" else "Sign in to manage your channel",color=Color.LightGray)}};if(signed)Button(onClick=onSignOut,modifier=Modifier.fillMaxWidth()){Text("Sign out")}else Button(onClick=onSignIn,modifier=Modifier.fillMaxWidth()){Text("Sign in / Register")};Tile("Profile editor","Display name, username, bio, links and privacy controls",Icons.Default.Edit);Tile("Account security","Password, email verification, MFA and recovery support",Icons.Default.Security)}}
-@Composable private fun Coming(title:String,desc:String){Column(Modifier.fillMaxSize().padding(24.dp),verticalArrangement=Arrangement.Center,horizontalAlignment=Alignment.CenterHorizontally){Icon(Icons.Default.AutoAwesome,null,tint=Violet,modifier=Modifier.size(54.dp));Text(title,color=Color.White,fontSize=25.sp,fontWeight=FontWeight.Bold);Text(desc,color=Color.LightGray)}}
-@Composable private fun EmptyCard(title:String,body:String,icon:androidx.compose.ui.graphics.vector.ImageVector){Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(Panel).padding(20.dp),verticalArrangement=Arrangement.spacedBy(9.dp)){Icon(icon,null,tint=Mint,modifier=Modifier.size(30.dp));Text(title,color=Color.White,fontWeight=FontWeight.Bold,fontSize=17.sp);Text(body,color=Color(0xFFB7BED1),fontSize=13.sp)}}
-@Composable private fun Tile(title:String,body:String,icon:androidx.compose.ui.graphics.vector.ImageVector){Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(Panel).padding(16.dp),verticalAlignment=Alignment.CenterVertically){Icon(icon,null,tint=Violet,modifier=Modifier.size(28.dp));Spacer(Modifier.width(14.dp));Column{Text(title,color=Color.White,fontWeight=FontWeight.SemiBold);Text(body,color=Color.LightGray,fontSize=12.sp)}}}
-
-@Composable private fun AuthDialog(auth:SupabaseAuthRepository,onGoogle:()->Unit,onClose:()->Unit,onSuccess:()->Unit){
- var mode by remember{mutableStateOf("Sign in")};var email by remember{mutableStateOf("")};var password by remember{mutableStateOf("")};var name by remember{mutableStateOf("")};var busy by remember{mutableStateOf(false)};var error by remember{mutableStateOf<String?>(null)};val scope=rememberCoroutineScope()
- AlertDialog(onDismissRequest=onClose,title={Text(if(mode=="Register")"Create account" else if(mode=="Reset")"Reset password" else "Welcome back")},text={Column(verticalArrangement=Arrangement.spacedBy(8.dp)){
-  if(mode=="Register")OutlinedTextField(name,{name=it},label={Text("Display name")},singleLine=true)
-  OutlinedTextField(email,{email=it},label={Text("Email")},singleLine=true)
-  if(mode!="Reset")OutlinedTextField(password,{password=it},label={Text("Password")},visualTransformation=PasswordVisualTransformation(),singleLine=true)
-  error?.let{Text(it,color=MaterialTheme.colorScheme.error,fontSize=12.sp)}
-  TextButton(onClick={mode=if(mode=="Register")"Sign in" else "Register";error=null}){Text(if(mode=="Register")"Already registered? Sign in" else "Create an account")}
-  TextButton(onClick={mode="Reset";error=null}){Text("Forgot password?")}
-  TextButton(onClick={scope.launch{runCatching{auth.magicLink(email)}.onSuccess{error="Magic link requested. Check your email."}.onFailure{error=it.message}}}){Text("Send magic link")}
-  OutlinedButton(onClick=onGoogle,modifier=Modifier.fillMaxWidth()){Icon(Icons.Default.AccountCircle,null);Text("  Continue with Google")}
- }},confirmButton={Button(enabled=!busy&&email.contains("@")&&(mode=="Reset"||password.length>=6),onClick={scope.launch{busy=true;error=null;runCatching{when(mode){"Register"->auth.signUp(email,password,name);"Reset"->{auth.resetPassword(email);null};else->auth.signIn(email,password)}}.onSuccess{if(mode=="Reset")error="Reset email requested." else if(mode=="Register"&&it==null)error="Check your email to confirm registration." else onSuccess()}.onFailure{error=it.message};busy=false}}){if(busy)CircularProgressIndicator(Modifier.size(18.dp),strokeWidth=2.dp)else Text(if(mode=="Register")"Create account" else if(mode=="Reset")"Send reset link" else "Sign in")}},dismissButton={TextButton(onClick=onClose){Text("Close")}})
-}
+@Composable private fun ChannelDialog(close:()->Unit,create:(String,String)->Unit){var name by remember{mutableStateOf("")};var handle by remember{mutableStateOf("")};AlertDialog(onDismissRequest=close,title={Text("Create channel")},text={Column{OutlinedTextField(name,{name=it},label={Text("Channel name")});OutlinedTextField(handle,{handle=it},label={Text("Username")})}},confirmButton={Button(onClick={create(name,handle)},enabled=name.length>=2&&handle.length>=3){Text("Create")}},dismissButton={TextButton(onClick=close){Text("Cancel")}})}
+@Composable private fun EditDialog(name:String,handle:String,close:()->Unit,save:(String,String,String)->Unit){var n by remember(name){mutableStateOf(name)};var h by remember(handle){mutableStateOf(handle)};var bio by remember{mutableStateOf("")};AlertDialog(onDismissRequest=close,title={Text("Edit profile")},text={Column{OutlinedTextField(n,{n=it},label={Text("Name")});OutlinedTextField(h,{h=it},label={Text("Username")});OutlinedTextField(bio,{bio=it},label={Text("Bio")})}},confirmButton={Button(onClick={save(n,bio,h)}){Text("Save")}},dismissButton={TextButton(onClick=close){Text("Cancel")}})}
+@Composable private fun PublishDialog(close:()->Unit,publish:(JSONObject)->Unit,draft:(JSONObject)->Unit){var title by remember{mutableStateOf("")};var desc by remember{mutableStateOf("")};var media by remember{mutableStateOf("")};var kind by remember{mutableStateOf("community")};var audience by remember{mutableStateOf("public")};val fields={JSONObject().put("title",title).put("description",desc).put("media_url",media).put("kind",kind).put("visibility",audience)};AlertDialog(onDismissRequest=close,title={Text("Create post")},text={Column(verticalArrangement=Arrangement.spacedBy(6.dp)){OutlinedTextField(title,{title=it},label={Text("Title")});OutlinedTextField(desc,{desc=it},label={Text("Description")});OutlinedTextField(media,{media=it},label={Text("Media HTTPS URL")});Row{listOf("community","video","short","status").forEach{FilterChip(selected=kind==it,onClick={kind=it},label={Text(it)})}};Row{listOf("public","unlisted","friends","members","only_you").forEach{FilterChip(selected=audience==it,onClick={audience=it},label={Text(it)})}}}},confirmButton={Button(onClick={publish(fields())},enabled=title.isNotBlank()||desc.isNotBlank()||media.startsWith("https://")){Text("Publish")}},dismissButton={Row{TextButton(onClick={draft(fields())}){Text("Save draft")};TextButton(onClick=close){Text("Cancel")}}})}

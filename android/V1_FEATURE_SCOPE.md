@@ -12,12 +12,12 @@ Source of truth: first 100 entries (F001–F100) in website `features.html`. Web
 | F004 | Password login | Implemented | Implemented in native v1 source |
 | F005 | Email OTP verification | In Progress | Not implemented yet |
 | F006 | SMS OTP verification | Not Started | Not implemented yet |
-| F007 | Email verification link | Implemented | Implemented in native v1 source |
+| F007 | Email verification link | Implemented | Partially wired / needs verification |
 | F008 | Phone verification | Not Started | Not implemented yet |
-| F009 | Google login | Implemented | Implemented in native v1 source |
+| F009 | Google login | Implemented | Partially wired / needs verification |
 | F010 | Microsoft login | Not Started | Not implemented yet |
 | F011 | Apple login | Not Started | Not implemented yet |
-| F012 | Magic Link login | Implemented | Implemented in native v1 source |
+| F012 | Magic Link login | Implemented | Partially wired / needs verification |
 | F013 | Passkey login | Not Started | Not implemented yet |
 | F014 | QR login | Not Started | Not implemented yet |
 | F015 | Two-factor authentication | In Progress | Partially wired / needs verification |
@@ -32,7 +32,7 @@ Source of truth: first 100 entries (F001–F100) in website `features.html`. Web
 | F024 | Account switching | In Progress | Partially wired / needs verification |
 | F025 | Guest mode | Implemented | Implemented in native v1 source |
 | F026 | Invitation-code registration | Not Started | Not implemented yet |
-| F027 | New user onboarding | Implemented | Implemented in native v1 source |
+| F027 | New user onboarding | Implemented | Partially wired / needs verification |
 | F028 | Age verification | Not Started | Not implemented yet |
 | F029 | Account deactivation | Not Started | Not implemented yet |
 | F030 | Permanent account deletion | In Progress | Not implemented yet |
@@ -64,14 +64,14 @@ Source of truth: first 100 entries (F001–F100) in website `features.html`. Web
 | F056 | Profile analytics | Implemented | Partially wired / needs verification |
 | F057 | Profile customization | Implemented | Partially wired / needs verification |
 | F058 | Edit profile | Implemented | Implemented in native v1 source |
-| F059 | View other profiles | Implemented | Implemented in native v1 source |
+| F059 | View other profiles | Implemented | Partially wired / needs verification |
 | F060 | Send friend requests | Implemented | Partially wired / needs verification |
 | F061 | Accept friend requests | Implemented | Partially wired / needs verification |
 | F062 | Reject friend requests | Implemented | Partially wired / needs verification |
 | F063 | Cancel friend requests | Implemented | Partially wired / needs verification |
 | F064 | Unfriend | Implemented | Partially wired / needs verification |
 | F065 | Follow | Implemented | Implemented in native v1 source |
-| F066 | Unfollow | Implemented | Implemented in native v1 source |
+| F066 | Unfollow | Implemented | Partially wired / needs verification |
 | F067 | Remove followers | Not Started | Not implemented yet |
 | F068 | Mutual friends | Not Started | Not implemented yet |
 | F069 | Close friends | Implemented | Partially wired / needs verification |
@@ -89,19 +89,19 @@ Source of truth: first 100 entries (F001–F100) in website `features.html`. Web
 | F081 | Friends' recent posts | Not Started | Not implemented yet |
 | F082 | Following lists | Implemented | Implemented in native v1 source |
 | F083 | Home feed | Implemented | Implemented in native v1 source |
-| F084 | Following feed | Implemented | Implemented in native v1 source |
+| F084 | Following feed | Implemented | Partially wired / needs verification |
 | F085 | For You feed | Implemented | Partially wired / needs verification |
 | F086 | Chronological feed | Implemented | Partially wired / needs verification |
 | F087 | Algorithmic feed | Implemented | Partially wired / needs verification |
 | F088 | Text posts | Implemented | Implemented in native v1 source |
-| F089 | Image posts | Implemented | Implemented in native v1 source |
-| F090 | Video posts | Implemented | Implemented in native v1 source |
+| F089 | Image posts | Implemented | Partially wired / needs verification |
+| F090 | Video posts | Implemented | Partially wired / needs verification |
 | F091 | Link posts | Implemented | Implemented in native v1 source |
 | F092 | Multi-media posts | In Progress | Partially wired / needs verification |
 | F093 | Save drafts | Implemented | Implemented in native v1 source |
 | F094 | Publish posts | Implemented | Implemented in native v1 source |
-| F095 | Edit posts | Implemented | Implemented in native v1 source |
-| F096 | Delete posts | Implemented | Implemented in native v1 source |
+| F095 | Edit posts | Implemented | Partially wired / needs verification |
+| F096 | Delete posts | Implemented | Partially wired / needs verification |
 | F097 | Schedule posts | Implemented | Partially wired / needs verification |
 | F098 | Pin posts | Not Started | Not implemented yet |
 | F099 | Repost | Not Started | Not implemented yet |

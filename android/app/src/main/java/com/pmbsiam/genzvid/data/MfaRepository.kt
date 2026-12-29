@@ -29,7 +29,7 @@ class MfaRepository(private val auth:SupabaseAuthRepository){
   when(method){"POST"->builder.post((body?:JSONObject()).toString().toRequestBody(media));"DELETE"->builder.delete((body?.toString()?.toRequestBody(media)))}
   http.newCall(builder.build()).execute().use{r->val raw=r.body?.string().orEmpty();if(!r.isSuccessful)throw IOException("MFA request failed ("+r.code+"): "+raw.take(300));return if(raw.isBlank())JSONObject()else JSONObject(raw)}
  }
- suspend fun factors():List<MfaFactor>=withContext(Dispatchers.IO){
+ suspend fun factors():List<MfaFactor> =withContext(Dispatchers.IO){
   val j=request("/auth/v1/factors")
   val arr=j.optJSONArray("all")?:j.optJSONArray("factors")?:JSONArray()
   (0 until arr.length()).mapNotNull{i->arr.optJSONObject(i)?.let{MfaFactor(it.optString("id"),it.optString("friendly_name"),it.optString("status"),it.optString("factor_type"))}}
@@ -47,7 +47,7 @@ class MfaRepository(private val auth:SupabaseAuthRepository){
   request("/auth/v1/factors/"+factorId+"/verify","POST",JSONObject().put("challenge_id",challengeId).put("code",code))
  }
  suspend fun unenroll(factorId:String)=withContext(Dispatchers.IO){request("/auth/v1/factors/"+factorId,"DELETE")}
- suspend fun generateRecoveryCodes():List<String>=withContext(Dispatchers.IO){
+ suspend fun generateRecoveryCodes():List<String> =withContext(Dispatchers.IO){
   val session=auth.session?:throw IOException("Sign in first.")
   val random=SecureRandom()
   val codes=(1..10).map{val bytes=ByteArray(16);random.nextBytes(bytes);bytes.joinToString(""){"%02x".format(it)}.chunked(4).joinToString("-")}

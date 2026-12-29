@@ -83,6 +83,7 @@ class MainActivity:ComponentActivity(){
    Text(post.data.optString("title").ifBlank{post.data.optString("description")},color=Color.White,fontSize=17.sp)
    if(post.data.optString("description").isNotBlank()&&post.data.optString("title").isNotBlank())Text(post.data.optString("description"),color=Color.LightGray)
    if(post.data.optString("media_url").isNotBlank())Text("Media: "+post.data.optString("media_url"),color=ACCENT,fontSize=12.sp)
+   post.data.optJSONArray("poll")?.let{poll->if(poll.length()>0){Text("Poll",color=ACCENT,fontWeight=FontWeight.Bold);for(index in 0 until poll.length()){Button(onClick={scope.launch{runCatching{repo.vote(post.id,channelId?:throw Exception("Select a channel."),index)}.onSuccess{notice="Vote submitted"}.onFailure{notice=it.message}}},enabled=!post.data.optBoolean("poll_closed")){Text(poll.optString(index))}}}}
    Row{TextButton(onClick={scope.launch{runCatching{repo.react(post.id,channelId?:throw Exception("Select a channel first."),1)}.onSuccess{notice="Liked"}.onFailure{notice=it.message}}}){Text("♡ Like")};TextButton(onClick={selected=post;scope.launch{runCatching{postComments=repo.comments(post.id);channelId?.let{repo.history(it,post.id)}}.onFailure{notice=it.message}}}){Text("Comment")};TextButton(onClick={scope.launch{runCatching{repo.saveToLibrary(channelId?:throw Exception("Select a channel."),post.id)}.onSuccess{notice="Saved"}.onFailure{notice=it.message}}}){Text("Save")}}
   }}
  }

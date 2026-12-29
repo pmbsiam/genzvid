@@ -28,7 +28,7 @@ class ProfilePrivacyRepository(private val auth:SupabaseAuthRepository){
   when(method){"POST"->b.post((body?:JSONObject()).toString().toRequestBody(json));"PATCH"->b.patch((body?:JSONObject()).toString().toRequestBody(json));"DELETE"->b.delete()}
   http.newCall(b.build()).execute().use{r->val raw=r.body?.string().orEmpty();if(!r.isSuccessful)throw IOException("Profile privacy request failed ("+r.code+"): "+raw.take(240));return raw}
  }
- suspend fun load(channelId:String):Pair<BirthdayPrivacy?,RelationshipPrivacy?>=withContext(Dispatchers.IO){
+ suspend fun load(channelId:String):Pair<BirthdayPrivacy?,RelationshipPrivacy?> = withContext(Dispatchers.IO){
   val birth=request("genzvid_profile_birthdays?channel_id=eq."+enc(channelId)+"&select=birth_month,birth_day,visibility")
   val rel=request("genzvid_profile_relationships?channel_id=eq."+enc(channelId)+"&select=relationship_status,visibility")
   val b=runCatching{JSONArray(birth).optJSONObject(0)}.getOrNull()
@@ -55,7 +55,7 @@ class ProfilePrivacyRepository(private val auth:SupabaseAuthRepository){
   val patched=request("genzvid_profile_relationships?channel_id=eq."+enc(channelId),"PATCH",patch)
   if(patched=="[]"||patched.isBlank())request("genzvid_profile_relationships","POST",body)
  }
- suspend fun closeFriends(channelId:String):List<String>=withContext(Dispatchers.IO){
+ suspend fun closeFriends(channelId:String):List<String> = withContext(Dispatchers.IO){
   val raw=request("genzvid_close_friends?owner_channel_id=eq."+enc(channelId)+"&select=friend_channel_id")
   val a=JSONArray(raw);(0 until a.length()).mapNotNull{a.optJSONObject(it)?.optString("friend_channel_id")}
  }

@@ -1,4 +1,7 @@
 package com.pmbsiam.genzvid
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
@@ -16,6 +19,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
@@ -32,7 +36,7 @@ class MainActivity:ComponentActivity(){
 }
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable private fun App(auth:SupabaseAuthRepository,google:()->Unit){
- val repo= remember{SupabaseDataRepository(auth)};val mfa=remember{MfaRepository(auth)};val privacy=remember{ProfilePrivacyRepository(auth)};val scope=rememberCoroutineScope();val snack=remember{SnackbarHostState()}
+ val context=LocalContext.current;val repo= remember{SupabaseDataRepository(auth)};val mfa=remember{MfaRepository(auth)};val privacy=remember{ProfilePrivacyRepository(auth)};val scope=rememberCoroutineScope();val snack=remember{SnackbarHostState()}
  var tab by remember{mutableStateOf("Home")};var signed by remember{mutableStateOf(auth.session!=null)};var authDialog by remember{mutableStateOf(false)}
  var createChannel by remember{mutableStateOf(false)};var edit by remember{mutableStateOf(false)};var publish by remember{mutableStateOf(false)};var securityOpen by remember{mutableStateOf(false)};var privacyOpen by remember{mutableStateOf(false)}
  var channelId by remember{mutableStateOf<String?>(null)};var channelName by remember{mutableStateOf("")};var handle by remember{mutableStateOf("")}
@@ -80,7 +84,7 @@ class MainActivity:ComponentActivity(){
  }
  "Discover"->Column(Modifier.fillMaxSize().padding(padding).padding(20.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){Text("Discover creators",color=Color.White,fontSize=24.sp,fontWeight=FontWeight.Bold);OutlinedTextField(query,{query=it},modifier=Modifier.fillMaxWidth(),label={Text("Channel username")});Button(onClick={scope.launch{busy=true;runCatching{repo.channelByHandle(query)}.onSuccess{target->if(target==null)notice="Channel not found"else if(channelId==null)notice="Create your channel before following"else{repo.follow(channelId!!,target.id,true);notice="Following @"+target.data.optString("handle")}}.onFailure{notice=it.message};busy=false}},enabled=query.trim().length>=3){Text("Find & Follow")}}
  "People"->LazyColumn(Modifier.fillMaxSize().padding(padding).padding(16.dp)){item{Text("Your channels",color=Color.White,fontSize=23.sp,fontWeight=FontWeight.Bold);Button(onClick={createChannel=true}){Text("Create channel")}};items(channels){c->Text(c.data.optString("name")+" · @"+c.data.optString("handle"),Modifier.fillMaxWidth().background(SURFACE,RoundedCornerShape(12.dp)).clickable{scope.launch{runCatching{repo.setActiveChannel(c.id);channelId=c.id;channelName=c.data.optString("name");handle=c.data.optString("handle")}.onFailure{notice=it.message}}}.padding(16.dp),color=Color.White)};item{Button(onClick={scope.launch{runCatching{following=repo.following(channelId?:throw Exception("Select a channel."))}.onFailure{notice=it.message}}}){Text("Load following")};Text("Following: "+following.size,color=ACCENT)};items(following){Text(it.data.optString("target"),color=Color.White)}}
- else->Column(Modifier.fillMaxSize().padding(padding).padding(20.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){Text("Your account",color=Color.White,fontSize=24.sp,fontWeight=FontWeight.Bold);Text(if(signed)channelName+" · @"+handle else"Not signed in",color=ACCENT);Text(auth.session?.email.orEmpty(),color=Color.LightGray);if(signed){Text("Followers: "+(stats["followers"]?:0)+"  ·  Following: "+(stats["following"]?:0)+"  ·  Posts: "+(stats["posts"]?:0),color=ACCENT,fontSize=12.sp);Button(onClick={edit=true}){Text("Edit channel profile")};Button(onClick={createChannel=true}){Text("Create channel")};OutlinedButton(onClick={privacyOpen=true}){Text("Profile privacy")};OutlinedButton(onClick={securityOpen=true}){Text("Account security · MFA")};OutlinedButton(onClick={scope.launch{runCatching{auth.signOut()}.onFailure{notice=it.message};signed=false}}){Text("Sign out")}}else Button(onClick={authDialog=true}){Text("Sign in / Register")}}
+ else->Column(Modifier.fillMaxSize().padding(padding).padding(20.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){Text("Your account",color=Color.White,fontSize=24.sp,fontWeight=FontWeight.Bold);Text(if(signed)channelName+" · @"+handle else"Not signed in",color=ACCENT);Text(auth.session?.email.orEmpty(),color=Color.LightGray);if(signed){Text("Followers: "+(stats["followers"]?:0)+"  ·  Following: "+(stats["following"]?:0)+"  ·  Posts: "+(stats["posts"]?:0),color=ACCENT,fontSize=12.sp);Button(onClick={edit=true}){Text("Edit channel profile")};Button(onClick={createChannel=true}){Text("Create channel")};OutlinedButton(onClick={privacyOpen=true}){Text("Profile privacy")};OutlinedButton(onClick={securityOpen=true}){Text("Account security · MFA")};OutlinedButton(onClick={scope.launch{runCatching{val id=channelId?:throw Exception("Select a channel.");val ch=repo.channel(id);val next=if(ch.optString("visibility")=="private")"public" else "private";repo.setProfileVisibility(id,next);notice="Profile visibility: "+next}.onFailure{notice=it.message}}){Text("Toggle private profile")};OutlinedButton(onClick={run{val url=repo.shareableProfileUrl(handle);(context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("GEN Z VID profile",url));notice="Profile link copied"}}){Text("Copy profile link")};OutlinedButton(onClick={scope.launch{runCatching{auth.signOut()}.onFailure{notice=it.message};signed=false}}){Text("Sign out")}}else Button(onClick={authDialog=true}){Text("Sign in / Register")}}
  }
  }
  }

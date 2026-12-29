@@ -44,7 +44,7 @@ class MainActivity:ComponentActivity(){
  LaunchedEffect(channelId){if(signed)loadFeed()}
  LaunchedEffect(notice){notice?.let{snack.showSnackbar(it);notice=null}}
  MaterialTheme(colorScheme=darkColorScheme(primary=PURPLE,secondary=ACCENT,background=BG,surface=SURFACE)){
- Scaffold(containerColor=BG,snackbarHost={SnackbarHost(snack)},topBar={CenterAlignedTopAppBar(title={Text("GEN Z VID",fontWeight=FontWeight.Black,color=Color.White)},actions={IconButton(onClick={tab="Discover"}){Icon(Icons.Default.Search,null)};IconButton(onClick={if(signed)tab="You"else authDialog=true){Icon(Icons.Default.AccountCircle,null,tint=ACCENT)}},colors=TopAppBarDefaults.centerAlignedTopAppBarColors(containerColor=BG))},
+ Scaffold(containerColor=BG,snackbarHost={SnackbarHost(snack)},topBar={CenterAlignedTopAppBar(title={Text("GEN Z VID",fontWeight=FontWeight.Black,color=Color.White)},actions={IconButton(onClick={tab="Discover"}){Icon(Icons.Default.Search,null)};IconButton(onClick={if(signed)tab="You"else authDialog=true}){Icon(Icons.Default.AccountCircle,null,tint=ACCENT)},colors=TopAppBarDefaults.centerAlignedTopAppBarColors(containerColor=BG))},
  bottomBar={NavigationBar(containerColor=SURFACE){listOf("Home" to Icons.Default.Home,"Discover" to Icons.Default.Explore,"Create" to Icons.Default.AddCircle,"People" to Icons.Default.Groups,"You" to Icons.Default.Person).forEach{(label,icon)->NavigationBarItem(selected=tab==label,onClick={if(label=="Create"){if(signed)publish=true else authDialog=true}else tab=label},icon={Icon(icon,label)},label={Text(label)})}}}
  ){padding->
  when(tab){

@@ -55,3 +55,18 @@ fun ProfilePrivacyDialog(repo:ProfilePrivacyRepository,channelId:String,onClose:
   error?.let{Text(it,color=MaterialTheme.colorScheme.error)}
  }},confirmButton={Button(enabled=!busy&&channelId.isNotBlank(),onClick={scope.launch{busy=true;runCatching{repo.saveBirthday(channelId,month.toInt(),day.toInt(),birthdayVisibility);repo.saveRelationship(channelId,relationship,relationshipVisibility)}.onSuccess{onMessage("Profile privacy saved")}.onFailure{error=it.message};busy=false}}){Text("Save privacy")}},dismissButton={TextButton(onClick=onClose){Text("Close")}})
 }
+
+
+@Composable
+fun CloseFriendsDialog(privacy:ProfilePrivacyRepository,data:SupabaseDataRepository,channelId:String,onClose:()->Unit,onMessage:(String)->Unit){
+ val scope=rememberCoroutineScope();var handle by remember{mutableStateOf("")};var friends by remember{mutableStateOf(emptyList<String>())};var error by remember{mutableStateOf<String?>(null)};var busy by remember{mutableStateOf(false)}
+ fun reload(){scope.launch{runCatching{privacy.closeFriends(channelId)}.onSuccess{friends=it}.onFailure{error=it.message}}}
+ LaunchedEffect(channelId){reload()}
+ AlertDialog(onDismissRequest=onClose,title={Text("Close friends")},text={Column(verticalArrangement=Arrangement.spacedBy(8.dp)){
+  Text("Only mutual follows can be added. The backend checks ownership and mutual-follow rules.")
+  OutlinedTextField(handle,{handle=it},label={Text("Channel username")},singleLine=true)
+  Button(enabled=!busy&&handle.trim().length>=3,onClick={scope.launch{busy=true;runCatching{val target=data.channelByHandle(handle)?:throw Exception("Channel not found.");privacy.addCloseFriend(channelId,target.id)}.onSuccess{handle="";reload();onMessage("Close friend added")}.onFailure{error=it.message};busy=false}}){Text("Add close friend")}
+  friends.forEach{id->Row(verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){Text(id,modifier=Modifier.weight(1f),fontSize=12.sp);TextButton(onClick={scope.launch{runCatching{privacy.removeCloseFriend(channelId,id)}.onSuccess{reload();onMessage("Close friend removed")}.onFailure{error=it.message}}}){Text("Remove")}}}
+  error?.let{Text(it,color=MaterialTheme.colorScheme.error)}
+ }},confirmButton={TextButton(onClick=onClose){Text("Done")}})
+}

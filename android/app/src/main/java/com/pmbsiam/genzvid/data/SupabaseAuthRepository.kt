@@ -35,7 +35,7 @@ class SupabaseAuthRepository {
   val user=j.optJSONObject("user")?:throw IOException("Authentication response was incomplete.")
   val token=j.optString("access_token")
   if(token.isBlank())throw IOException("No access token returned.")
-  return AuthSession(token,j.optString("refresh_token"),user.optString("id"),user.optString("email").ifBlank{null}).also{session=it}
+  return AuthSession(token,j.optString("refresh_token"),user.optString("id"),user.optString("email").takeIf{it.isNotBlank()}).also{session=it}
  }
  private suspend fun request(path:String,body:JSONObject,bearer:String?=null):JSONObject=withContext(Dispatchers.IO){
   val b=Request.Builder().url(BuildConfig.SUPABASE_URL.trimEnd('/')+path).header("apikey",BuildConfig.SUPABASE_PUBLISHABLE_KEY).header("Content-Type","application/json").post(body.toString().toRequestBody(jsonType))

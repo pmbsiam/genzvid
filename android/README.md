@@ -1,16 +1,37 @@
 # GEN Z VID Android — Version 1
 
-Native Kotlin + Jetpack Compose project. No WebView.
+Native Kotlin + Jetpack Compose Android app. **No WebView.**
 
-- Package: com.pmbsiam.genzvid
-- Version: 1.0 (versionCode 1)
-- Minimum Android: 8.0 (API 26)
-- Compile/target SDK: 35
-- Scope: first 50 entries in the website feature catalogue (F001–F050: account registration/login and profile management).
+- Package: `com.pmbsiam.genzvid`
+- Version: `1.0` (`versionCode 1`)
+- Minimum Android: 8.0 / API 26
+- Compile / target SDK: 35
+- First release target: first 100 website catalogue items, F001–F100.
+- Backend: existing GEN Z VID Supabase project; uses the public publishable key and existing RPC/document paths, with server-side RLS remaining authoritative.
 
-The existing Supabase project and publishable key are configured. The initial adapter implements email/password sign-in, email registration, magic-link request, password-reset request, sign-out and Google OAuth browser handoff. The session is currently memory-only; secure persistence/refresh, callback hardening, MFA/TOTP/recovery-code flows, and full profile persistence are not complete.
+## Native functionality currently in source
 
-Open this android/ folder in Android Studio or run Gradle 8.9 with JDK 17:
+- Supabase email/password sign-in and registration, magic-link request, reset-password request, phone OTP request and email OTP verification.
+- Google OAuth browser handoff and deep-link token parsing.
+- AES-GCM encrypted session persistence using Android Keystore, refresh-token request and password update.
+- Native channel creation, channel switching, unique handle reservation and profile name/biography/handle editing.
+- Public feed and channel feed retrieval.
+- Text, link and media-reference post publishing; audience selection; draft save; edit/delete repository actions.
+- Follow/unfollow, following list, post reactions, comments, bookmarks and history writes.
+- TOTP MFA enrollment/challenge/verification and recovery-code generation/consumption repository.
+- Birthday and relationship visibility plus close-friends repository operations.
+- Native Compose screens for Home, Discover, Create, People, account profile, MFA and profile privacy.
+
+## Build
+
+Open this `android/` folder in Android Studio, or use JDK 17 and Gradle 8.9:
+
+```bash
 gradle :app:assembleDebug
+```
 
-This is the initial source foundation, not a completed or verified APK. Feed/search data, profile persistence and most catalogue items are not yet complete.
+GitHub Actions workflow: [Android Version 1](https://github.com/pmbsiam/genzvid/actions/workflows/android-v1.yml).
+
+## Release gate
+
+The source contains real native flows, but this is **not yet a verified 100-feature release**. Several catalogue items remain partial or unimplemented. Live Supabase tests, physical-device acceptance tests and a successful APK artifact are required before calling the 100-feature version complete. See [V1_FEATURE_SCOPE.md](V1_FEATURE_SCOPE.md) for the exact F001–F100 status register.

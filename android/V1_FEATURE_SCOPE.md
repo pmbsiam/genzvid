@@ -74,7 +74,7 @@ Source of truth: first 100 entries (F001–F100) in website `features.html`. Web
 | F066 | Unfollow | Implemented | Partially wired / needs verification |
 | F067 | Remove followers | Not Started | Not implemented yet |
 | F068 | Mutual friends | Not Started | Not implemented yet |
-| F069 | Close friends | Implemented | Partially wired / needs verification |
+| F069 | Close friends | Implemented | Implemented in native v1 source |
 | F070 | Favorite people | Implemented | Partially wired / needs verification |
 | F071 | Friend suggestions | Not Started | Not implemented yet |
 | F072 | People You May Know | Not Started | Not implemented yet |

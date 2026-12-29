@@ -17,6 +17,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -31,16 +32,19 @@ import org.json.JSONObject
 private val BG=Color(0xFF080B14); private val SURFACE=Color(0xFF171D2D); private val ACCENT=Color(0xFF48E2C4); private val PURPLE=Color(0xFF9B78FF)
 class MainActivity:ComponentActivity(){
  private val auth by lazy{SupabaseAuthRepository(applicationContext)}
- override fun onCreate(savedInstanceState:Bundle?){super.onCreate(savedInstanceState);intent?.data?.let{auth.acceptOAuthCallback(it.toString())};setContent{App(auth){startActivity(Intent(Intent.ACTION_VIEW,Uri.parse(BuildConfig.SUPABASE_URL+"/auth/v1/authorize?provider=google&redirect_to=genzvid://auth")))}}}
- override fun onNewIntent(i:Intent){super.onNewIntent(i);setIntent(i);i.data?.let{auth.acceptOAuthCallback(it.toString())}}
+ private var authCallback:(()->Unit)?=null
+ private fun openGoogle(){startActivity(Intent(Intent.ACTION_VIEW,Uri.parse(BuildConfig.SUPABASE_URL+"/auth/v1/authorize?provider=google&redirect_to=genzvid://auth")))}
+ override fun onCreate(savedInstanceState:Bundle?){super.onCreate(savedInstanceState);intent?.data?.let{auth.acceptOAuthCallback(it.toString())};setContent{App(auth,{openGoogle()}){callback->authCallback=callback}}}
+ override fun onNewIntent(i:Intent){super.onNewIntent(i);setIntent(i);i.data?.let{auth.acceptOAuthCallback(it.toString());authCallback?.invoke()}}
 }
 @OptIn(ExperimentalMaterial3Api::class)
-@Composable private fun App(auth:SupabaseAuthRepository,google:()->Unit){
+@Composable private fun App(auth:SupabaseAuthRepository,google:()->Unit,registerAuthCallback:((()->Unit)->Unit)){
  val context=LocalContext.current;val repo= remember{SupabaseDataRepository(auth)};val mfa=remember{MfaRepository(auth)};val privacy=remember{ProfilePrivacyRepository(auth)};val scope=rememberCoroutineScope();val snack=remember{SnackbarHostState()}
  var tab by remember{mutableStateOf("Home")};var signed by remember{mutableStateOf(auth.session!=null)};var authDialog by remember{mutableStateOf(false)}
  var createChannel by remember{mutableStateOf(false)};var edit by remember{mutableStateOf(false)};var publish by remember{mutableStateOf(false)};var securityOpen by remember{mutableStateOf(false)};var privacyOpen by remember{mutableStateOf(false)}
  var channelId by remember{mutableStateOf<String?>(null)};var channelName by remember{mutableStateOf("")};var handle by remember{mutableStateOf("")}
  var channels by remember{mutableStateOf(emptyList<GzDocument>())};var feed by remember{mutableStateOf(emptyList<GzDocument>())};var stats by remember{mutableStateOf(emptyMap<String,Long>())};var following by remember{mutableStateOf(emptyList<GzDocument>())}
+ SideEffect{registerAuthCallback{signed=true;authDialog=false;tab="You"}}
  var query by remember{mutableStateOf("")};var feedMode by remember{mutableStateOf("for_you")};var selected by remember{mutableStateOf<GzDocument?>(null)};var comment by remember{mutableStateOf("")};var postComments by remember{mutableStateOf(emptyList<GzDocument>())};var notice by remember{mutableStateOf<String?>(null)};var busy by remember{mutableStateOf(false)}
  suspend fun loadChannels(){if(!signed)return;runCatching{repo.myChannels()}.onSuccess{channels=it;if(channelId==null&&it.isNotEmpty()){channelId=it[0].id;channelName=it[0].data.optString("name");handle=it[0].data.optString("handle")}}.onFailure{notice=it.message}}
  suspend fun loadFeed(){busy=true;runCatching{repo.homeFeed(channelId,feedMode)}.onSuccess{feed=it}.onFailure{notice=it.message};busy=false}

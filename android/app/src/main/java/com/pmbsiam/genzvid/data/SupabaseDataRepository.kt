@@ -21,7 +21,7 @@ class SupabaseDataRepository(private val auth:SupabaseAuthRepository) {
     private fun id()=UUID.randomUUID().toString().replace("-","")
     private fun path(collection:String,doc:String)=collection.trim('/')+"/"+doc
     private suspend fun rpc(name:String,body:JSONObject):Any?=withContext(Dispatchers.IO){
-        val session=auth.session
+        val session=auth.refreshSession()
         val request=Request.Builder().url(BuildConfig.SUPABASE_URL.trimEnd('/')+"/rest/v1/rpc/"+name)
             .header("apikey",BuildConfig.SUPABASE_PUBLISHABLE_KEY)
             .header("Authorization","Bearer "+(session?.accessToken?:BuildConfig.SUPABASE_PUBLISHABLE_KEY))

@@ -89,9 +89,9 @@ Source of truth: first 100 entries (F001–F100) in website `features.html`. Web
 | F081 | Friends' recent posts | Not Started | Not implemented yet |
 | F082 | Following lists | Implemented | Implemented in native v1 source |
 | F083 | Home feed | Implemented | Implemented in native v1 source |
-| F084 | Following feed | Implemented | Partially wired / needs verification |
-| F085 | For You feed | Implemented | Partially wired / needs verification |
-| F086 | Chronological feed | Implemented | Partially wired / needs verification |
+| F084 | Following feed | Implemented | Implemented in native v1 source |
+| F085 | For You feed | Implemented | Implemented in native v1 source |
+| F086 | Chronological feed | Implemented | Implemented in native v1 source |
 | F087 | Algorithmic feed | Implemented | Partially wired / needs verification |
 | F088 | Text posts | Implemented | Implemented in native v1 source |
 | F089 | Image posts | Implemented | Partially wired / needs verification |
@@ -103,7 +103,7 @@ Source of truth: first 100 entries (F001–F100) in website `features.html`. Web
 | F095 | Edit posts | Implemented | Partially wired / needs verification |
 | F096 | Delete posts | Implemented | Partially wired / needs verification |
 | F097 | Schedule posts | Implemented | Partially wired / needs verification |
-| F098 | Pin posts | Not Started | Not implemented yet |
+| F098 | Pin posts | Not Started | Partially wired / needs verification |
 | F099 | Repost | Not Started | Not implemented yet |
 | F100 | Quote posts | Not Started | Not implemented yet |
 

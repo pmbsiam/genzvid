@@ -55,6 +55,30 @@ class SupabaseDataRepository(private val auth:SupabaseAuthRepository) {
     private fun op(path:String,kind:String,data:JSONObject?=null):JSONObject =
         JSONObject().put("path",path).put("op",kind).also { if(data!=null)it.put("data",data) }
 
+    suspend fun createChannel(name:String,handle:String):String {
+        val owner=auth.session?:throw IOException("Sign in first.")
+        val cleanName=name.trim()
+        if(cleanName.length<2||cleanName.length>60)throw IOException("Channel name must be 2–60 characters.")
+        val cleanHandle=handle.trim().removePrefix("@").lowercase()
+        if(!cleanHandle.matches(Regex("[a-z0-9_.]{3,30}")))throw IOException("Username must be 3–30 characters: letters, numbers, dot or underscore.")
+        if(get(path("handles",cleanHandle))!=null)throw IOException("That username is already taken.")
+        val channelId=id()
+        val now=System.currentTimeMillis()
+        val channel=JSONObject().put("owner_uid",owner.userId).put("name",cleanName).put("handle",cleanHandle)
+            .put("description","").put("logo","").put("banner","").put("links",JSONArray())
+            .put("layout",JSONArray().put("video").put("short").put("community").put("status"))
+            .put("visibility","public").put("editors",JSONArray()).put("created",now)
+        val ops=JSONArray().put(op(path("channels",channelId),"set",channel))
+            .put(op(path("handles",cleanHandle),"set",JSONObject().put("channel_id",channelId).put("owner_uid",owner.userId)))
+            .put(op(path("users",owner.userId),"merge",JSONObject().put("active_channel",channelId)))
+        commit(ops);return channelId
+    }
+    suspend fun setActiveChannel(channelId:String) {
+        val owner=auth.session?:throw IOException("Sign in first.")
+        val channel=channel(channelId)
+        if(channel.optString("owner_uid")!=owner.userId)throw IOException("This channel is not owned by your account.")
+        commit(JSONArray().put(op(path("users",owner.userId),"merge",JSONObject().put("active_channel",channelId))))
+    }
     suspend fun myChannels():List<GzDocument>{
         val uid=auth.session?.userId?:throw IOException("Sign in first.")
         val owned=query("channels",JSONArray().put(JSONObject().put("kind","where").put("field","owner_uid").put("op","==").put("value",uid)),30)

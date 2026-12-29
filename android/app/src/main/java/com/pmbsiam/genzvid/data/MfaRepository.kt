@@ -70,6 +70,6 @@ class MfaRepository(private val auth:SupabaseAuthRepository){
   val b=Request.Builder().url(BuildConfig.SUPABASE_URL.trimEnd('/')+"/rest/v1/rpc/genzvid_consume_recovery_code")
    .header("apikey",BuildConfig.SUPABASE_PUBLISHABLE_KEY).header("Authorization","Bearer "+session.accessToken)
    .header("Content-Type","application/json").post(body.toString().toRequestBody(media)).build()
-  http.newCall(b.build()).execute().use{r->if(!r.isSuccessful)throw IOException("Recovery code could not be checked.");r.body?.string()?.trim()=="true"}
+  http.newCall(b).execute().use{r->if(!r.isSuccessful)throw IOException("Recovery code could not be checked.");r.body?.string()?.trim()=="true"}
  }
 }

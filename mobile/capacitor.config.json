@@ -1,0 +1,28 @@
+{
+  "appId": "xyz.socializor.genzvid",
+  "appName": "GEN Z VID",
+  "webDir": "www",
+  "server": {
+    "url": "https://genzvid.socializor.xyz/",
+    "androidScheme": "https",
+    "allowNavigation": [
+      "genzvid.socializor.xyz",
+      "*.socializor.xyz",
+      "*.chatgpt.site",
+      "*.supabase.co",
+      "accounts.google.com"
+    ]
+  },
+  "plugins": {
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#0b0d12",
+      "overlaysWebView": false
+    }
+  },
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": true
+  }
+}
